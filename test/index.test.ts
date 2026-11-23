@@ -1028,9 +1028,13 @@ typedef int number;
 /** The colours. */
 enum colour { RED, GREEN };
 
+int data[4];
+
 int main(void) {
 	struct point p;
-	return add(counter, p.x) + width + one(1);
+	// A shared view of the data.
+	shared int *view = &data[1];
+	return add(counter, p.x) + width + one(1) + *view;
 }
 `;
 
@@ -1064,6 +1068,9 @@ int main(void) {
 		assert.match(hover(document, at('width +'))?.contents ?? '', /The width\./);
 		assert.match(hover(document, at('one(int'))?.contents ?? '', /Returns one\./);
 		assert.match(hover(document, at('one(1)'))?.contents ?? '', /Returns one\./);
+		// `shared` sits in front of the type, like `const` and `remote`.
+		assert.match(hover(document, at('view ='))?.contents ?? '', /A shared view of the data\./);
+		assert.match(hover(document, at('*view', 1))?.contents ?? '', /A shared view of the data\./);
 	});
 
 	it('carries the comment into completion and signature help', async () => {
@@ -1120,6 +1127,61 @@ int main(void) {
 		const document = await indexed(DOCS);
 		const shown = hover(document, positionIn(DOCS, DOCS.indexOf('b;')));
 		assert.doesNotMatch(shown?.contents ?? '', /Not for b\./);
+	});
+});
+
+/*
+ * Upstream added C99 variable length arrays and `[*]` in prototype parameters.
+ * The analyser itself is the compiler's, so what can drift here is the
+ * extension's own presentation: an array dimension is no longer always a
+ * number, and nothing may crash or quietly drop it.
+ */
+describe('variable length arrays', () => {
+	const VLA = `int rowsum(int n, int a[*][4]);
+
+int rowsum(int n, int a[n][4]) {
+	int total = 0;
+	for (int i = 0; i < n; i++) total = total + a[i][0];
+	return total;
+}
+
+void main(void) {
+	int n = 3;
+	int a[n][4];
+	print(rowsum(n, a));
+}
+`;
+
+	const indexed = async (): Promise<IndexedDocument> => {
+		const response = await analyse(request(VLA), host);
+		assert.deepEqual(
+			response.diagnostics.map(diagnostic => diagnostic.message),
+			[],
+			'the VLA fixture must analyse cleanly'
+		);
+		assert.ok(response.index, 'no index for the VLA fixture');
+		return { uri: URI, index: response.index, text: VLA, mainPath: PATH };
+	};
+
+	it('indexes a VLA function', async () => {
+		const document = await indexed();
+		assert.ok(
+			document.index.symbols.some(symbol => symbol.name === 'rowsum'),
+			'the VLA function is missing from the index'
+		);
+	});
+
+	it('keeps the runtime bound in the signature', async () => {
+		const document = await indexed();
+		const help = signatureHelp(
+			document,
+			positionIn(VLA, VLA.indexOf('rowsum(n, a)') + 'rowsum('.length)
+		);
+		assert.ok(help, 'no signature help for the VLA call');
+		assert.ok(
+			help.signatures.some(signature => /\[n\]\[4\]/.test(signature.label)),
+			`no [n][4] in ${help.signatures.map(signature => signature.label).join(' | ')}`
+		);
 	});
 });
 

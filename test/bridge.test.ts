@@ -148,23 +148,27 @@ describe('string types', () => {
 	 * macro and made every `#if` over the target take the `#else` branch.
 	 */
 	it('evaluates #if against the configured target version', async () => {
+		// Observe the branch through `print`, not `set __return`: the optimiser
+		// now drops an unused return value, so `main` returning 1 emits nothing
+		// and the old assertion could no longer tell the branches apart.
 		const result = await compile({
 			source:
-				'int main(void) {\n#if __MINDC_TARGET_VERSION__ >= 154\n\treturn 1;\n' +
-				'#else\n\treturn 2;\n#endif\n}',
+				'void main(void) {\n#if __MINDC_TARGET_VERSION__ >= 154\n\tprint(1);\n' +
+				'#else\n\tprint(2);\n#endif\n}',
 			target: { ...TARGET, memoryBlocks: MEMORY },
 		});
 		assert.equal(result.success, true, result.errors.map(error => error.message).join('\n'));
-		assert.match(result.code, /set __return 1/);
-		assert.doesNotMatch(result.code, /set __return 2/);
+		assert.match(result.code, /^print 1$/m);
+		assert.doesNotMatch(result.code, /^print 2$/m);
 	});
 
 	it('applies the legacy spelling to included headers too', async () => {
 		const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mindc-legacy-'));
-		fs.writeFileSync(path.join(dir, 'legacy.h'), 'char shared = "hi";\n');
+		// `shared` is a keyword as of the shared-pointer work; use a plain name.
+		fs.writeFileSync(path.join(dir, 'legacy.h'), 'char legacy = "hi";\n');
 		try {
 			const result = await analyze({
-				source: '#pragma legacy_char_string\n#include "legacy.h"\nint main(void) { return shared[0]; }',
+				source: '#pragma legacy_char_string\n#include "legacy.h"\nint main(void) { return legacy[0]; }',
 				target: { ...TARGET, includePaths: [dir] },
 				filePath: path.join(dir, 'main.mlgc'),
 				readFile: target => {

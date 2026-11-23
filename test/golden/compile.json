@@ -1,10 +1,10 @@
 {
-	"compiler": "ffb166d",
+	"compiler": "fd1c6c5",
 	"files": {
 		"sample1.c": {
 			"success": true,
-			"hash": "fbaf07315a69",
-			"lines": 136,
+			"hash": "c23d226c57f1",
+			"lines": 137,
 			"errors": [],
 			"warnings": [
 				"[object Object]:undefined Condition always true in if statement"
@@ -13,7 +13,7 @@
 		},
 		"test1.c": {
 			"success": true,
-			"hash": "f59a164b1bbc",
+			"hash": "b6e3fa0b829f",
 			"lines": 162,
 			"errors": [],
 			"warnings": [
@@ -27,7 +27,7 @@
 		},
 		"test10.c": {
 			"success": true,
-			"hash": "ac1607fe76f1",
+			"hash": "1d15baac17f9",
 			"lines": 162,
 			"errors": [],
 			"warnings": [],
@@ -35,7 +35,7 @@
 		},
 		"test10a.c": {
 			"success": true,
-			"hash": "48f11b4403da",
+			"hash": "9af8f307882d",
 			"lines": 34,
 			"errors": [],
 			"warnings": [],
@@ -43,7 +43,7 @@
 		},
 		"test11.c": {
 			"success": true,
-			"hash": "045c8ff94f77",
+			"hash": "0490871e3f73",
 			"lines": 51,
 			"errors": [],
 			"warnings": [],
@@ -51,31 +51,31 @@
 		},
 		"test11a.c": {
 			"success": true,
-			"hash": "e4dd7a0b6074",
-			"lines": 94,
+			"hash": "22439c3d1e14",
+			"lines": 93,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test12.c": {
 			"success": true,
-			"hash": "8aeb5dc5779d",
-			"lines": 115,
+			"hash": "28fa3fd904fd",
+			"lines": 111,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test13.c": {
 			"success": true,
-			"hash": "9da3e2af1596",
-			"lines": 92,
+			"hash": "f0d752755204",
+			"lines": 91,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test14.c": {
 			"success": true,
-			"hash": "aaeed7066284",
+			"hash": "d79826550322",
 			"lines": 58,
 			"errors": [],
 			"warnings": [],
@@ -83,31 +83,31 @@
 		},
 		"test15.c": {
 			"success": true,
-			"hash": "4c71e4b09042",
-			"lines": 203,
+			"hash": "538e27bbb02e",
+			"lines": 205,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test15a.c": {
 			"success": true,
-			"hash": "cf03c8079eff",
-			"lines": 146,
+			"hash": "6e3af826d356",
+			"lines": 148,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test15b.c": {
 			"success": true,
-			"hash": "d755fc7c6837",
-			"lines": 203,
+			"hash": "383138573442",
+			"lines": 205,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test16.c": {
 			"success": true,
-			"hash": "44c9d67af512",
+			"hash": "c3ffad57ec99",
 			"lines": 32,
 			"errors": [],
 			"warnings": [],
@@ -115,7 +115,7 @@
 		},
 		"test16b.c": {
 			"success": true,
-			"hash": "530c4be496fc",
+			"hash": "513412d275e4",
 			"lines": 54,
 			"errors": [],
 			"warnings": [],
@@ -123,31 +123,31 @@
 		},
 		"test16c.c": {
 			"success": true,
-			"hash": "5cee9677bf82",
-			"lines": 67,
+			"hash": "3d8f24ce27a0",
+			"lines": 66,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test17.c": {
 			"success": true,
-			"hash": "c50f1b11941b",
-			"lines": 175,
+			"hash": "1acba5f554e3",
+			"lines": 172,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test18.c": {
 			"success": true,
-			"hash": "d26e250dc213",
-			"lines": 97,
+			"hash": "316b5744226f",
+			"lines": 99,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test19.c": {
 			"success": true,
-			"hash": "4aa5da94419d",
+			"hash": "dc45e5af0218",
 			"lines": 54,
 			"errors": [],
 			"warnings": [
@@ -157,15 +157,15 @@
 		},
 		"test1a.c": {
 			"success": true,
-			"hash": "0746e4833b82",
-			"lines": 140,
+			"hash": "e70a8ce7ad2f",
+			"lines": 142,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test1b.c": {
 			"success": true,
-			"hash": "4eddef27e978",
+			"hash": "5b8033282d48",
 			"lines": 89,
 			"errors": [],
 			"warnings": [],
@@ -173,15 +173,15 @@
 		},
 		"test1c.c": {
 			"success": true,
-			"hash": "e806c28cd115",
-			"lines": 80,
+			"hash": "4b848451cbd0",
+			"lines": 82,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test1d.c": {
 			"success": true,
-			"hash": "45092cdb2164",
+			"hash": "2ca000749e25",
 			"lines": 38,
 			"errors": [],
 			"warnings": [],
@@ -189,23 +189,23 @@
 		},
 		"test2.c": {
 			"success": true,
-			"hash": "2b49554a8ca3",
-			"lines": 74,
+			"hash": "710d600c520f",
+			"lines": 76,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test20.c": {
 			"success": true,
-			"hash": "31ee46ad9316",
-			"lines": 36,
+			"hash": "7578f52f21f7",
+			"lines": 35,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test20a.c": {
 			"success": true,
-			"hash": "72b6d9e562fe",
+			"hash": "516fda7c3c5c",
 			"lines": 33,
 			"errors": [],
 			"warnings": [],
@@ -213,7 +213,7 @@
 		},
 		"test20b.c": {
 			"success": true,
-			"hash": "8c9f52dcb2bb",
+			"hash": "94909dd5215b",
 			"lines": 33,
 			"errors": [],
 			"warnings": [
@@ -223,7 +223,7 @@
 		},
 		"test20c.c": {
 			"success": true,
-			"hash": "e8ae0cd129a5",
+			"hash": "7830e1fd15a1",
 			"lines": 46,
 			"errors": [],
 			"warnings": [],
@@ -231,7 +231,7 @@
 		},
 		"test20d.c": {
 			"success": true,
-			"hash": "5f4bd862cc5b",
+			"hash": "fdc8030086f9",
 			"lines": 32,
 			"errors": [],
 			"warnings": [],
@@ -239,7 +239,7 @@
 		},
 		"test20e.c": {
 			"success": true,
-			"hash": "85e659527fa7",
+			"hash": "13f7b7cbe4c1",
 			"lines": 31,
 			"errors": [],
 			"warnings": [],
@@ -247,7 +247,7 @@
 		},
 		"test20f.c": {
 			"success": true,
-			"hash": "64c39afdd8a5",
+			"hash": "82c96005324e",
 			"lines": 32,
 			"errors": [],
 			"warnings": [],
@@ -255,15 +255,15 @@
 		},
 		"test22.c": {
 			"success": true,
-			"hash": "a740473c81b9",
-			"lines": 202,
+			"hash": "57b9e61dd844",
+			"lines": 204,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test23.c": {
 			"success": true,
-			"hash": "b70d29ceb478",
+			"hash": "f96d5c3d299a",
 			"lines": 40,
 			"errors": [],
 			"warnings": [],
@@ -271,7 +271,7 @@
 		},
 		"test24.c": {
 			"success": true,
-			"hash": "a079945d5d7a",
+			"hash": "3b2bb6ba20d8",
 			"lines": 55,
 			"errors": [],
 			"warnings": [
@@ -281,7 +281,7 @@
 		},
 		"test26.c": {
 			"success": true,
-			"hash": "02a242c30a23",
+			"hash": "7e31d2208d14",
 			"lines": 47,
 			"errors": [],
 			"warnings": [],
@@ -289,7 +289,7 @@
 		},
 		"test27.c": {
 			"success": true,
-			"hash": "9f7c9fd5c60c",
+			"hash": "b0065809166f",
 			"lines": 36,
 			"errors": [],
 			"warnings": [],
@@ -297,7 +297,7 @@
 		},
 		"test27a.c": {
 			"success": true,
-			"hash": "6685fc73919b",
+			"hash": "904b80af7117",
 			"lines": 47,
 			"errors": [],
 			"warnings": [],
@@ -305,15 +305,15 @@
 		},
 		"test27b.c": {
 			"success": true,
-			"hash": "2ad6b4fb0e09",
-			"lines": 39,
+			"hash": "ce026f06529e",
+			"lines": 38,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test27c.c": {
 			"success": true,
-			"hash": "45949d05cc60",
+			"hash": "c06bd34bae32",
 			"lines": 46,
 			"errors": [],
 			"warnings": [],
@@ -321,7 +321,7 @@
 		},
 		"test27d.c": {
 			"success": true,
-			"hash": "add921cd1d37",
+			"hash": "81b845cd87af",
 			"lines": 47,
 			"errors": [],
 			"warnings": [],
@@ -329,7 +329,7 @@
 		},
 		"test27e.c": {
 			"success": true,
-			"hash": "7587a3bff48c",
+			"hash": "26652c6179f5",
 			"lines": 47,
 			"errors": [],
 			"warnings": [],
@@ -337,7 +337,7 @@
 		},
 		"test27f.c": {
 			"success": true,
-			"hash": "a96ef9ce52dd",
+			"hash": "b4c1c88221de",
 			"lines": 31,
 			"errors": [],
 			"warnings": [],
@@ -345,7 +345,7 @@
 		},
 		"test27g.c": {
 			"success": true,
-			"hash": "d17dcedfbda0",
+			"hash": "db375945fbf7",
 			"lines": 37,
 			"errors": [],
 			"warnings": [],
@@ -353,7 +353,7 @@
 		},
 		"test29.c": {
 			"success": true,
-			"hash": "14e616c5dad6",
+			"hash": "9d2ba9477c5a",
 			"lines": 86,
 			"errors": [],
 			"warnings": [],
@@ -361,15 +361,15 @@
 		},
 		"test29a.c": {
 			"success": true,
-			"hash": "1f2db2a422cd",
-			"lines": 81,
+			"hash": "1780744adac9",
+			"lines": 83,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test29b.c": {
 			"success": true,
-			"hash": "d44bcf78b5a4",
+			"hash": "3601a55b3117",
 			"lines": 47,
 			"errors": [],
 			"warnings": [],
@@ -377,16 +377,16 @@
 		},
 		"test30.c": {
 			"success": true,
-			"hash": "62df8053bfb6",
-			"lines": 169,
+			"hash": "097181b77ccc",
+			"lines": 170,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test31.c": {
 			"success": true,
-			"hash": "514473ad764b",
-			"lines": 162,
+			"hash": "f95130453a15",
+			"lines": 161,
 			"errors": [],
 			"warnings": [
 				"34:9 Condition expression should be of type 'bool'",
@@ -397,8 +397,8 @@
 		},
 		"test32.c": {
 			"success": true,
-			"hash": "6eec1e36cfa8",
-			"lines": 41,
+			"hash": "267803db7d4d",
+			"lines": 40,
 			"errors": [],
 			"warnings": [
 				"[object Object]:undefined Condition always true in if statement"
@@ -407,7 +407,7 @@
 		},
 		"test34.c": {
 			"success": true,
-			"hash": "f1003e275359",
+			"hash": "f3deaad5ba6d",
 			"lines": 39,
 			"errors": [],
 			"warnings": [],
@@ -415,23 +415,23 @@
 		},
 		"test35.c": {
 			"success": true,
-			"hash": "5dd7dcc72e56",
-			"lines": 114,
+			"hash": "0d3ac3f4fd52",
+			"lines": 115,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test36.c": {
 			"success": true,
-			"hash": "d7770ab7c143",
-			"lines": 42,
+			"hash": "75a419a7d1f8",
+			"lines": 40,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test36a.c": {
 			"success": true,
-			"hash": "7e22101f6c45",
+			"hash": "76772a14cee7",
 			"lines": 43,
 			"errors": [],
 			"warnings": [],
@@ -439,31 +439,31 @@
 		},
 		"test36b.c": {
 			"success": true,
-			"hash": "41b81dc35cb2",
-			"lines": 76,
+			"hash": "2a8557cc4619",
+			"lines": 78,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test36c.c": {
 			"success": true,
-			"hash": "e59a1524ce17",
-			"lines": 132,
+			"hash": "0650d734fbd6",
+			"lines": 134,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test37.c": {
 			"success": true,
-			"hash": "5280983bf672",
-			"lines": 89,
+			"hash": "5d08ff2e456b",
+			"lines": 91,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test37a.c": {
 			"success": true,
-			"hash": "91a52e5573e8",
+			"hash": "74e5dcd9a28c",
 			"lines": 41,
 			"errors": [],
 			"warnings": [],
@@ -471,7 +471,7 @@
 		},
 		"test4.c": {
 			"success": true,
-			"hash": "2d4481732c99",
+			"hash": "7c8f6f00cb43",
 			"lines": 30,
 			"errors": [],
 			"warnings": [],
@@ -479,23 +479,23 @@
 		},
 		"test6.c": {
 			"success": true,
-			"hash": "b2aa5dabb062",
-			"lines": 38,
+			"hash": "2ae0662cd7c9",
+			"lines": 37,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test7a.c": {
 			"success": true,
-			"hash": "a17afc83ab4a",
-			"lines": 68,
+			"hash": "d754da6bad67",
+			"lines": 62,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test7b.c": {
 			"success": true,
-			"hash": "2d4481732c99",
+			"hash": "7c8f6f00cb43",
 			"lines": 30,
 			"errors": [],
 			"warnings": [],
@@ -503,39 +503,39 @@
 		},
 		"test7c.c": {
 			"success": true,
-			"hash": "ac02c2969d84",
-			"lines": 51,
+			"hash": "0d335163087a",
+			"lines": 49,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test7d.c": {
 			"success": true,
-			"hash": "017a88f33645",
-			"lines": 57,
+			"hash": "1ccdd4d8d1dd",
+			"lines": 56,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test7e.c": {
 			"success": true,
-			"hash": "5c20b176dd09",
-			"lines": 190,
+			"hash": "1c8bf046814d",
+			"lines": 192,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test7f.c": {
 			"success": true,
-			"hash": "924d8f6785d1",
-			"lines": 58,
+			"hash": "912ed0261793",
+			"lines": 57,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test7h.c": {
 			"success": true,
-			"hash": "c6a6fab20529",
+			"hash": "0e44cdbb274c",
 			"lines": 34,
 			"errors": [],
 			"warnings": [],
@@ -543,15 +543,15 @@
 		},
 		"test8.c": {
 			"success": true,
-			"hash": "a89a3fab8544",
-			"lines": 77,
+			"hash": "37504fee0c16",
+			"lines": 79,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test9.c": {
 			"success": true,
-			"hash": "d721a984b23b",
+			"hash": "ef857113090e",
 			"lines": 72,
 			"errors": [],
 			"warnings": [],

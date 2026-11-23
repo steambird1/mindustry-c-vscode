@@ -295,8 +295,13 @@ function parameterType(
 	const dimensions = Array.isArray(parameter.arrayDimensions) ? parameter.arrayDimensions : [];
 	const suffix = dimensions
 		.map(dimension => {
-			const value = dimension && typeof dimension === 'object' ? (dimension as AstNode).value : undefined;
-			return `[${typeof value === 'number' ? value : ''}]`;
+			const node = dimension && typeof dimension === 'object' ? (dimension as AstNode) : null;
+			// `int a[*][4]`: a prototype's outermost dimension has no bound yet.
+			if (node?.type === 'VlaStar') return '[*]';
+			if (typeof node?.value === 'number') return `[${node.value}]`;
+			// A VLA bound (`int a[n][4]`) is an identifier; keep it readable.
+			if (typeof node?.name === 'string' && node.name) return `[${node.name}]`;
+			return '[]';
 		})
 		.join('');
 
@@ -308,10 +313,41 @@ function parameterType(
 	}
 
 	// No source to read (an untitled buffer): the specifier is all there is.
-	const specifier = parameter.type as AstNode | null;
-	const base = specifier && typeof specifier.typeName === 'string' ? specifier.typeName : '?';
-	const depth = specifier && typeof specifier.pointerDepth === 'number' ? specifier.pointerDepth : 0;
-	return `${base}${suffix}${depth > 0 ? ` ${'*'.repeat(depth)}` : ''}`;
+	return `${specifierBase(parameter.type as AstNode | null)}${suffix}`;
+}
+
+/**
+ * The type keyword in front of a parameter, from either shape the analyser
+ * leaves behind.
+ *
+ * Before analysis this is a `TypeSpecifier` with `typeName` and
+ * `pointerDepth`. Afterwards an array or pointer parameter may instead hold a
+ * resolved `TypeInfo` whose element type sits one or more `pointerTo` links
+ * down, so reading `typeName` alone renders it as `?`.
+ */
+function specifierBase(specifier: AstNode | null): string {
+	if (!specifier) return '?';
+	if (typeof specifier.typeName === 'string') {
+		const depth = typeof specifier.pointerDepth === 'number' ? specifier.pointerDepth : 0;
+		return `${specifier.typeName}${depth > 0 ? ` ${'*'.repeat(depth)}` : ''}`;
+	}
+
+	let resolved = specifier as unknown as { kind?: string; name?: string; pointerTo?: unknown } | null;
+	let stars = 0;
+	while (resolved) {
+		if (resolved.kind === 'array') {
+			resolved = resolved.pointerTo as typeof resolved;
+			continue;
+		}
+		if (resolved.kind === 'pointer') {
+			stars++;
+			resolved = resolved.pointerTo as typeof resolved;
+			continue;
+		}
+		break;
+	}
+	const name = resolved && typeof resolved.name === 'string' && resolved.name ? resolved.name : '?';
+	return `${name}${stars > 0 ? ` ${'*'.repeat(stars)}` : ''}`;
 }
 
 /**
@@ -1520,6 +1556,7 @@ const DECLARATION_WORDS = new Set([
 	'near',
 	'persistent',
 	'remote',
+	'shared',
 	'signed',
 	'unsigned',
 	'short',

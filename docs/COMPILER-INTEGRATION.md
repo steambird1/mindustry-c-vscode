@@ -375,6 +375,13 @@ silently:
   `note:` line so they do not drown out our own warnings. The duplicate
   `POINTER_TYPE` and `REMOTE` keys that used to be on this list were removed
   upstream.
+- **`f(void)` counts as one parameter.** `parseParameter` turns the `void` into
+  a `Parameter`, so calling `f()` fails with
+  `E_SEMANTIC_ARGUMENT_COUNT: expects 1 arguments`. `main(void)` works only
+  because `main` is not called from source. This has been true since the first
+  public parser (`52fd9f5`, 2026-08-19) and is not a regression; the index drops
+  the unnamed `void` parameter so the editor shows `f()`. Until upstream fixes
+  it, write `f()` for user functions.
 
 One regression recorded here was fixed upstream in `6d95d76`: assigning a
 struct value to a memory struct-array element (`sts[3] = {222, 333};` or the
@@ -428,6 +435,22 @@ these quirks rather than patching them into the compiler:
   indexed when the walk reaches them. The index has no block ranges, so two
   types with the same name shadow each other in completion; hover and
   references still use the resolved analyser type.
+
+### Variable length arrays and `shared`
+
+`f2e8921..fd1c6c5` added C99 variable length arrays, VLA typedefs and `[*]`
+prototype parameters; `92449a5` added the `shared` address space. The index
+follows both without patching the compiler:
+
+- `shared` is a qualifier in front of the type (`shared int *p`), like `const`
+  and `remote`, so it is part of the declaration words the documentation
+  lookup walks back over. Without it, a comment above a `shared` declaration
+  was skipped.
+- A parameter's dimension is no longer always a number. A definition keeps its
+  runtime bound (`int a[n][4]`), which signature help renders as `[n][4]`
+  instead of an empty `[]`. A `[*]` dimension renders as `[*]`, but the
+  analyser removes a prototype-only function from the AST, so in practice a
+  signature comes from the definition and shows the bound.
 
 ### Structured diagnostics
 
