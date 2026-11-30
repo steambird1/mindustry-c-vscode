@@ -29,6 +29,9 @@ out/compiler/**
 out/probe.mjs
 # Backups written by scripts/sync-compiler.mjs; never part of a build.
 out/compiler-wip/**
+# Run logs and hash dumps left behind while checking a compiler sync.
+out/*.log
+out/*.json
 
 # --- project files ---
 .vscode/**

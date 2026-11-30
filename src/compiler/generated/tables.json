@@ -97,6 +97,7 @@
 		"max",
 		"memcpy",
 		"memsp",
+		"memsp_near",
 		"min",
 		"op",
 		"pow",
@@ -111,6 +112,7 @@
 		"sensor",
 		"set",
 		"sin",
+		"slice",
 		"sqrt",
 		"stop",
 		"stricteq",
@@ -169,9 +171,11 @@
 		"rand": "float rand(float)",
 		"memcpy": "void memcpy(void*, void*, unsigned)",
 		"memsp": "void* memsp(device, int)",
+		"memsp_near": "near* void memsp_near(device, int)",
 		"byname": "void* byname(…)",
 		"vecalias": "void vecalias(…)",
 		"veccpy": "void veccpy(…)",
+		"slice": "int slice(…)",
 		"remote": "void* remote(…)"
 	},
 	"processorVariables": [

@@ -30,10 +30,11 @@ git apply -R ../patches/0001-expose-prepare-and-analyze.patch   # revert
 ```
 
 Both are verified **behaviour-neutral**: with them applied, every file in
-`compiler/testers/*.c` produces byte-identical output, diagnostics and warnings
-compared to a compiler with them reverted. `npm run patches:verify` proves that
-on each run rather than trusting a review of the diff, and
-`npm run test:golden` pins the fingerprints.
+`compiler/testers/*.c` and in the positive regression suite
+`compiler/testers/unit_tests/check/*.c` produces byte-identical output,
+diagnostics and warnings compared to a compiler with them reverted.
+`npm run patches:verify` proves that on each run rather than trusting a review
+of the diff, and `npm run test:golden` pins the fingerprints.
 
 ### Updating the compiler
 

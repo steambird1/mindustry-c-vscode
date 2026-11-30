@@ -5,18 +5,20 @@
  * The extension is a front end for someone else's compiler. When the output
  * changes, the user has to be told it changed, and the only honest way to know
  * is to have recorded what it was. This compiles every file in
- * `compiler/testers/` and compares a fingerprint per file against
- * `test/golden/compile.json`.
+ * `compiler/testers/` and in the positive regression suite
+ * `compiler/testers/unit_tests/check/`, and compares a fingerprint per file
+ * against `test/golden/compile.json`.
  *
  *   node scripts/golden-compile.mjs            # compare
  *   node scripts/golden-compile.mjs --update   # re-record
  *
- * Only files that compile successfully are recorded. The 13 testers that fail
+ * Only files that compile successfully are recorded. The testers that fail
  * today fail for reasons unrelated to this extension (unimplemented intrinsics,
  * a `targetTypeRaw.duplicate` that does not exist, an undeclared identifier in
- * a codegen path); pinning their fingerprints would mean re-recording on every
- * compiler bug fix. A file that *starts* compiling shows up as a new entry and
- * is worth a look; a file that *stops* compiling is always a failure.
+ * a codegen path, a test that needs a `.js` compiler extension). Pinning their
+ * fingerprints would mean re-recording on every compiler bug fix. A file that
+ * *starts* compiling shows up as a new entry and is worth a look; a file that
+ * *stops* compiling is always a failure.
  */
 import fs from 'node:fs';
 import path from 'node:path';

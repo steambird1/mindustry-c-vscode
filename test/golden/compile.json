@@ -1,6 +1,16 @@
 {
-	"compiler": "fd1c6c5",
+	"compiler": "a26a36a",
 	"files": {
+		"elec_control.c": {
+			"success": true,
+			"hash": "7ed8c508e944",
+			"lines": 150,
+			"errors": [],
+			"warnings": [
+				"77:8 Condition expression should be of type 'bool'"
+			],
+			"fatal": null
+		},
 		"sample1.c": {
 			"success": true,
 			"hash": "c23d226c57f1",
@@ -43,8 +53,8 @@
 		},
 		"test11.c": {
 			"success": true,
-			"hash": "0490871e3f73",
-			"lines": 51,
+			"hash": "30530ed2e1bc",
+			"lines": 44,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -165,7 +175,7 @@
 		},
 		"test1b.c": {
 			"success": true,
-			"hash": "5b8033282d48",
+			"hash": "daade84a081e",
 			"lines": 89,
 			"errors": [],
 			"warnings": [],
@@ -377,8 +387,8 @@
 		},
 		"test30.c": {
 			"success": true,
-			"hash": "097181b77ccc",
-			"lines": 170,
+			"hash": "639197f5ef7f",
+			"lines": 130,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -477,6 +487,22 @@
 			"warnings": [],
 			"fatal": null
 		},
+		"test5.c": {
+			"success": true,
+			"hash": "b03ac8bc0eba",
+			"lines": 65,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"test5a.c": {
+			"success": true,
+			"hash": "52c423c08bd2",
+			"lines": 60,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
 		"test6.c": {
 			"success": true,
 			"hash": "2ae0662cd7c9",
@@ -487,8 +513,8 @@
 		},
 		"test7a.c": {
 			"success": true,
-			"hash": "d754da6bad67",
-			"lines": 62,
+			"hash": "539535afdb66",
+			"lines": 38,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -553,6 +579,2770 @@
 			"success": true,
 			"hash": "ef857113090e",
 			"lines": 72,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/m1.c": {
+			"success": true,
+			"hash": "af7df2de9bef",
+			"lines": 84,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/m2.c": {
+			"success": true,
+			"hash": "2a49e329bda3",
+			"lines": 71,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/m3.c": {
+			"success": true,
+			"hash": "7c92e31f8bc4",
+			"lines": 87,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/memsp2.c": {
+			"success": true,
+			"hash": "2687cf4ceffc",
+			"lines": 61,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/memsp3.c": {
+			"success": true,
+			"hash": "26c5b38bb1e6",
+			"lines": 40,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/n1.c": {
+			"success": true,
+			"hash": "15dacf6e6d8b",
+			"lines": 224,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/n2.c": {
+			"success": true,
+			"hash": "2b802d67e699",
+			"lines": 242,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/rw1.c": {
+			"success": true,
+			"hash": "7bd65da23af2",
+			"lines": 34,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/rw2.c": {
+			"success": true,
+			"hash": "ade75891de86",
+			"lines": 34,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/seq1.c": {
+			"success": true,
+			"hash": "74ba3be008c2",
+			"lines": 39,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t01_arith.c": {
+			"success": true,
+			"hash": "51b37a021163",
+			"lines": 38,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t02_loops.c": {
+			"success": true,
+			"hash": "3f3d99f63631",
+			"lines": 45,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t03_array.c": {
+			"success": true,
+			"hash": "e0e110d149ae",
+			"lines": 206,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t04_constarray.c": {
+			"success": true,
+			"hash": "81e2b94310d9",
+			"lines": 138,
+			"errors": [],
+			"warnings": [
+				"[object Object]:undefined Condition always true in if statement"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t05_struct.c": {
+			"success": true,
+			"hash": "92324d7e2499",
+			"lines": 176,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t06_recursion.c": {
+			"success": true,
+			"hash": "deafea321463",
+			"lines": 410,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t07_pointer.c": {
+			"success": true,
+			"hash": "c09de49ad899",
+			"lines": 166,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t08_string.c": {
+			"success": true,
+			"hash": "b599574d6ff4",
+			"lines": 40,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t09_encoded.c": {
+			"success": true,
+			"hash": "0a57980601a0",
+			"lines": 45,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t100_array_param_noinline.c": {
+			"success": true,
+			"hash": "d020ecfc8a52",
+			"lines": 125,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t101_remote_lookup_peer.c": {
+			"success": true,
+			"hash": "2252fe85f01d",
+			"lines": 39,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t102_remote_mixed_peer.c": {
+			"success": true,
+			"hash": "44c41e395bc0",
+			"lines": 54,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t103_remote_not_local.c": {
+			"success": true,
+			"hash": "4ce85a0b763a",
+			"lines": 39,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t104_remote_ptr_byname.c": {
+			"success": true,
+			"hash": "d31612bf9976",
+			"lines": 43,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t105_peterson.c": {
+			"success": true,
+			"hash": "9b9a92374fe4",
+			"lines": 84,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t106_peterson3.c": {
+			"success": true,
+			"hash": "e8d03cebabe1",
+			"lines": 112,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t107_auto_array_reprs.c": {
+			"success": true,
+			"hash": "ccb7f1d145f4",
+			"lines": 313,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t108_peterson_auto.c": {
+			"success": true,
+			"hash": "1ce8e252d34b",
+			"lines": 152,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t109_auto_pointer_reprs.c": {
+			"success": true,
+			"hash": "94e2c8aec449",
+			"lines": 36,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t10_big.c": {
+			"success": true,
+			"hash": "1b81cc15bbf0",
+			"lines": 159,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t110_overload_pragma.c": {
+			"success": true,
+			"hash": "c18f228bd4e8",
+			"lines": 105,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t111_struct_auto.c": {
+			"success": true,
+			"hash": "f65c3c79fc85",
+			"lines": 228,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t112_auto_mixed_pointer_reprs.c": {
+			"success": true,
+			"hash": "b3bd47619df9",
+			"lines": 109,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t113_auto_function_pointer.c": {
+			"success": true,
+			"hash": "653b7d954eee",
+			"lines": 98,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t114_fp_memory_array.c": {
+			"success": true,
+			"hash": "923852fdbb19",
+			"lines": 94,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t115_fp_handle_array.c": {
+			"success": true,
+			"hash": "ea4c8f4b86cb",
+			"lines": 121,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t116_fp_memory_as_handle.c": {
+			"success": true,
+			"hash": "2221547e1c38",
+			"lines": 78,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t117_auto_scalar_overload.c": {
+			"success": true,
+			"hash": "e2044faa8365",
+			"lines": 61,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t118_addr_of_remote.c": {
+			"success": true,
+			"hash": "dbf7ff9745bc",
+			"lines": 154,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t119_sensor_property_variable.c": {
+			"success": true,
+			"hash": "2d89c3aa723b",
+			"lines": 54,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t11_nested.c": {
+			"success": true,
+			"hash": "395243811e82",
+			"lines": 46,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t120_remote_increment.c": {
+			"success": true,
+			"hash": "6dc49c9226c7",
+			"lines": 55,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t121_remote_pointer_into_array.c": {
+			"success": true,
+			"hash": "34e4b81fca9f",
+			"lines": 49,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t122_remote_scalar_arithmetic.c": {
+			"success": true,
+			"hash": "0ceb003933a9",
+			"lines": 48,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t123_remote_bidirectional.c": {
+			"success": true,
+			"hash": "a18cb5327e83",
+			"lines": 65,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t124_struct_nested.c": {
+			"success": true,
+			"hash": "54e47f1fdf5b",
+			"lines": 151,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t125_struct_name_packet_argument.c": {
+			"success": true,
+			"hash": "7410d38401a6",
+			"lines": 48,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t126_struct_byname_member.c": {
+			"success": true,
+			"hash": "898fc41ef453",
+			"lines": 93,
+			"errors": [],
+			"warnings": [
+				"23:13 byname(&q) points at a local: its register name may change"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t127_struct_byname_member_in_memory.c": {
+			"success": true,
+			"hash": "e3967e295f85",
+			"lines": 53,
+			"errors": [],
+			"warnings": [
+				"11:13 byname(&q) points at a local: its register name may change"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t128_self_referential_struct.c": {
+			"success": true,
+			"hash": "ac975e222e49",
+			"lines": 53,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t129_pointer_member_deref.c": {
+			"success": true,
+			"hash": "ae7e1049824a",
+			"lines": 53,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t12_ptrmix.c": {
+			"success": true,
+			"hash": "b7a2b45f11d5",
+			"lines": 153,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t130_handle_packed.c": {
+			"success": true,
+			"hash": "5b585ee1fa42",
+			"lines": 88,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t131_bitwise_64bit.c": {
+			"success": true,
+			"hash": "43ae2561a5cf",
+			"lines": 33,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t132_struct_template_instances.c": {
+			"success": true,
+			"hash": "e9a1b227e8fe",
+			"lines": 96,
+			"errors": [],
+			"warnings": [
+				"13:11 byname(&s) points at a local: its register name may change"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t133_struct_template_by_value.c": {
+			"success": true,
+			"hash": "d03f512180d9",
+			"lines": 42,
+			"errors": [],
+			"warnings": [
+				"15:11 byname(&s) points at a local: its register name may change"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t134_struct_template_by_pointer.c": {
+			"success": true,
+			"hash": "38ebfc9d0eee",
+			"lines": 51,
+			"errors": [],
+			"warnings": [
+				"16:11 byname(&s) points at a local: its register name may change"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t135_struct_template_multi_member.c": {
+			"success": true,
+			"hash": "c42807d8df14",
+			"lines": 108,
+			"errors": [],
+			"warnings": [
+				"19:11 byname(&s) points at a local: its register name may change"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t136_template_function_to_pointer.c": {
+			"success": true,
+			"hash": "2e56a58093ce",
+			"lines": 62,
+			"errors": [],
+			"warnings": [
+				"16:10 byname(&s) points at a local: its register name may change"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t137_addressed_fn_direct_call.c": {
+			"success": true,
+			"hash": "c7e1eebc6cc0",
+			"lines": 53,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t138_byname_qualifier_local.c": {
+			"success": true,
+			"hash": "1c31b51feaca",
+			"lines": 36,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t139_byname_assignment.c": {
+			"success": true,
+			"hash": "3391a0a4af6d",
+			"lines": 36,
+			"errors": [],
+			"warnings": [
+				"9:9 byname(&w) points at a local: its register name may change"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t13_widthof_basic.c": {
+			"success": true,
+			"hash": "1d9630d4b21b",
+			"lines": 38,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t140_byname_global_target.c": {
+			"success": true,
+			"hash": "c296b6cdf393",
+			"lines": 35,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t141_byname_parameter.c": {
+			"success": true,
+			"hash": "7b8f2bb1aaeb",
+			"lines": 35,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t142_byname_two_pointers.c": {
+			"success": true,
+			"hash": "f5244d6e3deb",
+			"lines": 38,
+			"errors": [],
+			"warnings": [
+				"9:21 byname(&w) points at a local: its register name may change"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t143_auto_mixed_pointer_reprs_globals.c": {
+			"success": true,
+			"hash": "a28d50a4cf17",
+			"lines": 63,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t144_fnptr_pointer_pragma.c": {
+			"success": true,
+			"hash": "aa6114d52b2c",
+			"lines": 98,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t145_inlined_unsized_array_param.c": {
+			"success": true,
+			"hash": "8076b647e30d",
+			"lines": 151,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t146_open_array_param.c": {
+			"success": true,
+			"hash": "b23481ae0f59",
+			"lines": 224,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t147_open_array_param_fnptr.c": {
+			"success": true,
+			"hash": "04facdf3bbe8",
+			"lines": 156,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t148_open_array_two_lengths.c": {
+			"success": true,
+			"hash": "52d670d8df8e",
+			"lines": 113,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t149_open_array_variable.c": {
+			"success": true,
+			"hash": "b09cf0bed4d8",
+			"lines": 411,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t14_widthof_pointers.c": {
+			"success": true,
+			"hash": "0ea8c62a0c69",
+			"lines": 38,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t150_unbound_handle.c": {
+			"success": true,
+			"hash": "d0629d64eea6",
+			"lines": 275,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t151_unbound_handle_call.c": {
+			"success": true,
+			"hash": "588e9bab1ed7",
+			"lines": 118,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t152_vecalias.c": {
+			"success": true,
+			"hash": "79c0843194c2",
+			"lines": 80,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t153_veccpy.c": {
+			"success": true,
+			"hash": "8def24eca8c2",
+			"lines": 70,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t154_veccpy_handle.c": {
+			"success": true,
+			"hash": "0309e376b883",
+			"lines": 114,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t155_veccpy_clamps.c": {
+			"success": true,
+			"hash": "f5c5ee492ca5",
+			"lines": 170,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t156_veccpy_remote.c": {
+			"success": true,
+			"hash": "5070dd8349f9",
+			"lines": 111,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t157_loop_local_init.c": {
+			"success": true,
+			"hash": "32050fc7e016",
+			"lines": 38,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t158_inline_in_loopbody_noreport.c": {
+			"success": true,
+			"hash": "f31e13af9d02",
+			"lines": 34,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t159_overload_by_arity.c": {
+			"success": true,
+			"hash": "6c3794e9c887",
+			"lines": 120,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t15_widthof_arrays.c": {
+			"success": true,
+			"hash": "58e392884c9d",
+			"lines": 37,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t160_typedef_data_pointer_alias.c": {
+			"success": true,
+			"hash": "82e7f2573fbe",
+			"lines": 161,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t161_remote_addr_diff.c": {
+			"success": true,
+			"hash": "8949f6033444",
+			"lines": 103,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t162_char_literal_is_int.c": {
+			"success": true,
+			"hash": "3e7927bc4c37",
+			"lines": 42,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t163_for_clauses.c": {
+			"success": true,
+			"hash": "cfeb3535bb82",
+			"lines": 42,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t164_array_assignment_copy.c": {
+			"success": true,
+			"hash": "405014196869",
+			"lines": 70,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t165_array_assignment_copy_registers.c": {
+			"success": true,
+			"hash": "d591cb413e64",
+			"lines": 62,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t166_global_element_address.c": {
+			"success": true,
+			"hash": "6a0fd579d49a",
+			"lines": 81,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t167_handle_param_element_write.c": {
+			"success": true,
+			"hash": "d583c37a8783",
+			"lines": 211,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t168_sized_param_receives_handle.c": {
+			"success": true,
+			"hash": "8f3fbd136dff",
+			"lines": 117,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t169_alias_element_write.c": {
+			"success": true,
+			"hash": "e0ea7cc6e041",
+			"lines": 128,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t16_widthof_structs.c": {
+			"success": true,
+			"hash": "01ae7f005c86",
+			"lines": 36,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t170_do_while.c": {
+			"success": true,
+			"hash": "5081d8f7c885",
+			"lines": 66,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t171_do_while_optimized.c": {
+			"success": true,
+			"hash": "a83e4b5ff49a",
+			"lines": 34,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t172_switch.c": {
+			"success": true,
+			"hash": "63079385ec94",
+			"lines": 61,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t173_switch_loop_nesting.c": {
+			"success": true,
+			"hash": "bc1c705a35c6",
+			"lines": 101,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t174_switch_const_fold.c": {
+			"success": true,
+			"hash": "98cf4d368c85",
+			"lines": 34,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t175_switch_no_fold.c": {
+			"success": true,
+			"hash": "41c59498c2ee",
+			"lines": 60,
+			"errors": [],
+			"warnings": [
+				"25:8 Condition expression should be of type 'bool'"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t176_switch_loop_sim.c": {
+			"success": true,
+			"hash": "05d5e7dc0f8c",
+			"lines": 36,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t177_switch_encoded_table.c": {
+			"success": true,
+			"hash": "9c789f8516b4",
+			"lines": 99,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t178_switch_encoded_fallback.c": {
+			"success": true,
+			"hash": "be60efd9e957",
+			"lines": 77,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t179_switch_encoded_semantics.c": {
+			"success": true,
+			"hash": "cb30080f03f4",
+			"lines": 132,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t17_widthof_expressions.c": {
+			"success": true,
+			"hash": "daa8fee351ae",
+			"lines": 81,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t180_switch_table_off.c": {
+			"success": true,
+			"hash": "571d08d3c706",
+			"lines": 82,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t181_switch_table_force.c": {
+			"success": true,
+			"hash": "173c8f5e2435",
+			"lines": 72,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t182_for_switch_accum.c": {
+			"success": true,
+			"hash": "4149ddd3f4ca",
+			"lines": 34,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t183_for_init_scope.c": {
+			"success": true,
+			"hash": "0b192e9ae91c",
+			"lines": 36,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t184_for_side_effect_switch.c": {
+			"success": true,
+			"hash": "7f84576452fa",
+			"lines": 81,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t185_shift_operators.c": {
+			"success": true,
+			"hash": "bc8c4be5a989",
+			"lines": 69,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t186_static_run_lifetime.c": {
+			"success": true,
+			"hash": "6bc0342c2f11",
+			"lines": 60,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t187_persistent_run_lifetime.c": {
+			"success": true,
+			"hash": "854b6c08a43e",
+			"lines": 63,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t188_lifetime_storage_shapes.c": {
+			"success": true,
+			"hash": "1710e3c0073a",
+			"lines": 137,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t189_extern_initializer.c": {
+			"success": true,
+			"hash": "4f332b875616",
+			"lines": 41,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t18_boolret.c": {
+			"success": true,
+			"hash": "024aa8311e1e",
+			"lines": 79,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t190_nested_struct_init.c": {
+			"success": true,
+			"hash": "87697d974ba1",
+			"lines": 110,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t191_char_is_numeric.c": {
+			"success": true,
+			"hash": "b18983e2ce01",
+			"lines": 144,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t192_string_t_and_view.c": {
+			"success": true,
+			"hash": "ed3b5d36472d",
+			"lines": 136,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t193_const_char_pointer.c": {
+			"success": true,
+			"hash": "47700e8a5b8f",
+			"lines": 145,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t194_char_string_helpers.c": {
+			"success": true,
+			"hash": "f6ddda6aebc1",
+			"lines": 377,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t195_legacy_char_string.c": {
+			"success": true,
+			"hash": "5b3002397081",
+			"lines": 37,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t196_integral_builtin_no_floor.c": {
+			"success": true,
+			"hash": "1cd6557d74d8",
+			"lines": 38,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t197_short_circuit.c": {
+			"success": true,
+			"hash": "a1d665cf3670",
+			"lines": 113,
+			"errors": [],
+			"warnings": [
+				"33:10 Condition expression should be of type 'bool'"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t198_stdbool_header.c": {
+			"success": true,
+			"hash": "64f8c38a4bb2",
+			"lines": 36,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t199_enum.c": {
+			"success": true,
+			"hash": "d38a3a536ed1",
+			"lines": 87,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t19_encoded200.c": {
+			"success": true,
+			"hash": "c4c444aaa6dc",
+			"lines": 47,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t200_typedef_struct.c": {
+			"success": true,
+			"hash": "ead660923212",
+			"lines": 169,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t201_printf.c": {
+			"success": true,
+			"hash": "f18310c2c01c",
+			"lines": 33,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t202_assert_true.c": {
+			"success": true,
+			"hash": "cc5edd72e6f0",
+			"lines": 38,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t203_assert_stops.c": {
+			"success": true,
+			"hash": "8c7190a33546",
+			"lines": 36,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t204_union_memory.c": {
+			"success": true,
+			"hash": "7637cec015f6",
+			"lines": 157,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t205_bitfield_register.c": {
+			"success": true,
+			"hash": "06232316e7b0",
+			"lines": 148,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t206_bitfield_memory.c": {
+			"success": true,
+			"hash": "c4841dc4a13a",
+			"lines": 118,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t207_signed_bitfield.c": {
+			"success": true,
+			"hash": "68a31b9260da",
+			"lines": 170,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t208_function_prototypes.c": {
+			"success": true,
+			"hash": "136043dcd5d8",
+			"lines": 40,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t209_auto_prototype.c": {
+			"success": true,
+			"hash": "66842f238ea3",
+			"lines": 34,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t20_encoded_same.c": {
+			"success": true,
+			"hash": "dab27cf5476b",
+			"lines": 47,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t210_struct_forward.c": {
+			"success": true,
+			"hash": "b4e23747c896",
+			"lines": 228,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t211_template_struct_forward.c": {
+			"success": true,
+			"hash": "a5107f439110",
+			"lines": 104,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t212_block_scope.c": {
+			"success": true,
+			"hash": "1a0e5c03d5c6",
+			"lines": 41,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t213_enum_members.c": {
+			"success": true,
+			"hash": "c3b82a5469cd",
+			"lines": 108,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t214_low_version_printf.c": {
+			"success": true,
+			"hash": "baef52fedb29",
+			"lines": 153,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t215_printf_fields.c": {
+			"success": true,
+			"hash": "a91491a6ee16",
+			"lines": 91,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t216_outparam_amp_low_version.c": {
+			"success": true,
+			"hash": "3a81dc53d52c",
+			"lines": 89,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t218_printf_runtime_int.c": {
+			"success": true,
+			"hash": "c8d80ea07e45",
+			"lines": 247,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t219_printf_runtime_float.c": {
+			"success": true,
+			"hash": "05e52b470086",
+			"lines": 302,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t21_traditional.c": {
+			"success": true,
+			"hash": "70898b03edbc",
+			"lines": 43,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t220_printf_runtime_string.c": {
+			"success": true,
+			"hash": "d2a722663783",
+			"lines": 171,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t221_printf_runtime_low_version.c": {
+			"success": true,
+			"hash": "846bfa1a5e98",
+			"lines": 351,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t222_c99_headers.c": {
+			"success": true,
+			"hash": "45380e1ffe2e",
+			"lines": 971,
+			"errors": [],
+			"warnings": [
+				"18:9 Loop condition should be of type 'bool'",
+				"23:9 Loop condition should be of type 'bool'",
+				"24:36 Condition expression should be of type 'bool'",
+				"25:36 Condition expression should be of type 'bool'",
+				"37:9 Loop condition should be of type 'bool'",
+				"55:9 Loop condition should be of type 'bool'"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t223_assert_ndebug.c": {
+			"success": true,
+			"hash": "8f883532e7ea",
+			"lines": 33,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t224_static_assert_func.c": {
+			"success": true,
+			"hash": "6cc93aef6a48",
+			"lines": 90,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t225_designated_initializers.c": {
+			"success": true,
+			"hash": "2d8b8f8f7a90",
+			"lines": 95,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t226_macro_operators.c": {
+			"success": true,
+			"hash": "f09809ba9e2c",
+			"lines": 37,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t227_compound_literals.c": {
+			"success": true,
+			"hash": "a523f493d24a",
+			"lines": 498,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t228_compound_array_initializers.c": {
+			"success": true,
+			"hash": "2619677d5c04",
+			"lines": 143,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t229_extern_array_export.c": {
+			"success": true,
+			"hash": "5d32a612911c",
+			"lines": 82,
+			"errors": [],
+			"warnings": [
+				"17:12 'handle' is an array handle, which packs local helper entry points; 'extern' cannot make it accessible to another processor. Bind a concrete array, or expose an array with a fixed layout instead."
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t22_content_ids.c": {
+			"success": true,
+			"hash": "2a1c8efd137b",
+			"lines": 52,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t230_alias_remote.c": {
+			"success": true,
+			"hash": "e9ad9845e89c",
+			"lines": 62,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t231_extern_lifetimes.c": {
+			"success": true,
+			"hash": "d73679eff5d6",
+			"lines": 52,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t232_local_multidim_arrays.c": {
+			"success": true,
+			"hash": "a11e5b512b54",
+			"lines": 39,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t233_multidim_handles.c": {
+			"success": true,
+			"hash": "827e52e40e14",
+			"lines": 148,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t234_remote_multidim.c": {
+			"success": true,
+			"hash": "df6589a5de01",
+			"lines": 62,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t235_remote_multidim_peer.c": {
+			"success": true,
+			"hash": "1ffad7ed1279",
+			"lines": 44,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t236_complex_array_memory.c": {
+			"success": true,
+			"hash": "470796319a77",
+			"lines": 101,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t237_byname_pointer_arrays.c": {
+			"success": true,
+			"hash": "1fd6a3b8712d",
+			"lines": 109,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t238_register_struct_arrays.c": {
+			"success": true,
+			"hash": "623fe221992e",
+			"lines": 72,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t239_multidim_register_struct.c": {
+			"success": true,
+			"hash": "f288c51c01bd",
+			"lines": 57,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t23_pragma_id.c": {
+			"success": true,
+			"hash": "3abb54f4a78f",
+			"lines": 38,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t240_dynamic_register_structs.c": {
+			"success": true,
+			"hash": "7e78bb31558a",
+			"lines": 160,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t241_complex_struct_arrays.c": {
+			"success": true,
+			"hash": "37266599723e",
+			"lines": 71,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t242_complex_struct_memory.c": {
+			"success": true,
+			"hash": "ac1ba70664c7",
+			"lines": 192,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t243_register_bitfield_structs.c": {
+			"success": true,
+			"hash": "22a5b701cdc6",
+			"lines": 230,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t244_register_byname_structs.c": {
+			"success": true,
+			"hash": "f5e2f1af2f80",
+			"lines": 182,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t245_memory_struct_assignments.c": {
+			"success": true,
+			"hash": "333f3a0a2c39",
+			"lines": 274,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t246_remote_struct_arrays.c": {
+			"success": true,
+			"hash": "5aa2f0607a7d",
+			"lines": 59,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t247_remote_multidim_structs.c": {
+			"success": true,
+			"hash": "6611778dce3f",
+			"lines": 215,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t248_remote_byname_check.c": {
+			"success": true,
+			"hash": "9218c8f43433",
+			"lines": 56,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t249_remote_check_handler.c": {
+			"success": true,
+			"hash": "96ff08855fd1",
+			"lines": 52,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t24_pragma_var.c": {
+			"success": true,
+			"hash": "ce31fc86364b",
+			"lines": 35,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t250_remote_check_disabled.c": {
+			"success": true,
+			"hash": "e0c479a49158",
+			"lines": 39,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t251_persistent_register_struct_zero.c": {
+			"success": true,
+			"hash": "790a99023c6a",
+			"lines": 71,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t252_lookup_handle_helper.c": {
+			"success": true,
+			"hash": "9650f4b96071",
+			"lines": 80,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t253_packed_lookup_struct.c": {
+			"success": true,
+			"hash": "77eabafa15f6",
+			"lines": 73,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t254_remote_lookup_packed_struct.c": {
+			"success": true,
+			"hash": "ea0e8853a25e",
+			"lines": 68,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t255_packed_header.c": {
+			"success": true,
+			"hash": "1f55f67f2693",
+			"lines": 592,
+			"errors": [],
+			"warnings": [
+				"53:10 Condition expression should be of type 'bool'",
+				"69:10 Condition expression should be of type 'bool'",
+				"88:10 Condition expression should be of type 'bool'",
+				"104:10 Condition expression should be of type 'bool'",
+				"123:10 Condition expression should be of type 'bool'",
+				"139:10 Condition expression should be of type 'bool'"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t256_packed_header_lookup.c": {
+			"success": true,
+			"hash": "fd81b8543748",
+			"lines": 156,
+			"errors": [],
+			"warnings": [
+				"53:10 Condition expression should be of type 'bool'",
+				"69:10 Condition expression should be of type 'bool'",
+				"88:10 Condition expression should be of type 'bool'",
+				"104:10 Condition expression should be of type 'bool'",
+				"123:10 Condition expression should be of type 'bool'",
+				"139:10 Condition expression should be of type 'bool'"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t257_remote_string_target_layout.c": {
+			"success": true,
+			"hash": "75e02831ecb2",
+			"lines": 48,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t258_remote_same_name_other_device.c": {
+			"success": true,
+			"hash": "48e6df756cda",
+			"lines": 37,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t259_auto_array_cost.c": {
+			"success": true,
+			"hash": "8123796bb7d2",
+			"lines": 103,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t25_widthof_remote.c": {
+			"success": true,
+			"hash": "4713f3744fb0",
+			"lines": 36,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t260_mlog_correction.c": {
+			"success": true,
+			"hash": "e4af9053e5d6",
+			"lines": 43,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t261_mlog_dead_temp.c": {
+			"success": true,
+			"hash": "422f6cff1b4d",
+			"lines": 39,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t262_formula_const_array.c": {
+			"success": true,
+			"hash": "bae0d0577019",
+			"lines": 50,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t263_mlog_branch_correction.c": {
+			"success": true,
+			"hash": "9edfa4ab847a",
+			"lines": 48,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t264_quadratic_packed_array.c": {
+			"success": true,
+			"hash": "e53ccf69d788",
+			"lines": 49,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t265_integral_cast_no_floor.c": {
+			"success": true,
+			"hash": "892bf795cc30",
+			"lines": 60,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t266_pointer_building_alias.c": {
+			"success": true,
+			"hash": "2d15314f984c",
+			"lines": 56,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t267_pointer_address_serialize.c": {
+			"success": true,
+			"hash": "28c592c2540f",
+			"lines": 92,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t268_shared_pointer_stable_id.c": {
+			"success": true,
+			"hash": "072f961d3f77",
+			"lines": 70,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t269_shared_pointer_peer.c": {
+			"success": true,
+			"hash": "e961a98c8747",
+			"lines": 75,
+			"errors": [],
+			"warnings": [
+				"20:12 Loop condition should be of type 'bool'"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t26_opaque_cast.c": {
+			"success": true,
+			"hash": "966067431ec2",
+			"lines": 34,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t270_shared_chain_stable_regs.c": {
+			"success": true,
+			"hash": "35e1801416e5",
+			"lines": 33,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t271_shared_array_decay.c": {
+			"success": true,
+			"hash": "ec43cfe92d5c",
+			"lines": 61,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t272_shared_complex_aggregate.c": {
+			"success": true,
+			"hash": "8ea79a376b5d",
+			"lines": 92,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t273_byname_struct_packet.c": {
+			"success": true,
+			"hash": "a82440147246",
+			"lines": 48,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t274_byname_pointer_member.c": {
+			"success": true,
+			"hash": "47cf936dbfb8",
+			"lines": 55,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t275_byname_nested_struct.c": {
+			"success": true,
+			"hash": "796fbaa7ca7b",
+			"lines": 51,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t276_byname_pointer_member_byname.c": {
+			"success": true,
+			"hash": "af1257d5561b",
+			"lines": 54,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t277_shared_pointer_member.c": {
+			"success": true,
+			"hash": "30d37d3a3731",
+			"lines": 164,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t278_shared_pointer_member_peer.c": {
+			"success": true,
+			"hash": "a0a0d4bcea47",
+			"lines": 126,
+			"errors": [],
+			"warnings": [
+				"22:12 Loop condition should be of type 'bool'"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t279_parameter_vla.c": {
+			"success": true,
+			"hash": "ac8047548b29",
+			"lines": 190,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t27_counts_default.c": {
+			"success": true,
+			"hash": "1ec39ccf140a",
+			"lines": 36,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t280_vla_parameter_recursion.c": {
+			"success": true,
+			"hash": "29e6bae3c1dc",
+			"lines": 399,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t281_local_vla.c": {
+			"success": true,
+			"hash": "343f3444943c",
+			"lines": 314,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t282_local_vla_2d.c": {
+			"success": true,
+			"hash": "170723b8eb59",
+			"lines": 235,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t283_recursive_local_vla.c": {
+			"success": true,
+			"hash": "e44548782539",
+			"lines": 928,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t284_vla_star_prototype.c": {
+			"success": true,
+			"hash": "b81fe6ac67bf",
+			"lines": 160,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t285_vla_typedef.c": {
+			"success": true,
+			"hash": "651df974e445",
+			"lines": 295,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t286_vla_typedef_recursion.c": {
+			"success": true,
+			"hash": "59ff33512797",
+			"lines": 475,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t287_vla_typedef_sizeof.c": {
+			"success": true,
+			"hash": "fb0d4e9637fa",
+			"lines": 101,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t288_shared_aggregate_element.c": {
+			"success": true,
+			"hash": "931fe89f2696",
+			"lines": 88,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t289_shared_return.c": {
+			"success": true,
+			"hash": "57889bd90763",
+			"lines": 89,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t28_pragma_id_counts.c": {
+			"success": true,
+			"hash": "2ff78aa0482b",
+			"lines": 34,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t28_pragma_id_custom.c": {
+			"success": true,
+			"hash": "2ff78aa0482b",
+			"lines": 34,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t290_shared_id_helper.c": {
+			"success": true,
+			"hash": "d05b08d0fe9e",
+			"lines": 90,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t291_shared_aggregate_dynamic.c": {
+			"success": true,
+			"hash": "6cb5013e1e9c",
+			"lines": 124,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t292_post_increment_initializer.c": {
+			"success": true,
+			"hash": "800ad64bf0fb",
+			"lines": 55,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t293_conditional_array_handle.c": {
+			"success": true,
+			"hash": "26d953e033e9",
+			"lines": 227,
+			"errors": [],
+			"warnings": [
+				"28:15 Condition expression should be of type 'bool'",
+				"35:15 Condition expression should be of type 'bool'",
+				"48:18 Condition expression should be of type 'bool'",
+				"53:9 Condition expression should be of type 'bool'"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t294_memory_handle_crosses_block.c": {
+			"success": true,
+			"hash": "9b8971a57d68",
+			"lines": 132,
+			"errors": [],
+			"warnings": [
+				"0:0 Not enough memory for a: int[70] @ g:; it will be held in registers instead"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t295_near_member_direct_offset.c": {
+			"success": true,
+			"hash": "2e01873bcfe4",
+			"lines": 84,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t296_memory_slices.c": {
+			"success": true,
+			"hash": "ee3e8dcc4d79",
+			"lines": 312,
+			"errors": [],
+			"warnings": [
+				"54:15 Condition expression should be of type 'bool'",
+				"72:10 Condition expression should be of type 'bool'"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t297_readonly_handles.c": {
+			"success": true,
+			"hash": "285c37c69b16",
+			"lines": 158,
+			"errors": [],
+			"warnings": [
+				"29:21 Condition expression should be of type 'bool'",
+				"34:21 Condition expression should be of type 'bool'"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t298_slice_builtin.c": {
+			"success": true,
+			"hash": "8ffd588a96bb",
+			"lines": 294,
+			"errors": [],
+			"warnings": [
+				"49:15 Condition expression should be of type 'bool'"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t299_embedded_slices.c": {
+			"success": true,
+			"hash": "b56277124b62",
+			"lines": 208,
+			"errors": [],
+			"warnings": [
+				"52:15 Condition expression should be of type 'bool'"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t29_embedded_init.c": {
+			"success": true,
+			"hash": "38f3929df278",
+			"lines": 72,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t300_unused_inline_not_emitted.c": {
+			"success": true,
+			"hash": "35e1801416e5",
+			"lines": 33,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t301_unused_plain_not_emitted.c": {
+			"success": true,
+			"hash": "35e1801416e5",
+			"lines": 33,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t302_logical_constant_value.c": {
+			"success": true,
+			"hash": "3217b4e0f9d8",
+			"lines": 48,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t303_logical_side_effects.c": {
+			"success": true,
+			"hash": "7216cb0117f5",
+			"lines": 68,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t304_logical_compile_time_condition.c": {
+			"success": true,
+			"hash": "42a11fc77e23",
+			"lines": 33,
+			"errors": [],
+			"warnings": [
+				"[object Object]:undefined Condition always false in if statement",
+				"[object Object]:undefined Condition always true in if statement"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t305_ternary_logical_test.c": {
+			"success": true,
+			"hash": "059f1050a531",
+			"lines": 74,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t306_loop_short_circuit_condition.c": {
+			"success": true,
+			"hash": "a36343a9af85",
+			"lines": 38,
+			"errors": [],
+			"warnings": [
+				"24:9 Loop condition should be of type 'bool'"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t307_loop_accumulator_assignment.c": {
+			"success": true,
+			"hash": "af20aa1d03e5",
+			"lines": 37,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t308_constant_pipeline.c": {
+			"success": true,
+			"hash": "485e6ef1cc98",
+			"lines": 66,
+			"errors": [],
+			"warnings": [
+				"28:13 Condition expression should be of type 'bool'"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t309_memsp_near_index.c": {
+			"success": true,
+			"hash": "d9b05e7e3e92",
+			"lines": 74,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t30_encoded_int.c": {
+			"success": true,
+			"hash": "1ea4f4d6ed58",
+			"lines": 68,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t310_memsp_flat_constant.c": {
+			"success": true,
+			"hash": "f5d554262a9d",
+			"lines": 124,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t311_memsp_flat_runtime.c": {
+			"success": true,
+			"hash": "0029c18ff9d5",
+			"lines": 106,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t312_memsp_near_local.c": {
+			"success": true,
+			"hash": "f3be85f5496d",
+			"lines": 56,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t313_memsp_memcpy_near.c": {
+			"success": true,
+			"hash": "ce78abfd37ef",
+			"lines": 99,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t314_memsp_memcpy_mixed.c": {
+			"success": true,
+			"hash": "8a0943370fa9",
+			"lines": 112,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t315_recursive_pointer_param.c": {
+			"success": true,
+			"hash": "13daa7736b7b",
+			"lines": 334,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t316_recursive_pointer_local.c": {
+			"success": true,
+			"hash": "068fa041818b",
+			"lines": 299,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t317_volatile_pointer_building.c": {
+			"success": true,
+			"hash": "0aaa63e3f1fa",
+			"lines": 62,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t318_recursive_near_param.c": {
+			"success": true,
+			"hash": "309ebcc99f64",
+			"lines": 344,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t319_recursive_memsp_param.c": {
+			"success": true,
+			"hash": "f73f48f6fcad",
+			"lines": 344,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t31_encoded_content.c": {
+			"success": true,
+			"hash": "80c418867701",
+			"lines": 56,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t320_recursive_near_local.c": {
+			"success": true,
+			"hash": "fe87eee7fd26",
+			"lines": 329,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t321_volatile_near_pointer.c": {
+			"success": true,
+			"hash": "adf5533c2b1e",
+			"lines": 75,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t322_near_return.c": {
+			"success": true,
+			"hash": "0f1aefefee84",
+			"lines": 89,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t323_near_double_pointer.c": {
+			"success": true,
+			"hash": "ec3e7667f27c",
+			"lines": 115,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t32_widthof_byname_member.c": {
+			"success": true,
+			"hash": "d54206e8eb86",
+			"lines": 56,
+			"errors": [],
+			"warnings": [
+				"11:13 byname(&q) points at a local: its register name may change"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t33_lookup_content.c": {
+			"success": true,
+			"hash": "9038dc91eebc",
+			"lines": 64,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t34_outparam.c": {
+			"success": true,
+			"hash": "70eca4fb6653",
+			"lines": 43,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t35_outparam_mem.c": {
+			"success": true,
+			"hash": "70eca4fb6653",
+			"lines": 43,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t36_outparam_nopragma.c": {
+			"success": true,
+			"hash": "ac42320116d9",
+			"lines": 37,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t37_outparam_regptr.c": {
+			"success": true,
+			"hash": "aeafd38cdd2e",
+			"lines": 39,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t38_outparam_volatile.c": {
+			"success": true,
+			"hash": "2f5820bda3a6",
+			"lines": 89,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t39_widthof_handle.c": {
+			"success": true,
+			"hash": "c8d3dc8fabbe",
+			"lines": 87,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t40_typedef_data_pointer.c": {
+			"success": true,
+			"hash": "ce4cf093f59a",
+			"lines": 85,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t41_typedef_pointer_chain.c": {
+			"success": true,
+			"hash": "f3994c7c20f0",
+			"lines": 131,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t42_typedef_array.c": {
+			"success": true,
+			"hash": "7c223fe1b28f",
+			"lines": 133,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t43_typedef_multi_dim_array.c": {
+			"success": true,
+			"hash": "afa5b8f2363a",
+			"lines": 124,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t44_widthof_qualifiers.c": {
+			"success": true,
+			"hash": "4713f3744fb0",
+			"lines": 36,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t45_widthof_vs_sizeof.c": {
+			"success": true,
+			"hash": "e5b3f40c7363",
+			"lines": 37,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t46_inline_sideeffect.c": {
+			"success": true,
+			"hash": "c12867c97933",
+			"lines": 87,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t47_inline_nameptr.c": {
+			"success": true,
+			"hash": "9f7ba9b543d4",
+			"lines": 91,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t48_inline_loop.c": {
+			"success": true,
+			"hash": "797c9ee782ee",
+			"lines": 187,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t49_inline_midreturn.c": {
+			"success": true,
+			"hash": "ca074163b6a8",
+			"lines": 55,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t50_call_in_cond.c": {
+			"success": true,
+			"hash": "bf4d1f544a27",
+			"lines": 50,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t51_call_in_update.c": {
+			"success": true,
+			"hash": "57e5d3919a29",
+			"lines": 34,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t52_call_in_while_side.c": {
+			"success": true,
+			"hash": "2bc0c8afd348",
+			"lines": 51,
+			"errors": [],
+			"warnings": [
+				"10:12 Loop condition should be of type 'bool'"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t53_inline_in_loopbody.c": {
+			"success": true,
+			"hash": "f31e13af9d02",
+			"lines": 34,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t54_inline_keyword_in_cond.c": {
+			"success": true,
+			"hash": "bf4d1f544a27",
+			"lines": 50,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t55_for_converted.c": {
+			"success": true,
+			"hash": "9619b5e134d2",
+			"lines": 48,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t56_while_writes_global.c": {
+			"success": true,
+			"hash": "27aa3d017fb3",
+			"lines": 35,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t57_while_unknown_bound.c": {
+			"success": true,
+			"hash": "705ab3bb8363",
+			"lines": 41,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t58_while_over_budget.c": {
+			"success": true,
+			"hash": "75b7aeceee38",
+			"lines": 41,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t59_endless_with_break.c": {
+			"success": true,
+			"hash": "803d637982d5",
+			"lines": 33,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t60_nested_for.c": {
+			"success": true,
+			"hash": "279103ee03c3",
+			"lines": 34,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t61_nested_while.c": {
+			"success": true,
+			"hash": "675534396479",
+			"lines": 33,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t62_call_bound_chain.c": {
+			"success": true,
+			"hash": "fdaec3807d13",
+			"lines": 68,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t63_removed_stmt_before_call.c": {
+			"success": true,
+			"hash": "ce125b8f12af",
+			"lines": 35,
+			"errors": [],
+			"warnings": [
+				"[object Object]:undefined Condition always false in if statement",
+				"11:9 Condition expression should be of type 'bool'"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t64_cast_content_array.c": {
+			"success": true,
+			"hash": "6392f6c05988",
+			"lines": 41,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t65_embedded_helper_get.c": {
+			"success": true,
+			"hash": "d8cc70565cdb",
+			"lines": 101,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t66_embedded_helper_set.c": {
+			"success": true,
+			"hash": "66e09ff11c81",
+			"lines": 114,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t67_deduced_size.c": {
+			"success": true,
+			"hash": "586935c723d7",
+			"lines": 42,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t68_struct_array.c": {
+			"success": true,
+			"hash": "8a96a853ac97",
+			"lines": 101,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t69_nested_struct_array.c": {
+			"success": true,
+			"hash": "e0ee846bd4ee",
+			"lines": 130,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t70_local_struct_array.c": {
+			"success": true,
+			"hash": "a2e4038ea6d1",
+			"lines": 51,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t71_sizeof_lenof.c": {
+			"success": true,
+			"hash": "283dc5311850",
+			"lines": 40,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t72_string_concat.c": {
+			"success": true,
+			"hash": "ff60f575258c",
+			"lines": 34,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t73_short_circuit.c": {
+			"success": true,
+			"hash": "9084da0f047e",
+			"lines": 114,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t74_lenof_dimension.c": {
+			"success": true,
+			"hash": "88c5d5b177f7",
+			"lines": 36,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t75_example6.c": {
+			"success": true,
+			"hash": "8f0b7665de60",
+			"lines": 52,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t75_memsp_direct.c": {
+			"success": true,
+			"hash": "8f0b7665de60",
+			"lines": 52,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t76_memsp_runtime.c": {
+			"success": true,
+			"hash": "9e561033d6dc",
+			"lines": 60,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t77_memsp_direct.c": {
+			"success": true,
+			"hash": "8f0b7665de60",
+			"lines": 52,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t77_read_write.c": {
+			"success": true,
+			"hash": "591cae512b6e",
+			"lines": 38,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t78_byname.c": {
+			"success": true,
+			"hash": "b7839f1b1402",
+			"lines": 36,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t79_remote_self.c": {
+			"success": true,
+			"hash": "107795cb7e3f",
+			"lines": 38,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t80_remote_array.c": {
+			"success": true,
+			"hash": "e751317049cc",
+			"lines": 45,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t81_remote_array_write.c": {
+			"success": true,
+			"hash": "b109ad6da74b",
+			"lines": 43,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t82_remote_lookup.c": {
+			"success": true,
+			"hash": "a34e9cab8758",
+			"lines": 47,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t83_struct_name_pointer.c": {
+			"success": true,
+			"hash": "e127edb25e4e",
+			"lines": 43,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t84_struct_pointer_param.c": {
+			"success": true,
+			"hash": "62717b032d33",
+			"lines": 41,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t85_struct_pointer_param_call.c": {
+			"success": true,
+			"hash": "8e41bd82134a",
+			"lines": 49,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t86_whole_deref.c": {
+			"success": true,
+			"hash": "db7bcf190975",
+			"lines": 45,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t87_nested_struct_pointer.c": {
+			"success": true,
+			"hash": "8396f3a7657b",
+			"lines": 89,
+			"errors": [],
+			"warnings": [
+				"10:31 Register variable 'o' has its address taken, will be stored in memory"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t88_remote_struct_pointer.c": {
+			"success": true,
+			"hash": "76b269bcb66c",
+			"lines": 45,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t89_remote_ptr_byname.c": {
+			"success": true,
+			"hash": "b920a303fdf5",
+			"lines": 41,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t90_remote_mixed.c": {
+			"success": true,
+			"hash": "b82edfbef259",
+			"lines": 65,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t91_remote_lookup_self.c": {
+			"success": true,
+			"hash": "b7604670be0e",
+			"lines": 43,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t92_remote_ptr.c": {
+			"success": true,
+			"hash": "f119ec140887",
+			"lines": 42,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t93_array_param_embedded.c": {
+			"success": true,
+			"hash": "82b711a1035e",
+			"lines": 94,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t94_array_param_remote.c": {
+			"success": true,
+			"hash": "fd6ff4dc5a2a",
+			"lines": 94,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t95_array_param_memory.c": {
+			"success": true,
+			"hash": "fff03ab65110",
+			"lines": 146,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t96_fnptr_pointer.c": {
+			"success": true,
+			"hash": "aa6114d52b2c",
+			"lines": 98,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t97_newton.c": {
+			"success": true,
+			"hash": "e466f046f2d9",
+			"lines": 185,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t98_remote_forward.c": {
+			"success": true,
+			"hash": "5c47e9ca595f",
+			"lines": 45,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t99_remote_lookup.c": {
+			"success": true,
+			"hash": "3ba9c9a52ef9",
+			"lines": 46,
 			"errors": [],
 			"warnings": [],
 			"fatal": null

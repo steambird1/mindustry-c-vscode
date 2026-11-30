@@ -11,6 +11,16 @@
  * code's hash and line count, plus every error and warning with its position.
  * A patch that changed the order of two warnings would show up here even though
  * the output is byte-identical.
+ *
+ * Two corpora are compiled:
+ *
+ *   - `testers/*.c`, the author's standalone samples;
+ *   - `testers/unit_tests/check/*.c`, the positive regression suite.
+ *
+ * `unit_tests/negative/` is deliberately left out: those files must fail, and a
+ * fingerprint of "it failed" would pin the wording of every diagnostic. The
+ * `nomem/` suite is also left out because it is defined by compiling with no
+ * memory blocks at all, which this one-size-fits-all harness does not do.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -34,15 +44,61 @@ console.debug = () => {};
 console.info = () => {};
 
 const testDir = path.join(dir, 'testers');
-const files = fs.readdirSync(testDir).filter(file => file.endsWith('.c')).sort();
+const checkDir = path.join(testDir, 'unit_tests', 'check');
+
+/*
+ * Answer the compiler's `fetch('/include/...')` from the checkout itself.
+ *
+ * With no include resolver installed, the lexer reads a header through
+ * `fetch`; there is no browser here. This also works on a tree with patch 0002
+ * reverted, which is what `verify-patch-neutrality.mjs` compiles.
+ */
+const includeRoot = path.join(dir, 'include');
+const nativeFetch = globalThis.fetch;
+globalThis.fetch = async (url, options) => {
+	const target = String(url ?? '');
+	if (target.startsWith('/include/')) {
+		const file = path.join(includeRoot, target.slice('/include/'.length));
+		if (fs.existsSync(file)) {
+			return new Response(fs.readFileSync(file, 'utf8'), { status: 200 });
+		}
+		return new Response('Not found', { status: 404 });
+	}
+	return nativeFetch(url, options);
+};
+
+const files = fs.readdirSync(testDir).filter(file => file.endsWith('.c'));
+if (fs.existsSync(checkDir)) {
+	for (const file of fs.readdirSync(checkDir)) {
+		if (file.endsWith('.c')) files.push(path.join('unit_tests', 'check', file));
+	}
+}
+files.sort();
+
+/*
+ * `cell1` is the default block, and most files only need it. A few `memsp`
+ * tests deliberately start from `bank1` and rely on `bank1` being immediately
+ * followed by `bank2` (flat address 60 lands in bank2's slot 4), so those two
+ * are added only for the files that name them. Adding them everywhere would
+ * change the address layout of every other file and invalidate its fingerprint.
+ */
+function memoryFor(source) {
+	const blocks = [new MemoryBlock('cell1', 64)];
+	if (/\bmemsp\s*\(\s*(?:bank1|bank2)\b/.test(source)) {
+		blocks.push(new MemoryBlock('bank1', 64), new MemoryBlock('bank2', 64));
+	}
+	return blocks;
+}
+
 const result = {};
 for (const file of files) {
+	const name = file.split(path.sep).join('/');
 	const source = fs.readFileSync(path.join(testDir, file), 'utf8');
 	try {
-		const compiler = new Compiler(source, [new MemoryBlock('cell1', 64)], new AttributeClass());
+		const compiler = new Compiler(source, memoryFor(source), new AttributeClass());
 		const outcome = await compiler.compile();
 		const code = outcome.code ?? '';
-		result[file] = {
+		result[name] = {
 			success: Boolean(outcome.success),
 			hash: crypto.createHash('md5').update(code).digest('hex').slice(0, 12),
 			lines: code === '' ? 0 : code.split('\n').length,
@@ -51,7 +107,7 @@ for (const file of files) {
 			fatal: outcome.fatalError ? String(outcome.fatalError).split('\n')[0] : null,
 		};
 	} catch (error) {
-		result[file] = { success: false, threw: String(error.message).split('\n')[0].trim() };
+		result[name] = { success: false, threw: String(error.message).split('\n')[0].trim() };
 	}
 }
 

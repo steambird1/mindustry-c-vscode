@@ -221,7 +221,7 @@ function finish() {
 	if (!wantPackage) return;
 	console.log('\nNext: review the changes and commit them:');
 	console.log('  git status --short');
-	console.log('  git add package.json package-lock.json test/golden/compile.json syntaxes/ src/compiler/generated/ docs/');
+	console.log('  git add package.json package-lock.json .vscodeignore test/golden/compile.json syntaxes/ src/compiler/generated/ docs/ patches/ scripts/');
 	console.log('  git commit -m "chore(compiler): sync to <revision>"');
 }
 

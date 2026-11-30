@@ -7,7 +7,8 @@
  *
  *   1. copies the compiler tree as it stands (author's WIP included),
  *   2. reverse-applies every patch in patches/ to get the unpatched tree,
- *   3. compiles all of compiler/testers/*.c against both, and
+ *   3. compiles all of compiler/testers/*.c and the positive regression suite
+ *      compiler/testers/unit_tests/check/*.c against both, and
  *   4. diffs success flags, output hashes, line counts, and every error and
  *      warning with its position.
  *

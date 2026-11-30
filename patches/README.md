@@ -63,7 +63,8 @@ produces. That is checked mechanically rather than by reading the diff:
 npm run patches:verify
 ```
 
-This compiles every file in `compiler/testers/` twice — once with the patches
+This compiles every file in `compiler/testers/` and the positive regression
+suite in `compiler/testers/unit_tests/check/` twice — once with the patches
 applied, once with them reverted — and compares the generated code, the
 diagnostics and the warnings byte for byte. It is part of `npm run check`.
 
