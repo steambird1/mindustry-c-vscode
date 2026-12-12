@@ -20,14 +20,20 @@
  *       ... then check, bump the patch version, and build the .vsix.
  *       `--bump minor`, `--bump major`, or `--bump none` to rebuild as-is.
  *
+ *   node scripts/sync-compiler.mjs --package --accept-golden
+ *       ... and re-record test/golden/compile.json when only the generated
+ *       output moved. Off by default: accepting new output is a judgement.
+ *
  * The upstream defaults to ../mindustry-c, the checkout the compiler is
  * developed in. That checkout is usually ahead of `origin`, which is why this
  * fetches by path rather than from the remote. Override with --upstream or
  * MINDC_UPSTREAM.
  *
- * Nothing that needs a judgement is automated. If the grammar tables moved the
- * script stops and asks for `npm run gen`; if the compiled output changed it
- * asks for a review before `npm run test:golden:update`.
+ * Nothing that needs a judgement is automated. The code checks (typecheck,
+ * gen:check, test, patches:verify) must pass, so a broken patch or a moved AST
+ * contract stops the sync. A change in generated output is reported with the
+ * changed files and a way to diff them; only an explicit --accept-golden
+ * re-records it.
  */
 
 import fs from 'node:fs';
@@ -48,6 +54,7 @@ const { values, positionals } = parseArgs({
 		'dry-run': { type: 'boolean', default: false },
 		check: { type: 'boolean', default: false },
 		package: { type: 'boolean', default: false },
+		'accept-golden': { type: 'boolean', default: false },
 		bump: { type: 'string', default: 'patch' },
 		help: { type: 'boolean', short: 'h', default: false },
 	},
@@ -61,8 +68,10 @@ if (values.help) {
   --upstream <path>   same, as a flag
   --branch <name>     branch to fetch (default main)
   --dry-run           fetch and show what is new, without changing anything
-  --check             run \`npm run check\` after applying the patches
+  --check             run the code checks after applying the patches
   --package           check, bump the version and build the .vsix
+  --accept-golden     with the checks, re-record test/golden/compile.json when
+                      only the generated output moved
   --bump <kind>       patch (default), minor, major, or none
   -h, --help          this text
 
@@ -76,12 +85,16 @@ const bump = String(values.bump ?? 'patch');
 if (!['patch', 'minor', 'major', 'none'].includes(bump)) {
 	usage(`--bump must be patch, minor, major or none, not "${bump}"`);
 }
+if (values['dry-run'] && (values.check || values.package || values['accept-golden'])) {
+	usage('--dry-run only fetches and reports; drop --check, --package and --accept-golden');
+}
 
 const upstream = path.resolve(
 	String(values.upstream ?? positionals[0] ?? process.env.MINDC_UPSTREAM ?? path.join(root, '..', 'mindustry-c'))
 );
 const branch = String(values.branch);
-const wantCheck = Boolean(values.check) || Boolean(values.package);
+const wantAcceptGolden = Boolean(values['accept-golden']);
+const wantCheck = Boolean(values.check) || Boolean(values.package) || wantAcceptGolden;
 const wantPackage = Boolean(values.package);
 
 usageErrorIfMissing();
@@ -177,11 +190,11 @@ function sync() {
 }
 
 function runCheck() {
-	console.log('\n== npm run check ==\n');
-	if (!shell('npm run check')) {
+	console.log('\n== npm run check:code ==\n');
+	if (!shell('npm run check:code')) {
 		console.error(`
 The sync itself succeeded: the compiler is at ${displayHead(head())} with the
-patches applied. Only the check above failed -- nothing was versioned or
+patches applied. Only the code checks above failed -- nothing was versioned or
 packaged. The failing step is the last "> npm run ..." line printed above.
 
 What it usually means:
@@ -193,13 +206,43 @@ What it usually means:
   test            the AST contract the extension relies on moved. Fix
                   src/compiler/symbols.ts or src/compiler/analysis.ts.
 
-  test:golden     the compiled output changed. Review the listed files, then
-                  \`npm run test:golden:update\`.
-
   patches:verify  the patches are no longer behaviour-neutral. Re-port them.
 `);
 		process.exit(1);
 	}
+
+	console.log('\n== npm run test:golden ==\n');
+	if (shell('npm run test:golden')) return;
+
+	if (!wantAcceptGolden) {
+		console.error(`
+The code checks passed: the compiler is at ${displayHead(head())} and the
+patches are neutral. Only the recorded generated output differs -- expected
+when the upstream compiler changes code generation, because the golden pins
+the instruction stream, not just the program's behaviour.
+
+To see what actually moved:
+
+  npm run test:golden -- --explain
+
+That writes the old and new mlog under out/golden-diff/ and prints a diff for
+each changed tester. Once the changes are understood, either re-record and run
+this script again:
+
+  npm run test:golden:update
+
+or accept the output in the same run (the sync is idempotent):
+
+  node scripts/sync-compiler.mjs --package --accept-golden
+
+Review \`git diff test/golden/compile.json\` before committing either way.
+`);
+		process.exit(1);
+	}
+
+	console.log('\n== accept generated output ==\n');
+	if (!shell('npm run test:golden:update')) fail('could not re-record the golden output.');
+	console.log('\nRe-recorded test/golden/compile.json; review it before committing.');
 }
 
 function runPackage() {

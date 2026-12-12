@@ -254,8 +254,10 @@
     "pretest": "node scripts/build.mjs && node scripts/build-tests.mjs",
     "test": "node --test \"out/test/*.test.js\"",
     "test:golden": "node scripts/golden-compile.mjs",
+    "test:golden:explain": "node scripts/golden-compile.mjs --explain",
     "test:golden:update": "node scripts/golden-compile.mjs --update",
-    "check": "npm run typecheck && npm run gen:check && npm test && npm run test:golden && npm run patches:verify"
+    "check:code": "npm run typecheck && npm run gen:check && npm test && npm run patches:verify",
+    "check": "npm run check:code && npm run test:golden"
   },
   "dependencies": {
     "vscode-languageclient": "^9.0.1",

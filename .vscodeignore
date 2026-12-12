@@ -29,6 +29,8 @@ out/compiler/**
 out/probe.mjs
 # Backups written by scripts/sync-compiler.mjs; never part of a build.
 out/compiler-wip/**
+# Old/new mlog written by `npm run test:golden -- --explain`.
+out/golden-diff/**
 # Run logs and hash dumps left behind while checking a compiler sync.
 out/*.log
 out/*.json

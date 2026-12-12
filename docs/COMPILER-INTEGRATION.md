@@ -44,14 +44,23 @@ working-tree changes, so a compiler update means: fetch, reset, re-apply.
 ```sh
 node scripts/sync-compiler.mjs --dry-run   # fetch, show what is new, change nothing
 node scripts/sync-compiler.mjs             # sync + apply every patches/*.patch
-node scripts/sync-compiler.mjs --check     # ... and npm run check
+node scripts/sync-compiler.mjs --check     # ... and the code checks
 node scripts/sync-compiler.mjs --package   # ... check, bump patch, build the vsix
+node scripts/sync-compiler.mjs --package --accept-golden
+                                           # ... re-record the golden output too
 ```
 
 The upstream defaults to `../mindustry-c` — the checkout the compiler is
 developed in, which is usually ahead of this clone's `origin`, so it is fetched
 by path rather than from the remote. Override it with `--upstream <path>` or
 `MINDC_UPSTREAM`, and the branch with `--branch`.
+
+`--check` runs `npm run check:code` first (typecheck, `gen:check`, the test
+suite, `patches:verify`) and then `npm run test:golden`. The split matters: the
+code checks are hard failures, while a golden difference is usually just
+upstream changing code generation. If they pass and the golden does not, the
+patches are already proven neutral, and the script says so instead of making
+you guess which of five things broke.
 
 The script stops rather than guessing when something needs a judgement:
 
@@ -60,8 +69,24 @@ The script stops rather than guessing when something needs a judgement:
 | a patch no longer applies | the compiler moved the code it touches; re-port the patch and run the script again |
 | `gen:check` | the tables changed: `npm run gen`, review the diff, commit it |
 | `test` | the AST contract moved: fix `src/compiler/symbols.ts` or `analysis.ts` |
-| `test:golden` | the output changed: review the listed files, then `npm run test:golden:update` |
 | `patches:verify` | the patches are no longer neutral: re-port them |
+| `test:golden` | the output changed: review it with `npm run test:golden -- --explain`, then `npm run test:golden:update` |
+
+`--accept-golden` is the explicit opt-in for the last row. It re-records
+`test/golden/compile.json` and continues, so `--package --accept-golden` can
+finish a release in one command. It is deliberately not the default: the golden
+file pins the exact instruction stream, and accepting a change without looking
+throws away the only record of what moved.
+
+`npm run test:golden -- --explain` writes the old and new mlog for every
+changed tester to `out/golden-diff/` and prints a unified diff. The old side is
+compiled from the revision recorded in the golden file, in a temporary
+worktree, so it does not rely on the compiler checkout still containing it.
+
+`npm run test:golden:update` refuses to drop a tester that was recorded and no
+longer compiles, because that is a regression and re-recording would erase the
+evidence. `--force-drop` acknowledges a deliberate removal; say why in the
+commit message.
 
 Before the reset it saves whatever the checkout had uncommitted to
 `out/compiler-wip/<timestamp>.diff`. Normally that is just the patches, which
