@@ -212,10 +212,13 @@ function contentNameAt(text: string, position: Position): { name: string; range:
  *
  * The generated tables carry the sigil themselves -- they are read straight out
  * of the compiler's own tables -- so they are matched with the sigil attached.
+ * Source spells a hyphen as an underscore (`@thorium_reactor`); the compiler
+ * normalises it back before looking the id up, so the lookup has to do the same.
  */
 function contentCategory(name: string): string | null {
+	const canonical = name.replace(/_/g, '-');
 	for (const category of CONTENT_CATEGORIES) {
-		if (CONTENT_NAMES[category]?.includes(name)) return category;
+		if (CONTENT_NAMES[category]?.includes(canonical)) return category;
 	}
 	return PROCESSOR_VARIABLES.includes(name.slice(1)) ? 'processor' : null;
 }
@@ -599,6 +602,18 @@ function memberCompletions(
 }
 
 /**
+ * A content id as source has to spell it.
+ *
+ * The compiler's tables (and mlog) use hyphens, but the lexer only accepts
+ * identifier characters, so a program writes `@thorium_reactor` and the
+ * compiler maps it back to `@thorium-reactor` for the lookup. Completion has to
+ * insert the source spelling, or it writes code that does not parse.
+ */
+function sourceContentName(name: string): string {
+	return name.replace(/-/g, '_');
+}
+
+/**
  * Content ids and processor variables, for after an `@`.
  *
  * The label carries the sigil, because that is what the source has to end up
@@ -617,19 +632,20 @@ function constantCompletions(document: IndexedDocument, position: Position): Com
 	const items: CompletionItem[] = [];
 	for (const category of CONTENT_CATEGORIES) {
 		for (const name of CONTENT_NAMES[category] ?? []) {
-			// The table entries carry the sigil; the text at the cursor does not
-			// (the `@` is already there), so it is dropped from the edit and the
-			// filter text while the label keeps it.
-			const bare = name.replace(/^@/, '');
+			// The table entries carry the sigil and mlog's hyphens; the text at
+			// the cursor does not carry the sigil (the `@` is already there) and
+			// has to use the source spelling, so both are dropped/changed for
+			// the edit and the filter text while the label keeps the sigil.
+			const bare = sourceContentName(name.replace(/^@/, ''));
 			items.push({
-				label: name,
+				label: `@${bare}`,
 				insertText: bare,
 				filterText: bare,
 				kind: 'constant',
 				detail: category,
 				range,
 				// Content ids are grouped by category, then alphabetical.
-				sortText: `2${category}${name}`,
+				sortText: `2${category}${bare}`,
 			});
 		}
 	}

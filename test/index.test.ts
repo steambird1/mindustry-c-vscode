@@ -826,6 +826,34 @@ int second(int beta) {
 		);
 	});
 
+	it('spells a hyphenated content id with underscores in source', () => {
+		// The tables spell it `@thorium-reactor`, which is not a C identifier;
+		// the compiler accepts `@thorium_reactor` and normalises it back.
+		const items = complete(document, positionIn(SOURCE, SOURCE.indexOf('@copper') + 3));
+		const reactor = items.find(item => item.label === '@thorium_reactor');
+		assert.ok(reactor, 'no @thorium_reactor completion');
+		assert.equal(reactor.insertText, 'thorium_reactor', 'the inserted text is not legal C');
+		assert.equal(reactor.filterText, 'thorium_reactor', 'the filter text does not match the source');
+
+		// No content completion may insert a hyphen, whatever the table says.
+		const content = items.filter(item => item.kind === 'constant' && item.detail !== 'processor');
+		assert.ok(content.length > 0, 'no content completions were offered');
+		assert.ok(
+			content.every(item => !item.insertText?.includes('-')),
+			'a content completion would insert a hyphen'
+		);
+	});
+
+	it('hovers an underscored content id after normalising it', () => {
+		// The hover path reads the text directly, so the longer spelling does
+		// not disturb the index.
+		const text = SOURCE.replace('@copper', '@thorium_reactor');
+		const shown = hover({ ...document, text }, positionIn(text, text.indexOf('@thorium_reactor') + 3));
+		assert.ok(shown, 'no hover for an underscored content id');
+		assert.match(shown.contents, /@thorium_reactor/);
+		assert.match(shown.contents, /block/);
+	});
+
 	it('does not offer a struct field as a bare name', () => {
 		// `x` is only nameable through an object, so offering it bare would
 		// suggest source that does not compile.

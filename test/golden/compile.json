@@ -1,5 +1,5 @@
 {
-	"compiler": "2cffbef",
+	"compiler": "0b3f827",
 	"files": {
 		"elec_control.c": {
 			"success": true,
@@ -489,7 +489,7 @@
 		},
 		"test5.c": {
 			"success": true,
-			"hash": "b03ac8bc0eba",
+			"hash": "1516768e584d",
 			"lines": 65,
 			"errors": [],
 			"warnings": [],
@@ -497,7 +497,7 @@
 		},
 		"test5a.c": {
 			"success": true,
-			"hash": "52c423c08bd2",
+			"hash": "7130c1e5457a",
 			"lines": 60,
 			"errors": [],
 			"warnings": [],
@@ -577,8 +577,8 @@
 		},
 		"test9.c": {
 			"success": true,
-			"hash": "ef857113090e",
-			"lines": 72,
+			"hash": "764dda988f4b",
+			"lines": 71,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -1617,8 +1617,8 @@
 		},
 		"unit_tests/check/t198_stdbool_header.c": {
 			"success": true,
-			"hash": "64f8c38a4bb2",
-			"lines": 36,
+			"hash": "a2ef319ce844",
+			"lines": 35,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -1825,8 +1825,8 @@
 		},
 		"unit_tests/check/t222_c99_headers.c": {
 			"success": true,
-			"hash": "45380e1ffe2e",
-			"lines": 971,
+			"hash": "3de0e20bd76b",
+			"lines": 958,
 			"errors": [],
 			"warnings": [
 				"18:9 Loop condition should be of type 'bool'",
@@ -2224,8 +2224,8 @@
 		},
 		"unit_tests/check/t265_integral_cast_no_floor.c": {
 			"success": true,
-			"hash": "892bf795cc30",
-			"lines": 60,
+			"hash": "85868af7d27d",
+			"lines": 59,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -2956,8 +2956,8 @@
 		},
 		"unit_tests/check/t344_shared_int_slot.c": {
 			"success": true,
-			"hash": "8ac51bd4b5b9",
-			"lines": 162,
+			"hash": "2f2bfba26cad",
+			"lines": 161,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -3179,10 +3179,66 @@
 			],
 			"fatal": null
 		},
+		"unit_tests/check/t369_content_type_conversions.c": {
+			"success": true,
+			"hash": "1dc8c557f3ef",
+			"lines": 177,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
 		"unit_tests/check/t36_outparam_nopragma.c": {
 			"success": true,
 			"hash": "ac42320116d9",
 			"lines": 37,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t370_content_type_conversions_noinline.c": {
+			"success": true,
+			"hash": "2fc0934a0cae",
+			"lines": 98,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t371_content_arrays.c": {
+			"success": true,
+			"hash": "cd2469ad7b92",
+			"lines": 157,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t372_ifndef_else.c": {
+			"success": true,
+			"hash": "4f8174dd0fe2",
+			"lines": 35,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t373_mindc_header_noop.c": {
+			"success": true,
+			"hash": "1acfcee75fb0",
+			"lines": 33,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t374_content_switch.c": {
+			"success": true,
+			"hash": "49877cd29a2f",
+			"lines": 225,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t375_content_switch_pragma.c": {
+			"success": true,
+			"hash": "a535b855692a",
+			"lines": 70,
 			"errors": [],
 			"warnings": [],
 			"fatal": null

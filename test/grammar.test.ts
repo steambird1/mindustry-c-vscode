@@ -104,6 +104,25 @@ describe('the generated grammars', () => {
 		assert.doesNotMatch(rule, /\d/, 'the type rule matches a digit');
 	});
 
+	it('mlgc colours content constants in their source spelling', () => {
+		const grammar = readGrammar('mlgc.tmLanguage.json');
+		const content =
+			(repositoryOf(grammar)['content-constants'] as { patterns?: Rule[] }).patterns ?? [];
+		const block = String(
+			content.find(rule => String(rule.name).includes('content-block'))?.match ?? ''
+		);
+
+		assert.ok(block, 'the grammar has no content-block rule');
+		// The tables use hyphens, but the lexer only accepts identifier
+		// characters, so the source spelling is underscored.
+		assert.ok(new RegExp(block).test('@thorium_reactor'), '@thorium_reactor is not coloured');
+		assert.ok(new RegExp(block).test('= @copper_wall;'), '@copper_wall is not coloured');
+		// A stray extra sigil used to sit in front of the alternation: the rule
+		// then matched `@@copper` and no real content id.
+		assert.ok(!new RegExp(block).test('@@thorium_reactor'), 'the rule matches a double sigil');
+		assert.ok(!new RegExp(block).test('@thorium-reactor'), 'the rule matches the mlog spelling');
+	});
+
 	it('mlgc colours the compile-time intrinsics as functions', () => {
 		const grammar = readGrammar('mlgc.tmLanguage.json');
 		const builtins =

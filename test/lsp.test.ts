@@ -46,6 +46,8 @@ const INCLUDE_OTHER = 'file:///c%3A/project/other-main.mlgc';
 const MESSAGE_DOC = 'file:///c%3A/project/message.mlgc';
 /** A half-typed content id. */
 const AT_DOC = 'file:///c%3A/project/at.mlgc';
+/** A half-typed content id whose source spelling needs an underscore. */
+const THOR_DOC = 'file:///c%3A/project/thorium.mlgc';
 /** A syntax error with a structured parser diagnostic and an insertion fix. */
 const PARSE_DOC = 'file:///c%3A/project/parse.mlgc';
 /** A duplicate declaration, which carries a related location. */
@@ -516,6 +518,29 @@ describe('the language server, over the wire', () => {
 		// The `@` is already in the text; replacing the whole label would leave
 		// `@@copper`.
 		assert.equal(copper.textEdit?.newText, 'copper');
+	});
+
+	it('inserts a hyphenated content id with underscores', async () => {
+		open(THOR_DOC, 'mlgc', 'int main(void) {\n    content_t x = @thor;\n    return 0;\n}\n');
+		await client.waitForPublish(THOR_DOC, 20000);
+
+		const result = await client.request('textDocument/completion', {
+			textDocument: { uri: THOR_DOC },
+			position: { line: 1, character: 23 },
+			context: { triggerKind: 2, triggerCharacter: '@' },
+		});
+		const items = (Array.isArray(result) ? result : result?.items ?? []) as Array<{
+			label: string;
+			filterText?: string;
+			textEdit?: { newText: string };
+		}>;
+		const reactor = items.find(item => item.label === '@thorium_reactor');
+
+		assert.ok(reactor, 'no @thorium_reactor completion');
+		// The table's `@thorium-reactor` is not a C identifier; the compiler
+		// expects the underscored spelling.
+		assert.equal(reactor.filterText, 'thorium_reactor');
+		assert.equal(reactor.textEdit?.newText, 'thorium_reactor');
 	});
 
 	it('asks the client to refresh semantic tokens once the first analysis lands', async () => {

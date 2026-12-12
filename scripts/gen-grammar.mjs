@@ -40,6 +40,20 @@ const { CONTENT_ORDER, DEFAULT_CONTENT_NAMES, CONTENT_CATEGORIES } = await loadC
 );
 
 /*
+ * Content ids as source spells them. The tables (and mlog) use hyphens, but the
+ * lexer only accepts identifier characters, so `@thorium-reactor` is written
+ * `@thorium_reactor`; the compiler normalises it back. Highlighting has to match
+ * the source, or every hyphenated content id falls through to the generic
+ * `@name` rule.
+ */
+const SOURCE_CONTENT_NAMES = Object.fromEntries(
+	CONTENT_CATEGORIES.map(category => [
+		category,
+		(DEFAULT_CONTENT_NAMES[category] ?? []).map(name => name.replace(/-/g, '_')),
+	])
+);
+
+/*
  * The compiler keeps its builtin function table inside
  * `SemanticAnalyzer#initializeBuiltinFunctions`, as data rather than as an
  * export. Rather than duplicating that list here (which would rot the moment a
@@ -380,22 +394,22 @@ const mlgcGrammar = {
 			patterns: [
 				rule(
 					'constant.language.content-item.mlgc',
-					`(?<![\\w@])@(${alternation(DEFAULT_CONTENT_NAMES.item ?? [])})\\b`,
+					`(?<![\\w@])(${alternation(SOURCE_CONTENT_NAMES.item ?? [])})\\b`,
 					'constant.language.item.mlgc'
 				),
 				rule(
 					'constant.language.content-liquid.mlgc',
-					`(?<![\\w@])@(${alternation(DEFAULT_CONTENT_NAMES.liquid ?? [])})\\b`,
+					`(?<![\\w@])(${alternation(SOURCE_CONTENT_NAMES.liquid ?? [])})\\b`,
 					'constant.language.liquid.mlgc'
 				),
 				rule(
 					'constant.language.content-unit.mlgc',
-					`(?<![\\w@])@(${alternation(DEFAULT_CONTENT_NAMES.unit ?? [])})\\b`,
+					`(?<![\\w@])(${alternation(SOURCE_CONTENT_NAMES.unit ?? [])})\\b`,
 					'constant.language.unit.mlgc'
 				),
 				rule(
 					'constant.language.content-block.mlgc',
-					`(?<![\\w@])@(${alternation(DEFAULT_CONTENT_NAMES.block ?? [])})\\b`,
+					`(?<![\\w@])(${alternation(SOURCE_CONTENT_NAMES.block ?? [])})\\b`,
 					'constant.language.block.mlgc'
 				),
 			],
