@@ -902,6 +902,86 @@ int main() {
 	});
 });
 
+describe('compile-time intrinsics', () => {
+	const INTRINSICS = `int main(void) {
+    int a[4];
+    int n = lenof(a);
+    int s = sizeof(int);
+    int w = widthof(a);
+    int b[2] = array("traditional", {1, 2});
+    // print lenof
+    print("print");
+    return n + s + w + b[0];
+}
+`;
+	let intrinsic: IndexedDocument;
+	const at = (needle: string, delta = 0) =>
+		positionIn(INTRINSICS, INTRINSICS.indexOf(needle) + delta);
+
+	before(async () => {
+		const response = await analyse(request(INTRINSICS), host);
+		assert.deepEqual(
+			response.diagnostics.map(diagnostic => diagnostic.message),
+			[],
+			'the intrinsic fixture must analyse cleanly'
+		);
+		assert.ok(response.index, 'no index for the intrinsic fixture');
+		intrinsic = { uri: URI, index: response.index, text: INTRINSICS, mainPath: PATH };
+	});
+
+	it('offers them as functions, with their signatures', () => {
+		const items = complete(intrinsic, at('    int n'));
+		const expected = {
+			lenof: 'int lenof(array)',
+			sizeof: 'int sizeof(type_or_expr)',
+			widthof: 'int widthof(type_or_expr)',
+			array: 'array(string_t layout, …)',
+		};
+		for (const [name, detail] of Object.entries(expected)) {
+			const item = items.find(candidate => candidate.label === name);
+			assert.ok(item, `${name} is missing from completion`);
+			assert.equal(item.kind, 'function', `${name} is not offered as a function`);
+			assert.equal(item.detail, detail, `${name} has the wrong signature`);
+		}
+		assert.ok(isReservedName('lenof'), 'lenof must not be renameable');
+		assert.ok(isReservedName('array'), 'array must not be renameable');
+	});
+
+	it('answers signature help for each intrinsic', () => {
+		const expected = {
+			'lenof(': 'int lenof(array)',
+			'sizeof(': 'int sizeof(type_or_expr)',
+			'widthof(': 'int widthof(type_or_expr)',
+			'array(': 'array(string_t layout, …)',
+		};
+		for (const [needle, label] of Object.entries(expected)) {
+			const help = signatureHelp(intrinsic, at(needle, needle.length));
+			assert.ok(help, `no signature help for ${needle}`);
+			assert.equal(help.signatures[help.activeSignature].label, label);
+		}
+	});
+
+	it('hovers intrinsics and ordinary builtins from the generated tables', () => {
+		const lenof = hover(intrinsic, at('lenof', 2));
+		assert.match(lenof?.contents ?? '', /int lenof\(array\)/);
+		assert.match(lenof?.contents ?? '', /Compile-time intrinsic/);
+
+		const array = hover(intrinsic, at('array(', 2));
+		assert.match(array?.contents ?? '', /array\(string_t layout/);
+		assert.match(array?.contents ?? '', /Compile-time intrinsic/);
+
+		// Ordinary builtins have no index entry either, so the same fallback is
+		// what finally makes their signature available on hover.
+		const print = hover(intrinsic, at('print("', 2));
+		assert.match(print?.contents ?? '', /void print\(…\)/);
+		assert.match(print?.contents ?? '', /Builtin function/);
+
+		// The same words in a comment or a string are not code.
+		assert.equal(hover(intrinsic, at('// print', 3)), null);
+		assert.equal(hover(intrinsic, at('"print"', 1)), null);
+	});
+});
+
 describe('quick fixes', () => {
 	const WITH_DIRECTIVE = `#define FOO 1
 

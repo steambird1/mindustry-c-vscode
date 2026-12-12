@@ -622,6 +622,16 @@ of truth for its vocabulary: a new content id, special type or builtin shows up
 in the grammar and in completion after `npm run gen` with no hand-editing.
 `noinit`, added in `3c72576`, arrived this way; it needed no hand-written rule.
 
+Compile-time intrinsics (`sizeof`, `lenof`, `widthof`, `array`) are not in
+`initializeBuiltinFunctions`: the semantic pass recognises them by name in
+`foldCompileTimeFunction()` / `consumeArrayDirective()`, before ordinary call
+resolution. `gen-grammar.mjs` extracts those names from the compiler source too,
+so they enter the same completion, grammar and signature-help tables; only their
+signatures are written by hand. `lenof` was the visible casualty of the earlier
+split — it was not a keyword, so it had no hint at all. The mlog grammar keeps
+the runtime builtin list alone, because these intrinsics never reach generated
+mlog.
+
 `scripts/build.mjs` also copies the compiler's `include/` directory to
 `out/include`, which is what makes `#include <string.h>` resolve in an installed
 extension. The directory is searched after the user's `includePaths`, so a

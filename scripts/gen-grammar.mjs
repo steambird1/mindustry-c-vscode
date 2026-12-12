@@ -80,14 +80,63 @@ const BUILTIN_ENTRIES = builtinBlock[1]
 			special: /special:\s*'[^']+'/.test(line),
 		};
 	});
-const BUILTIN_FUNCTIONS = [...new Set(BUILTIN_ENTRIES.map(entry => entry.name))].sort();
-if (BUILTIN_FUNCTIONS.length < 20 || BUILTIN_ENTRIES.length !== BUILTIN_FUNCTIONS.length) {
+const RUNTIME_BUILTIN_FUNCTIONS = [...new Set(BUILTIN_ENTRIES.map(entry => entry.name))].sort();
+if (
+	RUNTIME_BUILTIN_FUNCTIONS.length < 20 ||
+	BUILTIN_ENTRIES.length !== RUNTIME_BUILTIN_FUNCTIONS.length
+) {
 	console.error(
-		`Found ${BUILTIN_ENTRIES.length} builtin entries and ${BUILTIN_FUNCTIONS.length} names; ` +
-			"the compiler's table probably moved."
+		`Found ${BUILTIN_ENTRIES.length} builtin entries and ` +
+			`${RUNTIME_BUILTIN_FUNCTIONS.length} names; the compiler's table probably moved.`
 	);
 	process.exit(1);
 }
+
+/*
+ * `sizeof`, `lenof`, `widthof` and `array` are intrinsics, not runtime
+ * builtins: the parser/semantic pass recognises them by name and folds them
+ * (or consumes the declaration) before ordinary call resolution. Because they
+ * are absent from `initializeBuiltinFunctions`, the generated grammar and the
+ * completion/signature tables used to miss them -- `lenof` completely, and
+ * `sizeof`/`widthof` only as keywords.
+ *
+ * Read the names from the compiler instead of hand-copying them. The shapes
+ * below are deliberately narrow: a compiler refactor that moves either special
+ * case fails the build here rather than silently dropping the names again.
+ */
+const compileTimeBlock = semanticSource.match(
+	/foldCompileTimeFunction\s*\([^)]*\)\s*\{[\s\S]*?if \(name !== ([^)]*)\) return false;/
+);
+if (!compileTimeBlock) {
+	console.error('Could not find the compile-time function names in mindcSemantic.js');
+	process.exit(1);
+}
+const COMPILE_TIME_NAMES = [
+	...new Set([...compileTimeBlock[1].matchAll(/'([^']+)'/g)].map(match => match[1])),
+];
+if (COMPILE_TIME_NAMES.length < 3) {
+	console.error(
+		`Only found ${COMPILE_TIME_NAMES.length} compile-time function names; ` +
+			"the compiler's fold probably moved."
+	);
+	process.exit(1);
+}
+
+const arrayDirectiveBlock = semanticSource.match(
+	/consumeArrayDirective\s*\([^)]*\)\s*\{[\s\S]*?callee\.name !== '([^']+)'/
+);
+if (!arrayDirectiveBlock) {
+	console.error('Could not find the array() directive name in mindcSemantic.js');
+	process.exit(1);
+}
+const ARRAY_DIRECTIVE = arrayDirectiveBlock[1];
+
+const COMPILE_TIME_FUNCTIONS = [
+	...new Set([...COMPILE_TIME_NAMES, ARRAY_DIRECTIVE]),
+].sort();
+const BUILTIN_FUNCTIONS = [
+	...new Set([...RUNTIME_BUILTIN_FUNCTIONS, ...COMPILE_TIME_FUNCTIONS]),
+].sort();
 
 /*
  * `@this`, `@time`, ... live in `SemanticAnalyzer`'s `specialTypes` map, keyed
@@ -152,14 +201,41 @@ const INSTRUCTION_LIST = Object.keys(SPECIAL_INSTRUCTIONS);
  * (`set`, `op`, `jump`, ...), so it keeps the `…` placeholder unless the table
  * gives it real parameters.
  */
-const BUILTIN_SIGNATURES = Object.fromEntries(
-	BUILTIN_ENTRIES.map(entry => {
-		const varargs = entry.hasVarArgs || (entry.special && entry.parameters.length === 0);
-		const parameters = entry.parameters.join(', ');
-		const list = varargs ? (parameters ? `${parameters}, …` : '…') : parameters;
-		return [entry.name, `${entry.returnType} ${entry.name}(${list})`];
-	})
-);
+/*
+ * The compile-time intrinsics have no `initializeBuiltinFunctions` entry to
+ * render, so their signatures are written here. The names come from the
+ * compiler, and every extracted name must have an entry -- otherwise a new
+ * intrinsic would be silently listed with no completion detail or signature.
+ */
+const COMPILE_TIME_SIGNATURES = {
+	sizeof: 'int sizeof(type_or_expr)',
+	lenof: 'int lenof(array)',
+	widthof: 'int widthof(type_or_expr)',
+	array: 'array(string_t layout, …)',
+};
+for (const name of COMPILE_TIME_FUNCTIONS) {
+	if (!COMPILE_TIME_SIGNATURES[name]) {
+		console.error(
+			`No signature for compile-time intrinsic '${name}'; add it to ` +
+				'COMPILE_TIME_SIGNATURES in gen-grammar.mjs.'
+		);
+		process.exit(1);
+	}
+}
+
+const BUILTIN_SIGNATURES = {
+	...Object.fromEntries(
+		BUILTIN_ENTRIES.map(entry => {
+			const varargs = entry.hasVarArgs || (entry.special && entry.parameters.length === 0);
+			const parameters = entry.parameters.join(', ');
+			const list = varargs ? (parameters ? `${parameters}, …` : '…') : parameters;
+			return [entry.name, `${entry.returnType} ${entry.name}(${list})`];
+		})
+	),
+	...Object.fromEntries(
+		COMPILE_TIME_FUNCTIONS.map(name => [name, COMPILE_TIME_SIGNATURES[name]])
+	),
+};
 
 // Types the dialect adds on top of C: the parser's special types, plus the
 // qualifiers and header typedefs that read like types: `device` is a connected
@@ -392,10 +468,12 @@ const mlogGrammar = {
 				'2': { name: 'meta.arguments.mlog' },
 			},
 		},
-		// Instructions and builtin functions both appear as bare words in mlog.
+		// Instructions and runtime builtin functions both appear as bare words in
+		// mlog. The compile-time intrinsics never reach generated mlog, so they
+		// are deliberately left out here.
 		rule(
 			'keyword.operator.mlog',
-			`\\b(${alternation([...INSTRUCTION_LIST, ...BUILTIN_FUNCTIONS])})\\b`),
+			`\\b(${alternation([...INSTRUCTION_LIST, ...RUNTIME_BUILTIN_FUNCTIONS])})\\b`),
 		rule('string.quoted.double.mlog', '"[^"]*"'),
 		rule('constant.character.mlog', "'[^']'"),
 		rule('constant.numeric.mlog', '(?<![\\w-])-?\\d+(\\.\\d+)?\\b'),
@@ -437,6 +515,7 @@ const tables = {
 	instructions: INSTRUCTION_LIST.sort(),
 	builtinFunctions: BUILTIN_FUNCTIONS,
 	builtinSignatures: BUILTIN_SIGNATURES,
+	compileTimeFunctions: COMPILE_TIME_FUNCTIONS,
 	processorVariables: PROCESSOR_VARIABLES,
 	extraTypes: EXTRA_TYPES.sort(),
 	operators: Object.keys(OPERATORS).sort(),
@@ -459,7 +538,7 @@ if (check) {
 }
 
 const summary = `${KEYWORD_LIST.length} keywords, ${INSTRUCTION_LIST.length} instructions, ` +
-	`${BUILTIN_FUNCTIONS.length} builtins, ` +
+	`${RUNTIME_BUILTIN_FUNCTIONS.length} builtins + ${COMPILE_TIME_FUNCTIONS.length} intrinsics, ` +
 	`${CONTENT_CATEGORIES.map(c => (DEFAULT_CONTENT_NAMES[c] ?? []).length).join('/')} item/liquid/unit/block ids`;
 console.log(summary);
 

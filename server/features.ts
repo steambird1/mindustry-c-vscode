@@ -16,6 +16,7 @@ import type {
 import {
 	BUILTIN_FUNCTIONS,
 	BUILTIN_SIGNATURES,
+	COMPILE_TIME_FUNCTIONS,
 	CONTENT_CATEGORIES,
 	CONTENT_NAMES,
 	EXTRA_TYPES,
@@ -238,7 +239,11 @@ export function hover(document: IndexedDocument, position: Position): Hover | nu
 	}
 
 	const reference = referenceAt(document, position);
-	if (!reference) return null;
+	// Builtins never reach the index (`symbols.ts` skips `BuiltinCall`), so
+	// there is no reference to resolve. Fall back to the generated signatures
+	// rather than returning nothing, which also covers the compile-time
+	// intrinsics that are parsed as ordinary calls.
+	if (!reference) return builtinHover(document, position);
 
 	// A member of a struct: `p.x` where x is a field.
 	if (reference.target?.kind === 'field') {
@@ -280,6 +285,35 @@ export function hover(document: IndexedDocument, position: Position): Hover | nu
 		].join('\n\n'),
 		range: reference.range,
 	};
+}
+
+/**
+ * A builtin's signature, when the cursor is on a name the index cannot resolve.
+ *
+ * Ordinary builtins are builtin-call nodes with no `SymbolEntry`, and the
+ * compile-time intrinsics (`sizeof`, `lenof`, `widthof`, `array`) are folded or
+ * consumed before ordinary call resolution. The generated tables still know
+ * their signatures, so they are the only source for hover here.
+ */
+function builtinHover(document: IndexedDocument, position: Position): Hover | null {
+	const { word, range } = wordAt(document.text, position);
+	const label = BUILTIN_SIGNATURES[word];
+	if (!label) return null;
+	// Do not answer for the same word inside a comment or a string literal.
+	if (!isCodeAt(document.text, offsetOf(document.text, range.start))) return null;
+	const kind = COMPILE_TIME_FUNCTIONS.includes(word)
+		? 'Compile-time intrinsic.'
+		: 'Builtin function.';
+	return { contents: ['```mlgc', label, '```', kind].join('\n\n'), range };
+}
+
+/** Whether `offset` is code, rather than a comment or a string literal. */
+function isCodeAt(text: string, offset: number): boolean {
+	let code = false;
+	scanCode(text, 0, offset + 1, (_character, index) => {
+		if (index === offset) code = true;
+	});
+	return code;
 }
 
 /**

@@ -16,6 +16,8 @@ interface Tables {
 	instructions: string[];
 	builtinFunctions: string[];
 	builtinSignatures: Record<string, string>;
+	/** `sizeof`, `lenof`, `widthof`, `array` — folded by the semantic pass. */
+	compileTimeFunctions: string[];
 	processorVariables: string[];
 	extraTypes: string[];
 	operators: string[];
@@ -32,11 +34,22 @@ export const KEYWORDS: readonly string[] = tables.keywords;
 /** `print`, `draw`, `write`, `control`, ... — keywords that emit instructions. */
 export const SPECIAL_INSTRUCTIONS: readonly string[] = tables.instructions;
 
-/** Library calls the semantic analyser registers (`sin`, `memcpy`, `lookup`, ...). */
+/**
+ * Calls a program can make without declaring them: the analyser's runtime
+ * builtins (`sin`, `memcpy`, `lookup`, ...) plus the compile-time intrinsics
+ * (`sizeof`, `lenof`, `widthof`, `array`).
+ */
 export const BUILTIN_FUNCTIONS: readonly string[] = tables.builtinFunctions;
 
 /** Cached signature for a builtin, for hover and completion. */
 export const BUILTIN_SIGNATURES: Readonly<Record<string, string>> = tables.builtinSignatures;
+
+/**
+ * Intrinsics the compiler folds at compile time (`sizeof`, `lenof`,
+ * `widthof`, `array`). They share the builtin completion surface but are not
+ * runtime functions, so hover names them separately.
+ */
+export const COMPILE_TIME_FUNCTIONS: readonly string[] = tables.compileTimeFunctions;
 
 export const EXTRA_TYPES: readonly string[] = tables.extraTypes;
 

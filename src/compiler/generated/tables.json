@@ -79,6 +79,7 @@
 		"abs",
 		"acos",
 		"adiff",
+		"array",
 		"asin",
 		"asm",
 		"assert",
@@ -94,6 +95,7 @@
 		"format",
 		"getlink",
 		"jump",
+		"lenof",
 		"lookup",
 		"max",
 		"memcpy",
@@ -113,6 +115,7 @@
 		"sensor",
 		"set",
 		"sin",
+		"sizeof",
 		"slice",
 		"sqrt",
 		"stop",
@@ -125,6 +128,7 @@
 		"vecalias",
 		"veccpy",
 		"wait",
+		"widthof",
 		"write"
 	],
 	"builtinSignatures": {
@@ -177,8 +181,18 @@
 		"vecalias": "void vecalias(…)",
 		"veccpy": "void veccpy(…)",
 		"slice": "int slice(…)",
-		"remote": "void* remote(…)"
+		"remote": "void* remote(…)",
+		"array": "array(string_t layout, …)",
+		"lenof": "int lenof(array)",
+		"sizeof": "int sizeof(type_or_expr)",
+		"widthof": "int widthof(type_or_expr)"
 	},
+	"compileTimeFunctions": [
+		"array",
+		"lenof",
+		"sizeof",
+		"widthof"
+	],
 	"processorVariables": [
 		"blockCount",
 		"client",

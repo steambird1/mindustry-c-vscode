@@ -103,4 +103,28 @@ describe('the generated grammars', () => {
 		// rule match the indices 0-12 instead of the type keywords.
 		assert.doesNotMatch(rule, /\d/, 'the type rule matches a digit');
 	});
+
+	it('mlgc colours the compile-time intrinsics as functions', () => {
+		const grammar = readGrammar('mlgc.tmLanguage.json');
+		const builtins =
+			(repositoryOf(grammar)['builtin-functions'] as { patterns?: Rule[] }).patterns ?? [];
+		const rule = String(builtins[0]?.match ?? '');
+
+		// These are folded/consumed by the semantic pass rather than listed in
+		// `initializeBuiltinFunctions`, which is exactly why `lenof` used to fall
+		// through every generated table.
+		for (const name of ['sizeof', 'lenof', 'widthof', 'array']) {
+			assert.ok(
+				new RegExp(`\\b${name}\\b`).test(rule),
+				`${name} is not coloured as a builtin function`
+			);
+		}
+
+		// They never reach generated mlog, so the mlog grammar must keep the
+		// runtime builtin list rather than gaining these names.
+		const mlog = JSON.stringify(readGrammar('mlog.tmLanguage.json'));
+		for (const name of ['sizeof', 'lenof', 'widthof', 'array']) {
+			assert.doesNotMatch(mlog, new RegExp(`\\b${name}\\b`), `${name} leaked into mlog`);
+		}
+	});
 });
