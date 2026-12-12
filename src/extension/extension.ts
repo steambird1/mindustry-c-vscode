@@ -23,10 +23,22 @@ import {
 } from 'vscode-languageclient/node';
 
 import { BuildWorkerHost } from '../compiler/buildSupervisor';
-import type { BuildRequest, BuildResponse, EffectiveConfig } from '../common/types';
+import type {
+	BuildRequest,
+	BuildResponse,
+	BuildCompareResult,
+	CompilerDiagnostic,
+	EffectiveConfig,
+	SharedLayoutManifest,
+} from '../common/types';
+import {
+	formatComparisonReport,
+	formatLayoutReport,
+} from '../common/layoutReport';
 import { CompilePreview, OutputStore } from './preview';
 import { ConfigurationPanel } from './configPanel';
 import { ConfigurationService } from './configService';
+import { SharedLayoutReport } from './layoutReport';
 
 const LANGUAGE_ID = 'mlgc';
 const SECTION = 'mindc';
@@ -80,8 +92,9 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 
 	const store = new OutputStore(context);
 	const preview = new CompilePreview(store, output);
-	const builds = new BuildService(output, context, config, preview);
-	context.subscriptions.push(builds);
+	const layoutReport = new SharedLayoutReport(context);
+	const builds = new BuildService(output, context, config, preview, layoutReport);
+	context.subscriptions.push(builds, layoutReport);
 	void findCompilerRoot();
 
 	// -- commands --------------------------------------------------------
@@ -94,12 +107,23 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 		await builds.compile(document, copy);
 	};
 
+	const compareCommand = async (uri?: vscode.Uri) => {
+		const main = await targetDocument(uri);
+		if (!main) return;
+		const peer = await chooseProgram(main);
+		if (!peer) return;
+		await builds.compare(main, peer);
+	};
+
 	context.subscriptions.push(
 		vscode.commands.registerCommand('mindc.compile', uri => compileCommand(uri)),
 		vscode.commands.registerCommand('mindc.compileAndCopy', uri => compileCommand(uri, true)),
 		vscode.commands.registerCommand('mindc.cancelCompile', () => builds.cancel()),
 		vscode.commands.registerCommand('mindc.showOutput', () => preview.open()),
 		vscode.commands.registerCommand('mindc.copyOutput', () => preview.copy()),
+		vscode.commands.registerCommand('mindc.compareSharedLayout', uri => compareCommand(uri)),
+		vscode.commands.registerCommand('mindc.showSharedLayout', () => builds.showLayout()),
+		vscode.commands.registerCommand('mindc.copySharedLayoutHash', () => builds.copyLayoutHash()),
 		vscode.commands.registerCommand('mindc.openConfiguration', () => config.openActiveFile()),
 		vscode.commands.registerCommand('mindc.configure', () => {
 			panel ??= new ConfigurationPanel(context, config, output);
@@ -177,6 +201,51 @@ async function targetDocument(uri?: vscode.Uri): Promise<vscode.TextDocument | n
 	return vscode.workspace.openTextDocument(target);
 }
 
+/**
+ * Pick the second program for a shared-layout comparison.
+ *
+ * The peer has to be a real file: both programs are compiled from their paths
+ * so each one's `#include` searches its own directory to start with.
+ */
+async function chooseProgram(main: vscode.TextDocument): Promise<vscode.TextDocument | null> {
+	const folder = vscode.workspace.getWorkspaceFolder(main.uri) ?? vscode.workspace.workspaceFolders?.[0];
+	const picked = await vscode.window.showOpenDialog({
+		canSelectMany: false,
+		canSelectFolders: false,
+		openLabel: 'Compare Shared Layout',
+		filters: { 'Mindustry-C': ['mlgc'] },
+		...(folder ? { defaultUri: folder.uri } : {}),
+	});
+	const uri = picked?.[0];
+	if (!uri) return null;
+	if (uri.scheme !== 'file') {
+		void vscode.window.showErrorMessage(
+			'Mindustry-C: the second program must be a file on disk, so #include can be resolved.'
+		);
+		return null;
+	}
+	const document = await vscode.workspace.openTextDocument(uri);
+	if (document.uri.toString() === main.uri.toString()) {
+		void vscode.window.showErrorMessage(
+			'Mindustry-C: choose a different file to compare with.'
+		);
+		return null;
+	}
+	return document;
+}
+
+async function saveForBuild(document: vscode.TextDocument): Promise<boolean> {
+	if (!document.isDirty) return true;
+	const saved = await document.save();
+	if (!saved) {
+		void vscode.window.showErrorMessage(
+			`Mindustry-C: ${path.basename(document.uri.fsPath)} must be saved before building, ` +
+				'so that #include can find it.'
+		);
+	}
+	return saved;
+}
+
 function readSettings() {
 	const configuration = vscode.workspace.getConfiguration(SECTION);
 	return {
@@ -225,9 +294,17 @@ export function findCompilerRoot(context?: vscode.ExtensionContext): string | nu
  */
 class BuildService implements vscode.Disposable {
 	private readonly worker: BuildWorkerHost;
-	private readonly pending = new Map<number, { uri: vscode.Uri; copyAfterwards: boolean }>();
+	private readonly pending = new Map<
+		number,
+		{ uri: vscode.Uri; copyAfterwards: boolean; comparePeer?: vscode.Uri }
+	>();
 	private activeUri: vscode.Uri | null = null;
 	private cancelled = false;
+	/** Last successful build's layout, for Show/Copy Shared Layout. */
+	private lastLayout: SharedLayoutManifest | null = null;
+	private lastLayoutUri: vscode.Uri | null = null;
+	private lastLayoutErrors: CompilerDiagnostic[] = [];
+	private lastLayoutWarnings: CompilerDiagnostic[] = [];
 	/** Set by activate() once the status bar item exists. */
 	status: vscode.StatusBarItem | null = null;
 
@@ -235,7 +312,8 @@ class BuildService implements vscode.Disposable {
 		private readonly output: vscode.LogOutputChannel,
 		context: vscode.ExtensionContext,
 		private readonly config: ConfigurationService,
-		private readonly preview: CompilePreview
+		private readonly preview: CompilePreview,
+		private readonly layoutReport: SharedLayoutReport
 	) {
 		this.worker = new BuildWorkerHost({
 			workerPath: path.join(context.extensionPath, 'out', 'server', 'buildWorker.js'),
@@ -252,7 +330,7 @@ class BuildService implements vscode.Disposable {
 		// arrive to remove this build's entry.
 		this.pending.clear();
 		this.status?.hide();
-		this.output.info('Build cancelled.');
+		this.output.info('Build or comparison cancelled.');
 	}
 
 	/**
@@ -286,13 +364,7 @@ class BuildService implements vscode.Disposable {
 		}
 
 		if (document.isDirty) {
-			const saved = await document.save();
-			if (!saved) {
-				void vscode.window.showErrorMessage(
-					'Mindustry-C: the file must be saved before building, so that #include can find it.'
-				);
-				return;
-			}
+			if (!(await saveForBuild(document))) return;
 		}
 
 		const effective: EffectiveConfig = this.config.effective;
@@ -331,6 +403,106 @@ class BuildService implements vscode.Disposable {
 		);
 	}
 
+	/**
+	 * Compile two programs with the same configuration and compare their
+	 * shared-memory layouts. One worker request, so the worker that owns the
+	 * compiler does both compiles and the comparison.
+	 */
+	async compare(main: vscode.TextDocument, peer: vscode.TextDocument): Promise<void> {
+		if (!(await saveForBuild(main)) || !(await saveForBuild(peer))) return;
+
+		const limit = vscode.workspace
+			.getConfiguration(SECTION)
+			.get<number>('compile.largeFileWarningChars', 30000);
+		const sizes = [main.getText().length, peer.getText().length];
+		const largest = Math.max(...sizes);
+		if (largest > limit) {
+			const answer = await vscode.window.showWarningMessage(
+				`Mindustry-C: one of these files is ${Math.round(largest / 1024)} KB. ` +
+					'Compiling both can take minutes. Continue?',
+				'Compare',
+				'Cancel'
+			);
+			if (answer !== 'Compare') return;
+		}
+
+		const effective: EffectiveConfig = this.config.effective;
+		if (effective.problems.length > 0) {
+			void vscode.window.showWarningMessage(
+				'Mindustry-C: the configuration has problems; see the log. Comparing anyway.'
+			);
+		}
+
+		this.cancelled = false;
+		this.activeUri = main.uri;
+		if (this.status) {
+			this.status.show();
+			this.status.text = '$(sync~spin) Comparing shared layouts...';
+		}
+
+		const request: Omit<BuildRequest, 'id'> = {
+			uri: main.uri.toString(),
+			text: main.getText(),
+			config: effective,
+			compareWith: {
+				uri: peer.uri.toString(),
+				text: peer.getText(),
+			},
+		};
+		this.worker.setKnownDocuments(this.openBuffers());
+		this.pending.clear();
+		const id = this.worker.start(request);
+		if (id < 0) {
+			this.status?.hide();
+			return;
+		}
+		this.pending.set(id, {
+			uri: main.uri,
+			copyAfterwards: false,
+			comparePeer: peer.uri,
+		});
+		this.output.info(
+			`Comparing shared layouts of ${path.basename(main.uri.fsPath)} and ` +
+				`${path.basename(peer.uri.fsPath)} with profile "${effective.profileName}".`
+		);
+	}
+
+	/** Show the last successful build's shared layout manifest. */
+	async showLayout(): Promise<void> {
+		if (!this.lastLayout) {
+			void vscode.window.showInformationMessage(
+				'Mindustry-C: compile a program that uses shared memory first.'
+			);
+			return;
+		}
+		const label = this.lastLayoutUri ? path.basename(this.lastLayoutUri.fsPath) : 'last build';
+		await this.layoutReport.show(
+			formatLayoutReport(
+				label,
+				this.lastLayout,
+				this.lastLayoutErrors,
+				this.lastLayoutWarnings
+			)
+		);
+	}
+
+	/** Copy the last successful build's shared-layout hash. */
+	async copyLayoutHash(): Promise<void> {
+		const hash = this.lastLayout?.hash;
+		if (!hash) {
+			void vscode.window.showInformationMessage(
+				'Mindustry-C: no shared layout to copy yet. Compile a program first.'
+			);
+			return;
+		}
+		await vscode.env.clipboard.writeText(hash);
+		this.output.info(`Copied shared layout hash ${hash}.`);
+		void vscode.window.setStatusBarMessage(
+			`$(check) Mindustry-C: shared layout hash ${hash} copied`,
+			4000
+		);
+	}
+
 	private finished(response: BuildResponse): void {
 		const request = this.pending.get(response.id);
 		this.pending.delete(response.id);
@@ -344,12 +516,69 @@ class BuildService implements vscode.Disposable {
 		}
 		if (response.fatalError) this.output.error(response.fatalError);
 
-		const verdict = response.success
-			? `succeeded in ${formatDuration(response.elapsedMs)}, ${response.instructionCount} instructions`
-			: `failed after ${formatDuration(response.elapsedMs)}`;
-		this.output.info(`Build ${verdict}.`);
+		if (response.compare) {
+			for (const error of response.compare.peerErrors) {
+				this.output.error(
+					`[peer] ${formatPosition(error.line, error.column)} ${error.message}`
+				);
+			}
+			for (const warning of response.compare.peerWarnings) {
+				this.output.warn(
+					`[peer] ${formatPosition(warning.line, warning.column)} ${warning.message}`
+				);
+			}
+			if (response.compare.peerFatalError) {
+				this.output.error(`[peer] ${response.compare.peerFatalError}`);
+			}
+		}
+
+		if (response.compare) {
+			const comparison = response.compare.comparison;
+			const verdict = comparison
+				? comparison.ok
+					? 'matched'
+					: 'did not match'
+				: 'produced no comparison';
+			this.output.info(
+				`Shared layout comparison ${verdict} in ${formatDuration(response.elapsedMs)}.`
+			);
+			if (response.layout?.hash || response.compare.peerLayout?.hash) {
+				this.output.info(
+					`Hashes: ${response.layout?.hash ?? '(none)'} / ` +
+						`${response.compare.peerLayout?.hash ?? '(none)'}.`
+				);
+			}
+		} else {
+			const verdict = response.success
+				? `succeeded in ${formatDuration(response.elapsedMs)}, ${response.instructionCount} instructions`
+				: `failed after ${formatDuration(response.elapsedMs)}`;
+			this.output.info(`Build ${verdict}.`);
+		}
 
 		if (this.cancelled || !request) return;
+
+		if (response.layout) {
+			this.lastLayout = response.layout;
+			this.lastLayoutUri = request.uri;
+			this.lastLayoutErrors = response.errors;
+			this.lastLayoutWarnings = response.warnings;
+			this.output.info(
+				`Shared layout ${response.layout.hash}: ${response.layout.blocks.length} shared ` +
+					`block(s), ${response.layout.objects.length} shared object(s).`
+			);
+		}
+
+		if (request.comparePeer) {
+			if (!response.compare) {
+				void vscode.window.showErrorMessage(
+					'Mindustry-C: the comparison worker returned no comparison result.',
+					'Show Output'
+				);
+				return;
+			}
+			void this.showComparison(response, request.uri, request.comparePeer);
+			return;
+		}
 		if (!response.ok || !response.success || !response.code) {
 			// The first message is usually the whole story -- "Undeclared
 			// identifier 'message1'" is actionable, "the build failed" is not --
@@ -377,6 +606,27 @@ class BuildService implements vscode.Disposable {
 		void this.preview.publish(response.code, request.uri).then(async () => {
 			if (request.copyAfterwards) await this.preview.copy();
 		});
+	}
+
+	private async showComparison(
+		response: BuildResponse,
+		mainUri: vscode.Uri,
+		peerUri: vscode.Uri
+	): Promise<void> {
+		const compare = response.compare as BuildCompareResult;
+		const mainLabel = path.basename(mainUri.fsPath);
+		const peerLabel = path.basename(peerUri.fsPath);
+		await this.layoutReport.show(
+			formatComparisonReport(
+				mainLabel,
+				response.layout,
+				response.errors,
+				response.warnings,
+				peerLabel,
+				compare
+			),
+			'shared-layout-comparison'
+		);
 	}
 
 	private crashed(reason: string): void {

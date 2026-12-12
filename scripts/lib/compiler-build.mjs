@@ -25,6 +25,7 @@ const compilerEntry = [
 	`export { AttributeClass, ASTNodeType } from './mindcBase.js';`,
 	`export { MemoryBlock, MEMORY_RESERVE_SIZE } from './mindcGeneratorBase.js';`,
 	`export { Lexer, TokenType } from './mindcLexer.js';`,
+	`export { buildSharedLayout, compareSharedLayouts, canonicalSharedLayout, sharedLayoutHash, describeSharedLayout } from './mindcSharedLayout.js';`,
 ].join('\n');
 
 /**

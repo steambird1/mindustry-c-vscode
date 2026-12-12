@@ -2,7 +2,7 @@
   "name": "mindustry-c-vscode",
   "displayName": "Mindustry-C",
   "description": "Language support for Mindustry-C: the C dialect compiled to Mindustry Logic (mlog).",
-  "version": "0.1.34",
+  "version": "0.2.0",
   "private": true,
   "license": "MIT",
   "publisher": "steambird",
@@ -110,6 +110,24 @@
         "category": "Mindustry C"
       },
       {
+        "command": "mindc.compareSharedLayout",
+        "title": "Compare Shared Layout with Another Program",
+        "category": "Mindustry C",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "mindc.showSharedLayout",
+        "title": "Show Shared Layout",
+        "category": "Mindustry C",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "mindc.copySharedLayoutHash",
+        "title": "Copy Shared Layout Hash",
+        "category": "Mindustry C",
+        "icon": "$(clippy)"
+      },
+      {
         "command": "mindc.openConfiguration",
         "title": "Open Configuration File",
         "category": "Mindustry C",
@@ -138,6 +156,11 @@
           "command": "mindc.configure",
           "when": "resourceLangId == mlgc",
           "group": "navigation@2"
+        },
+        {
+          "command": "mindc.compareSharedLayout",
+          "when": "resourceLangId == mlgc",
+          "group": "navigation@3"
         }
       ],
       "commandPalette": [
@@ -148,6 +171,16 @@
         {
           "command": "mindc.configure",
           "when": "resourceLangId == mlgc"
+        },
+        {
+          "command": "mindc.compareSharedLayout",
+          "when": "resourceLangId == mlgc"
+        },
+        {
+          "command": "mindc.showSharedLayout"
+        },
+        {
+          "command": "mindc.copySharedLayoutHash"
         },
         {
           "command": "mindc.cancelCompile",

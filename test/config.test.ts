@@ -15,6 +15,7 @@ import {
 	mergeConfigurations,
 	stripJsonComments,
 	toEffective,
+	validateMemoryBlocks,
 	type FileSystem,
 } from '../src/config/manager';
 import type { ConfigurationFile, ConfigurationProfile } from '../src/common/types';
@@ -193,6 +194,61 @@ describe('toEffective', () => {
 			{ globalPath: '/g', workspacePath: null }
 		);
 		assert.equal(effective.memoryBlocks[0].size, 64);
+	});
+
+	it('keeps shared roles and stable ids through the merge', () => {
+		const effective = toEffective(
+			{
+				name: 'main',
+				memoryBlocks: [
+					{ name: 'cell1', size: 64, role: 'private' },
+					{ name: 'bank1', size: 256, role: 'shared', stableId: 4 },
+				],
+			},
+			{ globalPath: '/g', workspacePath: null }
+		);
+		assert.deepEqual(
+			effective.memoryBlocks.map(block => [block.name, block.role, block.stableId]),
+			[
+				['cell1', 'private', undefined],
+				['bank1', 'shared', 4],
+			]
+		);
+	});
+
+	it('reports a private block with a stable id instead of dropping it', () => {
+		const effective = toEffective(
+			{
+				name: 'main',
+				memoryBlocks: [{ name: 'cell1', size: 64, role: 'private', stableId: 2 }],
+			},
+			{ globalPath: '/g', workspacePath: null }
+		);
+		assert.equal(effective.problems.length, 1);
+		assert.match(effective.problems[0], /private but has a stable id/);
+	});
+});
+
+describe('validateMemoryBlocks', () => {
+	it('accepts a private block and a shared block with an id', () => {
+		assert.deepEqual(
+			validateMemoryBlocks([
+				{ name: 'cell1', size: 64, role: 'private' },
+				{ name: 'bank1', size: 256, role: 'shared', stableId: 1 },
+			]),
+			[]
+		);
+	});
+
+	it('reports duplicate names and duplicate stable ids', () => {
+		const problems = validateMemoryBlocks([
+			{ name: 'cell1', size: 64, role: 'private' },
+			{ name: 'cell1', size: 64, role: 'shared', stableId: 1 },
+			{ name: 'bank1', size: 256, role: 'shared', stableId: 1 },
+		]);
+		assert.equal(problems.length, 2);
+		assert.match(problems.join('\n'), /Duplicate memory block name/);
+		assert.match(problems.join('\n'), /Duplicate stable id/);
 	});
 });
 

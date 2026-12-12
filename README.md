@@ -35,6 +35,15 @@ Logic (`mlog`).
 - **C99 additions**: designated initializers, compound literals, `restrict`,
   `_Static_assert`/`static_assert` and the C99 compatibility headers are
   highlighted and analysed the way the compiler accepts them.
+- **Shared memory**: mark a configured block as `shared`, place objects with
+  `shared T data[...]`, and store portable pointers with `shared T *p` or
+  `shared T *shared slot`. The configuration panel edits each block's role and
+  stable id; the build result carries the cross-program layout hash.
+- **Cross-program layout checks**: compare two `.mlgc` programs against the same
+  configuration, see both hashes and every shared object that moved, and copy
+  the hash for `#pragma shared_layout("...")`.
+- **`= noinit`**: skip all startup initialization for an object, as the compiler
+  accepts it (`int buf[64] = noinit;`).
 
 ## Hello, World
 
@@ -94,6 +103,9 @@ All under the **Mindustry C** category:
 | Cancel Compilation | Stop the build in progress. |
 | Show Compiled Output | Reopen the preview for the last build. |
 | Copy Compiled Output | Copy the output of the last build. |
+| Compare Shared Layout with Another Program | Compile a second `.mlgc` with the same configuration and compare the shared-memory ABI. |
+| Show Shared Layout | Open the last build's shared blocks and objects. |
+| Copy Shared Layout Hash | Copy the 16-digit hash for `#pragma shared_layout`. |
 | Open Configuration File | Open the configuration file currently in effect. |
 | Configure Target and Memory | Edit target version and memory blocks. |
 | Reload Mindustry-C Compiler | Re-read the compiler after it changed on disk. |
@@ -114,6 +126,15 @@ Both are validated against `schemas/mlgc.schema.json`. Editing either changes
 the raw file for that scope; *Configure Target and Memory* is the guided way to
 do it. Settings that govern the extension itself — debounce window, large-file
 warning, preview behaviour — are ordinary VS Code settings under **Mindustry-C**.
+
+Each memory block has a `role`: `private` (the default) for the stack,
+temporaries and ordinary globals, or `shared` for `shared` objects and shared
+pointer slots. A shared block also has an optional `stableId`, its
+program-level identity across processors; leaving it empty assigns one in
+declaration order. Two programs that share a segment must use the same shared
+blocks, in the same order, with the same sizes and stable ids. Keep at least one
+private block: private and shared allocations use independent cursors and never
+spill into each other's blocks.
 
 `#include` searches the including file's directory, then the active
 configuration's `includePaths`, then the headers that ship with the extension

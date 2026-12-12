@@ -1,34 +1,52 @@
 diff --git a/mindc.js b/mindc.js
-index ede1b8d..eb7999e 100644
+index 4384349..5ba3628 100644
 --- a/mindc.js
 +++ b/mindc.js
-@@ -348,10 +348,18 @@ export class Compiler {
+@@ -365,21 +365,16 @@ export class Compiler {
  
      }
      
 -    async compile() {
 -        try {
--            // 编译管道
--            const tokens = await this.lexer.tokenize();
+-			/*
+-			An invalid memory configuration is a compile error, not an
+-			uncaught exception from `new Compiler`. The worker and the CLI both
+-			read this through the normal result object.
+-			*/
+-			if (this.memoryConfigurationErrors?.length) {
+-				return {
+-					success: false,
+-					code: "",
+-					errors: this.memoryConfigurationErrors,
+-					warnings: []
+-				};
+-			}
 +    /**
 +     * 第一阶段：词法分析 + 读入 `#pragma` + 建立各阶段的配置，然后重建各阶段。
 +     *
 +     * `compile()` 先调用它；只需要诊断信息、不需要代码生成的工具（编辑器）可以
-+     * 调用它之后只跑 parse + analyze，跳过慢得多的优化器。
++     * 调用它之后只做 parse + analyze，跳过慢得多的优化器。
 +     *
 +     * 本方法不做任何错误处理：出错时照常抛出，由调用方决定如何处理。
 +     * @returns {Promise<{tokens: import('./mindcLexer.js').Token[]}>}
 +     */
 +    async prepare() {
-+        // 编译管道
-+        const tokens = await this.lexer.tokenize();
+             // 编译管道
+             const tokens = await this.lexer.tokenize();
  
- 			// Handle extensions here now
- 			const extensions = [...this.embeddedExtensions, ...tokens.extraExtensions];
-@@ -558,6 +566,76 @@ export class Compiler {
+@@ -642,7 +637,96 @@ export class Compiler {
+ 			// Renew everything
+ 			this.semanticAnalyzer = new SemanticAnalyzer(this);
  			this.optimizer = new Optimizer(this);
- 			this.codeGenerator = new CodeGenerator(this);
- 
+-			this.codeGenerator = new CodeGenerator(this);
++			/*
++			An invalid memory configuration has no generator: the upstream
++			constructor only builds one when the configuration validates, and
++			the same rule has to hold when the phases are renewed here.
++			*/
++			this.codeGenerator = this.memoryConfigurationErrors.length === 0
++				? new CodeGenerator(this) : null;
++
 +			return { tokens };
 +    }
 +
@@ -97,8 +115,20 @@ index ede1b8d..eb7999e 100644
 +
 +    async compile() {
 +        try {
++			/*
++			An invalid memory configuration is a compile error, not an
++			uncaught exception from `new Compiler`. The worker and the CLI both
++			read this through the normal result object.
++			*/
++			if (this.memoryConfigurationErrors?.length) {
++				return {
++					success: false,
++					code: "",
++					errors: this.memoryConfigurationErrors,
++					warnings: []
++				};
++			}
 +            await this.prepare();
-+
+ 
              const ast = this.parser.parse();
  			if (ast.errors.length) {
- 				return {

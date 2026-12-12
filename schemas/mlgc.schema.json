@@ -126,6 +126,19 @@
           "minimum": 1,
           "maximum": 1048576
         },
+        "role": {
+          "type": "string",
+          "description": "Address space this block serves. private (the default) holds the stack, temporaries and ordinary globals; shared holds shared objects and shared pointer slots. The two cursors never spill into each other's blocks.",
+          "enum": ["private", "shared"],
+          "default": "private"
+        },
+        "stableId": {
+          "description": "Program-level identity of a shared block, stable across processors and independent of the runtime @links order. Only shared blocks may have one. Leave it empty to assign one in declaration order at compile time; when several programs share the segment, prefer explicit ids so a block rename or reorder is caught.",
+          "oneOf": [
+            { "type": "integer", "minimum": 1 },
+            { "type": "null" }
+          ]
+        },
         "building": {
           "type": "string",
           "description": "The in-game building this block corresponds to. Informational: it suggests a size and documents the wiring.",

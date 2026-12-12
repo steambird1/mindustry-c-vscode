@@ -321,6 +321,11 @@ function renderMemoryBlocks(profile: ConfigurationProfile): string {
 	becomes <code>cell1</code>, the second <code>cell2</code>, and so on; the same applies to
 	memory banks. Renaming a block renames the generated <code>&lt;name&gt;_id</code>
 	variable, so the names below are what you write in your code.</p>
+	<p class="hint"><strong>Private</strong> blocks hold the stack, temporaries and ordinary
+	globals. <strong>Shared</strong> blocks hold <code>shared</code> objects and shared pointer
+	slots. The two never spill into each other, so keep at least one private block. A shared
+	block's stable id identifies it across processors; leave it empty to assign one by
+	declaration order, or set it explicitly when two programs share the segment.</p>
 	<table class="blocks">
 		<thead>
 			<tr>
@@ -328,6 +333,8 @@ function renderMemoryBlocks(profile: ConfigurationProfile): string {
 				<th>Name</th>
 				<th>Building</th>
 				<th>Size (bytes)</th>
+				<th>Role</th>
+				<th>Stable ID</th>
 				<th>Note</th>
 				<th class="buttons"></th>
 			</tr>
@@ -344,6 +351,10 @@ function renderMemoryBlocks(profile: ConfigurationProfile): string {
 
 function renderMemoryRow(block: MemoryBlockConfig, index: number, total: number): string {
 	const building = block.building ?? '';
+	const role = block.role === 'shared' ? 'shared' : 'private';
+	const stableId =
+		block.stableId === null || block.stableId === undefined ? '' : String(block.stableId);
+	const shared = role === 'shared';
 	return `<tr data-index="${index}">
 		<td class="n">${index + 1}</td>
 		<td><input class="b-name" type="text" value="${escapeHtml(block.name)}" placeholder="cell${index + 1}" /></td>
@@ -356,6 +367,13 @@ function renderMemoryRow(block: MemoryBlockConfig, index: number, total: number)
 			</select>
 		</td>
 		<td><input class="b-size" type="number" min="1" step="1" value="${block.size}" /></td>
+		<td>
+			<select class="b-role">
+				<option value="private"${role === 'private' ? ' selected' : ''}>private</option>
+				<option value="shared"${role === 'shared' ? ' selected' : ''}>shared</option>
+			</select>
+		</td>
+		<td><input class="b-stable" type="number" min="1" step="1" value="${stableId}" placeholder="auto"${shared ? '' : ' disabled title="Only shared blocks have a stable id"'} /></td>
 		<td><input class="b-note" type="text" value="${escapeHtml(block.note ?? '')}" placeholder="where it is wired" /></td>
 		<td class="buttons">
 			<button class="move secondary" data-dir="-1"${index === 0 ? ' disabled' : ''} title="Move up">↑</button>
@@ -524,6 +542,8 @@ table.kv td { padding: .2rem .5rem .2rem 0; }
 table.blocks th { text-align: left; font-weight: 500; font-size: .85em; opacity: .75; padding: .25rem .35rem; }
 table.blocks td { padding: .2rem .35rem; vertical-align: middle; }
 table.blocks input { width: 100%; }
+table.blocks .b-role, table.blocks .b-stable { min-width: 5.5rem; }
+table.blocks .b-size { min-width: 5rem; }
 table.blocks .n { width: 2rem; text-align: right; opacity: .6; }
 table.blocks .buttons { width: 8rem; white-space: nowrap; }
 table.blocks button { padding: .2rem .45rem; }
@@ -570,14 +590,47 @@ function readBlocks() {
 		const size = Number(row.querySelector('.b-size').value);
 		const note = row.querySelector('.b-note').value.trim();
 		const building = row.querySelector('.b-building').value;
+		const role = row.querySelector('.b-role').value === 'shared' ? 'shared' : 'private';
+		const rawStable = row.querySelector('.b-stable').value.trim();
 		const block = {
 			name: name || 'cell' + (index + 1),
 			size: Number.isFinite(size) && size > 0 ? Math.floor(size) : 64,
+			role,
 		};
+		if (role === 'shared' && rawStable) {
+			block.stableId = Number(rawStable);
+		}
 		if (building) block.building = building;
 		if (note) block.note = note;
 		return block;
 	});
+}
+
+function validateBlocks(blocks) {
+	const names = new Set();
+	const stableIds = new Map();
+	for (const block of blocks) {
+		if (!block.name) return 'Every memory block needs a name.';
+		if (names.has(block.name)) return 'Duplicate memory block name: ' + block.name;
+		names.add(block.name);
+		if (!Number.isInteger(block.size) || block.size <= 0) {
+			return 'Memory block ' + block.name + ' needs a positive size.';
+		}
+		if (block.role === 'private' && block.stableId !== undefined) {
+			return 'Private memory block ' + block.name + ' cannot have a stable id.';
+		}
+		if (block.role === 'shared' && block.stableId !== undefined) {
+			if (!Number.isInteger(block.stableId) || block.stableId <= 0) {
+				return 'Stable id of ' + block.name + ' must be a positive integer.';
+			}
+			if (stableIds.has(block.stableId)) {
+				return 'Duplicate stable id ' + block.stableId + ': ' + stableIds.get(block.stableId) +
+					' and ' + block.name + '.';
+			}
+			stableIds.set(block.stableId, block.name);
+		}
+	}
+	return null;
 }
 
 function readOverrides() {
@@ -633,6 +686,16 @@ function readProfile() {
 	return profile;
 }
 
+function saveProfile(type) {
+	const profile = readProfile();
+	const problem = profile.memoryBlocks ? validateBlocks(profile.memoryBlocks) : null;
+	if (problem) {
+		status(problem, true);
+		return;
+	}
+	post({ type, profile });
+}
+
 /* ---- actions ---- */
 
 function move(row, direction) {
@@ -674,6 +737,11 @@ function addBlock(size, building) {
 			'<option value="world-cell"' + (building === 'world-cell' ? ' selected' : '') + '>world cell (256 B)</option>' +
 		'</select></td>' +
 		'<td><input class="b-size" type="number" min="1" step="1" value="' + size + '" /></td>' +
+		'<td><select class="b-role">' +
+			'<option value="private" selected>private</option>' +
+			'<option value="shared">shared</option>' +
+		'</select></td>' +
+		'<td><input class="b-stable" type="number" min="1" step="1" placeholder="auto" disabled title="Only shared blocks have a stable id" /></td>' +
 		'<td><input class="b-note" type="text" placeholder="where it is wired" /></td>' +
 		'<td class="buttons">' +
 			'<button class="move secondary" data-dir="-1">↑</button>' +
@@ -710,10 +778,10 @@ document.addEventListener('click', event => {
 			addBlock(256, 'memory-bank');
 			return;
 		case 'saveWorkspace':
-			post({ type: 'save', profile: readProfile() });
+			saveProfile('save');
 			return;
 		case 'saveGlobal':
-			post({ type: 'saveGlobal', profile: readProfile() });
+			saveProfile('saveGlobal');
 			return;
 		case 'activate': {
 			const select = $('#profile');
@@ -750,6 +818,13 @@ document.addEventListener('change', event => {
 		const row = target.closest('tr');
 		const size = { 'memory-cell': 64, 'memory-bank': 256, 'world-cell': 256 }[target.value];
 		if (size) row.querySelector('.b-size').value = size;
+	}
+	if (target.classList.contains('b-role')) {
+		const row = target.closest('tr');
+		const shared = target.value === 'shared';
+		const stable = row.querySelector('.b-stable');
+		stable.disabled = !shared;
+		if (!shared) stable.value = '';
 	}
 });
 

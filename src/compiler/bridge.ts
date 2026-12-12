@@ -11,6 +11,8 @@
  * that bundle.
  */
 
+import type { SharedLayoutComparison, SharedLayoutManifest } from '../common/types';
+
 const loaded = require('../../out/compiler/mindc.cjs') as CompilerModule;
 
 /* ------------------------------------------------------------------ *
@@ -49,11 +51,15 @@ export interface TokenLike {
 export interface MemoryBlockLike {
 	name: string;
 	size: number;
+	role?: 'private' | 'shared';
+	stableId?: number | null;
 }
 
 export interface CompileResult {
 	success: boolean;
 	code: string;
+	/** The shared-memory ABI manifest, or null when generation failed. */
+	layout?: SharedLayoutManifest | null;
 	errors?: CompilerDiagnostic[];
 	warnings?: CompilerDiagnostic[];
 	fatalError?: string;
@@ -91,7 +97,11 @@ export interface CompilerModule {
 		config: AttributeClass
 	) => CompilerLike;
 	AttributeClass: new () => AttributeClass;
-	MemoryBlock: new (name: string, size: number) => MemoryBlockLike;
+	MemoryBlock: new (
+		name: string,
+		size: number,
+		options?: { role?: 'private' | 'shared'; stableId?: number | null }
+	) => MemoryBlockLike;
 	Lexer: new (
 		source: string,
 		macros?: Record<string, string>,
@@ -99,6 +109,12 @@ export interface CompilerModule {
 		macroParams?: Record<string, unknown>,
 		options?: { includeResolver?: unknown; fileName?: string | null }
 	) => LexerLike;
+	/** Shared-layout comparison, used by the compare command. */
+	compareSharedLayouts?: (
+		left: unknown,
+		right: unknown
+	) => SharedLayoutComparison;
+	describeSharedLayout?: (manifest: unknown) => string[];
 }
 
 /* ------------------------------------------------------------------ *
@@ -146,9 +162,20 @@ export interface CompilerTarget {
 	includePaths: string[];
 }
 
-export function makeMemoryBlocks(blocks: { name: string; size: number }[]): MemoryBlockLike[] {
+export function makeMemoryBlocks(
+	blocks: { name: string; size: number; role?: 'private' | 'shared'; stableId?: number | null }[]
+): MemoryBlockLike[] {
 	const MemoryBlock = loaded.MemoryBlock;
-	return blocks.map(block => new MemoryBlock(block.name, Math.max(1, Math.floor(block.size))));
+	return blocks.map(block => {
+		const size = Math.max(1, Math.floor(block.size));
+		// Older compiler builds accepted only (name, size). Passing the options
+		// object is harmless to those: the constructor ignores unknown
+		// arguments, while a shared-aware build reads role/stableId from it.
+		return new MemoryBlock(block.name, size, {
+			role: block.role,
+			stableId: block.stableId,
+		});
+	});
 }
 
 export function makeConfig(targetVersion: number): AttributeClass {
@@ -287,6 +314,8 @@ export interface RunResult {
 	fatalError?: string;
 	/** The analysed AST, for the symbol index. Null when analysis crashed. */
 	ast: unknown;
+	/** The shared-memory ABI manifest; only a full compile produces one. */
+	layout: SharedLayoutManifest | null;
 	/** Merged token stream, used to attribute diagnostics to included files. */
 	tokens: TokenLike[];
 	/** Text of every file that took part, keyed by fs path. */
@@ -347,6 +376,7 @@ function finish(
 		errors: [],
 		warnings: [],
 		ast: null,
+		layout: null,
 		tokens: compiler.lexer?.tokens ?? [],
 		sources,
 		includes: tracker.includes,
@@ -403,6 +433,7 @@ export async function compile(options: RunOptions): Promise<RunResult> {
 		return finish(compiler, tracker, options, elapsedMs, {
 			success: value.success,
 			code: value.code ?? '',
+			layout: value.layout ?? null,
 			errors: value.errors ?? [],
 			warnings: value.warnings ?? [],
 			...(value.fatalError ? { fatalError: value.fatalError } : {}),
@@ -410,6 +441,33 @@ export async function compile(options: RunOptions): Promise<RunResult> {
 	} catch (error) {
 		return crashed(error, tracker, options);
 	}
+}
+
+/**
+ * Compare two programs' shared-layout manifests with the compiler's own
+ * canonical implementation, so the extension cannot drift from the ABI the
+ * generator produced.
+ *
+ * A compiler without `mindcSharedLayout.js` falls back to comparing the hash,
+ * which is weaker but still catches every mismatch the hash covers.
+ */
+export function compareLayouts(
+	left: SharedLayoutManifest | null | undefined,
+	right: SharedLayoutManifest | null | undefined
+): SharedLayoutComparison {
+	const compare = loaded.compareSharedLayouts;
+	if (typeof compare === 'function') {
+		return compare(left, right);
+	}
+	const leftHash = left?.hash ?? null;
+	const rightHash = right?.hash ?? null;
+	const same = leftHash !== null && leftHash === rightHash;
+	return {
+		ok: same,
+		hash: [leftHash, rightHash],
+		differences: same ? [] : ['the bundled compiler cannot compare shared layouts in detail'],
+		warnings: [],
+	};
 }
 
 function crashed(error: unknown, tracker: IncludeTracker, options: RunOptions): RunResult {
@@ -422,6 +480,7 @@ function crashed(error: unknown, tracker: IncludeTracker, options: RunOptions): 
 		warnings: [],
 		fatalError: `${message}${stack}`,
 		ast: null,
+		layout: null,
 		tokens: [],
 		sources: options.filePath ? new Map([[options.filePath, options.source]]) : new Map(),
 		includes: tracker.includes,

@@ -18,6 +18,7 @@ import {
 	analyze,
 	capabilities,
 	compile,
+	compareLayouts,
 	dirname,
 	isWindowsPath,
 	joinPath,
@@ -65,6 +66,49 @@ describe('memory blocks', () => {
 				['c', 12],
 			]
 		);
+	});
+
+	it('passes the shared role and stable id to the compiler', () => {
+		const [block] = makeMemoryBlocks([
+			{ name: 'bank1', size: 256, role: 'shared', stableId: 7 },
+		]);
+		assert.equal(block.role, 'shared');
+		assert.equal(block.stableId, 7);
+	});
+});
+
+describe('shared layout', () => {
+	const memoryBlocks = [{ name: 'cell1', size: 64, role: 'shared' as const, stableId: 1 }];
+
+	it('returns the manifest of a successful build', async () => {
+		const result = await compile({
+			source: 'shared int data[4]; int main(void) { data[0] = 1; return 0; }',
+			target: { targetVersion: 154.3, memoryBlocks, includePaths: [] },
+		});
+		assert.equal(result.success, true, result.errors.map(error => error.message).join('\n'));
+		assert.ok(result.layout, 'no layout was returned');
+		assert.match(result.layout.hash, /^[0-9a-f]{16}$/);
+		assert.equal(result.layout.blocks.length, 1);
+		assert.equal(result.layout.blocks[0].stableId, 1);
+		assert.equal(result.layout.objects[0].name, 'g:.data');
+	});
+
+	it('compares manifests by their actual object placement', async () => {
+		const first = await compile({
+			source: 'shared int a[4]; shared int b[4]; int main(void) { a[0] = 1; return 0; }',
+			target: { targetVersion: 154.3, memoryBlocks, includePaths: [] },
+		});
+		const second = await compile({
+			source: 'shared int b[4]; shared int a[4]; int main(void) { a[0] = 1; return 0; }',
+			target: { targetVersion: 154.3, memoryBlocks, includePaths: [] },
+		});
+		assert.ok(first.layout && second.layout);
+		assert.equal(compareLayouts(first.layout, second.layout).ok, false);
+		const same = await compile({
+			source: 'shared int a[4]; shared int b[4]; int main(void) { a[0] = 1; return 0; }',
+			target: { targetVersion: 154.3, memoryBlocks, includePaths: [] },
+		});
+		assert.equal(compareLayouts(first.layout, same.layout).ok, true);
 	});
 });
 

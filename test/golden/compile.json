@@ -1,5 +1,5 @@
 {
-	"compiler": "a26a36a",
+	"compiler": "2cffbef",
 	"files": {
 		"elec_control.c": {
 			"success": true,
@@ -175,24 +175,24 @@
 		},
 		"test1b.c": {
 			"success": true,
-			"hash": "daade84a081e",
-			"lines": 89,
+			"hash": "77b5056bde19",
+			"lines": 93,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test1c.c": {
 			"success": true,
-			"hash": "4b848451cbd0",
-			"lines": 82,
+			"hash": "cfb9f1c1fad8",
+			"lines": 86,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"test1d.c": {
 			"success": true,
-			"hash": "2ca000749e25",
-			"lines": 38,
+			"hash": "1816cf6cc90a",
+			"lines": 42,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -363,8 +363,8 @@
 		},
 		"test29.c": {
 			"success": true,
-			"hash": "9d2ba9477c5a",
-			"lines": 86,
+			"hash": "43cda9e4585c",
+			"lines": 90,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -379,7 +379,7 @@
 		},
 		"test29b.c": {
 			"success": true,
-			"hash": "3601a55b3117",
+			"hash": "ff726a0af10b",
 			"lines": 47,
 			"errors": [],
 			"warnings": [],
@@ -387,8 +387,8 @@
 		},
 		"test30.c": {
 			"success": true,
-			"hash": "639197f5ef7f",
-			"lines": 130,
+			"hash": "263c80f31e33",
+			"lines": 128,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -441,8 +441,8 @@
 		},
 		"test36a.c": {
 			"success": true,
-			"hash": "76772a14cee7",
-			"lines": 43,
+			"hash": "790dd571bceb",
+			"lines": 39,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -779,16 +779,16 @@
 		},
 		"unit_tests/check/t105_peterson.c": {
 			"success": true,
-			"hash": "9b9a92374fe4",
-			"lines": 84,
+			"hash": "217ef8c943d5",
+			"lines": 104,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t106_peterson3.c": {
 			"success": true,
-			"hash": "e8d03cebabe1",
-			"lines": 112,
+			"hash": "37fa95b15469",
+			"lines": 132,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -803,8 +803,8 @@
 		},
 		"unit_tests/check/t108_peterson_auto.c": {
 			"success": true,
-			"hash": "1ce8e252d34b",
-			"lines": 152,
+			"hash": "728d92962435",
+			"lines": 172,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -947,7 +947,7 @@
 		},
 		"unit_tests/check/t124_struct_nested.c": {
 			"success": true,
-			"hash": "54e47f1fdf5b",
+			"hash": "9f93255c9562",
 			"lines": 151,
 			"errors": [],
 			"warnings": [],
@@ -983,7 +983,7 @@
 		},
 		"unit_tests/check/t128_self_referential_struct.c": {
 			"success": true,
-			"hash": "ac975e222e49",
+			"hash": "0fe59dddb843",
 			"lines": 53,
 			"errors": [],
 			"warnings": [],
@@ -991,7 +991,7 @@
 		},
 		"unit_tests/check/t129_pointer_member_deref.c": {
 			"success": true,
-			"hash": "ae7e1049824a",
+			"hash": "6d5e86d1dae8",
 			"lines": 53,
 			"errors": [],
 			"warnings": [],
@@ -1333,7 +1333,7 @@
 		},
 		"unit_tests/check/t166_global_element_address.c": {
 			"success": true,
-			"hash": "6a0fd579d49a",
+			"hash": "c2c01f2c9ba5",
 			"lines": 81,
 			"errors": [],
 			"warnings": [],
@@ -1511,8 +1511,8 @@
 		},
 		"unit_tests/check/t186_static_run_lifetime.c": {
 			"success": true,
-			"hash": "6bc0342c2f11",
-			"lines": 60,
+			"hash": "c868fdce4f6a",
+			"lines": 80,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -1785,8 +1785,8 @@
 		},
 		"unit_tests/check/t218_printf_runtime_int.c": {
 			"success": true,
-			"hash": "c8d80ea07e45",
-			"lines": 247,
+			"hash": "e08a7e4f3256",
+			"lines": 267,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -1872,16 +1872,16 @@
 		},
 		"unit_tests/check/t227_compound_literals.c": {
 			"success": true,
-			"hash": "a523f493d24a",
-			"lines": 498,
+			"hash": "31195a7d133d",
+			"lines": 502,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t228_compound_array_initializers.c": {
 			"success": true,
-			"hash": "2619677d5c04",
-			"lines": 143,
+			"hash": "b0ece03e8da2",
+			"lines": 137,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -1954,8 +1954,8 @@
 		},
 		"unit_tests/check/t236_complex_array_memory.c": {
 			"success": true,
-			"hash": "470796319a77",
-			"lines": 101,
+			"hash": "7cab11c4da6a",
+			"lines": 97,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -2010,8 +2010,8 @@
 		},
 		"unit_tests/check/t242_complex_struct_memory.c": {
 			"success": true,
-			"hash": "ac1ba70664c7",
-			"lines": 192,
+			"hash": "2acfe0515a5e",
+			"lines": 189,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -2034,8 +2034,8 @@
 		},
 		"unit_tests/check/t245_memory_struct_assignments.c": {
 			"success": true,
-			"hash": "333f3a0a2c39",
-			"lines": 274,
+			"hash": "4ea401f9585f",
+			"lines": 268,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -2248,16 +2248,16 @@
 		},
 		"unit_tests/check/t268_shared_pointer_stable_id.c": {
 			"success": true,
-			"hash": "072f961d3f77",
-			"lines": 70,
+			"hash": "944c7a62d7bb",
+			"lines": 90,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t269_shared_pointer_peer.c": {
 			"success": true,
-			"hash": "e961a98c8747",
-			"lines": 75,
+			"hash": "01c008b01979",
+			"lines": 97,
 			"errors": [],
 			"warnings": [
 				"20:12 Loop condition should be of type 'bool'"
@@ -2274,24 +2274,24 @@
 		},
 		"unit_tests/check/t270_shared_chain_stable_regs.c": {
 			"success": true,
-			"hash": "35e1801416e5",
-			"lines": 33,
+			"hash": "6dfd68cb3654",
+			"lines": 43,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t271_shared_array_decay.c": {
 			"success": true,
-			"hash": "ec43cfe92d5c",
-			"lines": 61,
+			"hash": "31471535d49c",
+			"lines": 118,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t272_shared_complex_aggregate.c": {
 			"success": true,
-			"hash": "8ea79a376b5d",
-			"lines": 92,
+			"hash": "410a4d0f4f03",
+			"lines": 181,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -2330,16 +2330,16 @@
 		},
 		"unit_tests/check/t277_shared_pointer_member.c": {
 			"success": true,
-			"hash": "30d37d3a3731",
-			"lines": 164,
+			"hash": "08e155a41f50",
+			"lines": 217,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t278_shared_pointer_member_peer.c": {
 			"success": true,
-			"hash": "a0a0d4bcea47",
-			"lines": 126,
+			"hash": "afcd509eaa1d",
+			"lines": 156,
 			"errors": [],
 			"warnings": [
 				"22:12 Loop condition should be of type 'bool'"
@@ -2428,16 +2428,16 @@
 		},
 		"unit_tests/check/t288_shared_aggregate_element.c": {
 			"success": true,
-			"hash": "931fe89f2696",
-			"lines": 88,
+			"hash": "9a7dc681c051",
+			"lines": 161,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t289_shared_return.c": {
 			"success": true,
-			"hash": "57889bd90763",
-			"lines": 89,
+			"hash": "b94583ebe1bc",
+			"lines": 138,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -2460,16 +2460,16 @@
 		},
 		"unit_tests/check/t290_shared_id_helper.c": {
 			"success": true,
-			"hash": "d05b08d0fe9e",
-			"lines": 90,
+			"hash": "39c06e60ffff",
+			"lines": 110,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t291_shared_aggregate_dynamic.c": {
 			"success": true,
-			"hash": "6cb5013e1e9c",
-			"lines": 124,
+			"hash": "f444a4bff3ac",
+			"lines": 205,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -2497,12 +2497,10 @@
 		},
 		"unit_tests/check/t294_memory_handle_crosses_block.c": {
 			"success": true,
-			"hash": "9b8971a57d68",
-			"lines": 132,
+			"hash": "ef12ac6e4247",
+			"lines": 214,
 			"errors": [],
-			"warnings": [
-				"0:0 Not enough memory for a: int[70] @ g:; it will be held in registers instead"
-			],
+			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t295_near_member_direct_offset.c": {
@@ -2515,8 +2513,8 @@
 		},
 		"unit_tests/check/t296_memory_slices.c": {
 			"success": true,
-			"hash": "ee3e8dcc4d79",
-			"lines": 312,
+			"hash": "f1c55fb2a572",
+			"lines": 332,
 			"errors": [],
 			"warnings": [
 				"54:15 Condition expression should be of type 'bool'",
@@ -2660,16 +2658,16 @@
 		},
 		"unit_tests/check/t310_memsp_flat_constant.c": {
 			"success": true,
-			"hash": "f5d554262a9d",
-			"lines": 124,
+			"hash": "030ac8addb5b",
+			"lines": 89,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t311_memsp_flat_runtime.c": {
 			"success": true,
-			"hash": "0029c18ff9d5",
-			"lines": 106,
+			"hash": "771a39fbe2c6",
+			"lines": 78,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -2692,7 +2690,7 @@
 		},
 		"unit_tests/check/t314_memsp_memcpy_mixed.c": {
 			"success": true,
-			"hash": "8a0943370fa9",
+			"hash": "bc15389ba8a2",
 			"lines": 112,
 			"errors": [],
 			"warnings": [],
@@ -2700,7 +2698,7 @@
 		},
 		"unit_tests/check/t315_recursive_pointer_param.c": {
 			"success": true,
-			"hash": "13daa7736b7b",
+			"hash": "61bc4ee113d3",
 			"lines": 334,
 			"errors": [],
 			"warnings": [],
@@ -2708,7 +2706,7 @@
 		},
 		"unit_tests/check/t316_recursive_pointer_local.c": {
 			"success": true,
-			"hash": "068fa041818b",
+			"hash": "3f0b5d75cce8",
 			"lines": 299,
 			"errors": [],
 			"warnings": [],
@@ -2716,7 +2714,7 @@
 		},
 		"unit_tests/check/t317_volatile_pointer_building.c": {
 			"success": true,
-			"hash": "0aaa63e3f1fa",
+			"hash": "19a3470fcb77",
 			"lines": 62,
 			"errors": [],
 			"warnings": [],
@@ -2724,15 +2722,15 @@
 		},
 		"unit_tests/check/t318_recursive_near_param.c": {
 			"success": true,
-			"hash": "309ebcc99f64",
-			"lines": 344,
+			"hash": "64c4d65877dd",
+			"lines": 331,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t319_recursive_memsp_param.c": {
 			"success": true,
-			"hash": "f73f48f6fcad",
+			"hash": "5b6cb6e9d889",
 			"lines": 344,
 			"errors": [],
 			"warnings": [],
@@ -2748,8 +2746,8 @@
 		},
 		"unit_tests/check/t320_recursive_near_local.c": {
 			"success": true,
-			"hash": "fe87eee7fd26",
-			"lines": 329,
+			"hash": "d0ca45b1e346",
+			"lines": 316,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -2772,8 +2770,56 @@
 		},
 		"unit_tests/check/t323_near_double_pointer.c": {
 			"success": true,
-			"hash": "ec3e7667f27c",
-			"lines": 115,
+			"hash": "f73eaa0a375b",
+			"lines": 109,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t324_recursive_unused_pointer.c": {
+			"success": true,
+			"hash": "011eea7b8db7",
+			"lines": 209,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t325_recursive_unused_pointer_param.c": {
+			"success": true,
+			"hash": "0fadaf1763c2",
+			"lines": 260,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t326_recursive_scalar_no_pointer_helpers.c": {
+			"success": true,
+			"hash": "4f8b1f78430c",
+			"lines": 185,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t327_encoded_slices.c": {
+			"success": true,
+			"hash": "844fb6ef3ed6",
+			"lines": 148,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t328_encoded_rows.c": {
+			"success": true,
+			"hash": "77bf18fb2991",
+			"lines": 139,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t329_encoded_low_version_fallback.c": {
+			"success": true,
+			"hash": "b76c8162403a",
+			"lines": 74,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -2788,10 +2834,170 @@
 			],
 			"fatal": null
 		},
+		"unit_tests/check/t330_shared_ordinary_conversion.c": {
+			"success": true,
+			"hash": "d29eaede2293",
+			"lines": 93,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t331_memsp_shared_pointer.c": {
+			"success": true,
+			"hash": "6df82d8b2ca3",
+			"lines": 75,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t332_shared_storage_separation.c": {
+			"success": true,
+			"hash": "bfcbad4cdfc6",
+			"lines": 111,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t333_shared_scalar_address.c": {
+			"success": true,
+			"hash": "86a81c965021",
+			"lines": 77,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t334_shared_aggregate_pointer_member.c": {
+			"success": true,
+			"hash": "1cee314a116f",
+			"lines": 71,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t335_shared_pointer_typedef.c": {
+			"success": true,
+			"hash": "e93737361116",
+			"lines": 62,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t336_shared_visibility.c": {
+			"success": true,
+			"hash": "50250fab1853",
+			"lines": 62,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t337_noinit.c": {
+			"success": true,
+			"hash": "e759fe187f47",
+			"lines": 70,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t338_noinit_persistent.c": {
+			"success": true,
+			"hash": "45a9accd5008",
+			"lines": 34,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t339_memsp_single_block.c": {
+			"success": true,
+			"hash": "4a34af12b470",
+			"lines": 67,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
 		"unit_tests/check/t33_lookup_content.c": {
 			"success": true,
 			"hash": "9038dc91eebc",
 			"lines": 64,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t340_per_role_addresses.c": {
+			"success": true,
+			"hash": "c3b46d743161",
+			"lines": 169,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t341_shared_auto_member.c": {
+			"success": true,
+			"hash": "35ce90c76ca6",
+			"lines": 74,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t342_shared_chain_metadata.c": {
+			"success": true,
+			"hash": "c41b164d9611",
+			"lines": 58,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t343_straddling_aggregate_zeroing.c": {
+			"success": true,
+			"hash": "9c6511b2cdda",
+			"lines": 215,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t344_shared_int_slot.c": {
+			"success": true,
+			"hash": "8ac51bd4b5b9",
+			"lines": 162,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t345_shared_qualifier_reuse.c": {
+			"success": true,
+			"hash": "391b6fa6c255",
+			"lines": 144,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t346_address_taken_aggregate_data_base.c": {
+			"success": true,
+			"hash": "008d737ab205",
+			"lines": 283,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t347_shared_pointer_cross_blocks.c": {
+			"success": true,
+			"hash": "0f08af9d920c",
+			"lines": 270,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t348_shared_width2_boundary.c": {
+			"success": true,
+			"hash": "b26b4f48c392",
+			"lines": 273,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t349_shared_straddling_aggregate_pointer.c": {
+			"success": true,
+			"hash": "12969edb4f78",
+			"lines": 174,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -2804,12 +3010,173 @@
 			"warnings": [],
 			"fatal": null
 		},
+		"unit_tests/check/t350_shared_pointer_increment.c": {
+			"success": true,
+			"hash": "66e7254a5dcc",
+			"lines": 194,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t351_shared_pointer_parameter.c": {
+			"success": true,
+			"hash": "523c3c1ae6b7",
+			"lines": 226,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t352_shared_struct_copy_boundary.c": {
+			"success": true,
+			"hash": "0d1343f4b308",
+			"lines": 184,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t353_shared_pointer_link_order.c": {
+			"success": true,
+			"hash": "9cc04c5c7099",
+			"lines": 126,
+			"errors": [],
+			"warnings": [
+				"23:12 Loop condition should be of type 'bool'"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t354_shared_pointer_reversed_links.c": {
+			"success": true,
+			"hash": "81d8df3a1177",
+			"lines": 147,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t355_shared_int_address_cross_blocks.c": {
+			"success": true,
+			"hash": "9aa860872fbb",
+			"lines": 211,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t356_shared_layout_pragma.c": {
+			"success": true,
+			"hash": "4357b1403fa3",
+			"lines": 55,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t357_check_shared.c": {
+			"success": true,
+			"hash": "b6b8ddfd3d83",
+			"lines": 59,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t358_shared_memcpy_cross_block.c": {
+			"success": true,
+			"hash": "efaa70c3faef",
+			"lines": 187,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t359_shared_struct_memcpy.c": {
+			"success": true,
+			"hash": "41dda3803325",
+			"lines": 406,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
 		"unit_tests/check/t35_outparam_mem.c": {
 			"success": true,
 			"hash": "70eca4fb6653",
 			"lines": 43,
 			"errors": [],
 			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t360_shared_memcpy_mixed.c": {
+			"success": true,
+			"hash": "6a9186051064",
+			"lines": 217,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t361_shared_array_handle.c": {
+			"success": true,
+			"hash": "be6d8705592a",
+			"lines": 158,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t362_shared_auto_array.c": {
+			"success": true,
+			"hash": "7b9955ccc198",
+			"lines": 114,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t363_shared_auto_nested.c": {
+			"success": true,
+			"hash": "ce692b3ded9d",
+			"lines": 110,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t364_shared_pointer_handshake.c": {
+			"success": true,
+			"hash": "509c6cd3cb8a",
+			"lines": 104,
+			"errors": [],
+			"warnings": [
+				"27:12 Loop condition should be of type 'bool'"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t365_noinit_array_not_encoded.c": {
+			"success": true,
+			"hash": "fdbb72171de4",
+			"lines": 54,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t366_struct_deref_copy.c": {
+			"success": true,
+			"hash": "3ebcc54f228e",
+			"lines": 286,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t367_const_qualifiers.c": {
+			"success": true,
+			"hash": "c9fbc7453c8e",
+			"lines": 514,
+			"errors": [],
+			"warnings": [
+				"40:23 Condition expression should be of type 'bool'",
+				"41:23 Condition expression should be of type 'bool'"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t368_struct_pointer_member_init.c": {
+			"success": true,
+			"hash": "3113f8d003a2",
+			"lines": 223,
+			"errors": [],
+			"warnings": [
+				"40:20 byname(&y) points at a local: its register name may change"
+			],
 			"fatal": null
 		},
 		"unit_tests/check/t36_outparam_nopragma.c": {
@@ -3051,16 +3418,16 @@
 		},
 		"unit_tests/check/t65_embedded_helper_get.c": {
 			"success": true,
-			"hash": "d8cc70565cdb",
-			"lines": 101,
+			"hash": "1a0c8b647d63",
+			"lines": 121,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t66_embedded_helper_set.c": {
 			"success": true,
-			"hash": "66e09ff11c81",
-			"lines": 114,
+			"hash": "7bcfc234f7ea",
+			"lines": 134,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -3243,7 +3610,7 @@
 		},
 		"unit_tests/check/t87_nested_struct_pointer.c": {
 			"success": true,
-			"hash": "8396f3a7657b",
+			"hash": "89fa8047db07",
 			"lines": 89,
 			"errors": [],
 			"warnings": [

@@ -23,10 +23,54 @@ export interface MemoryBlockConfig {
 	name: string;
 	/** Capacity in bytes. */
 	size: number;
+	/**
+	 * Address space this block serves.
+	 *
+	 * `private` (the default) holds the stack, temporaries and ordinary globals.
+	 * `shared` holds `shared` objects and shared pointer slots. The two cursors
+	 * never spill into each other's blocks.
+	 */
+	role?: 'private' | 'shared';
+	/**
+	 * Program-level identity of a shared block. Unlike the runtime `@links`
+	 * order this is stable across processors, so shared pointers can store it.
+	 * Only shared blocks may have one; an absent value is assigned in
+	 * declaration order at compile time.
+	 */
+	stableId?: number | null;
 	/** The in-game building this corresponds to. Informational. */
 	building?: 'memory-cell' | 'memory-bank' | 'world-cell' | 'unconfigured';
 	/** Free text: where it is wired in the map. */
 	note?: string;
+}
+
+/** One shared allocation in the cross-program layout manifest. */
+export interface SharedLayoutObject {
+	/** Mangled assembly symbol, e.g. `g:.data`. */
+	name: string;
+	stableId: number;
+	offset: number;
+	size: number;
+	/** False for `shared extern`, whose owner initializes the cells. */
+	initialized: boolean;
+}
+
+/** The ABI-relevant half of a program's memory layout. */
+export interface SharedLayoutManifest {
+	version: number;
+	/** Cells reserved at the start of every block. */
+	reserve: number;
+	blocks: Array<{ stableId: number; size: number }>;
+	objects: SharedLayoutObject[];
+	/** 16 hex digits over the canonical manifest. */
+	hash: string;
+}
+
+export interface SharedLayoutComparison {
+	ok: boolean;
+	hash: [string | null, string | null];
+	differences: string[];
+	warnings: string[];
 }
 
 export interface CompilerOptionsConfig {
@@ -297,6 +341,27 @@ export interface BuildRequest {
 	uri: string;
 	text: string;
 	config: EffectiveConfig;
+	/**
+	 * Compile a second program with the same configuration and compare the
+	 * shared-memory layouts. Used by "Compare Shared Layout with Another
+	 * Program"; a normal build leaves it undefined.
+	 */
+	compareWith?: {
+		uri: string;
+		text: string;
+	};
+}
+
+/** The comparison half of a two-program build. */
+export interface BuildCompareResult {
+	peerUri: string;
+	peerSuccess: boolean;
+	peerLayout: SharedLayoutManifest | null;
+	peerErrors: CompilerDiagnostic[];
+	peerWarnings: CompilerDiagnostic[];
+	/** Null when either program did not produce a layout. */
+	comparison: SharedLayoutComparison | null;
+	peerFatalError?: string;
 }
 
 export interface BuildResponse {
@@ -308,6 +373,10 @@ export interface BuildResponse {
 	instructionCount: number;
 	errors: CompilerDiagnostic[];
 	warnings: CompilerDiagnostic[];
+	/** Present for a successful main build; null when generation failed. */
+	layout?: SharedLayoutManifest | null;
+	/** Present when the request asked to compare with a second program. */
+	compare?: BuildCompareResult;
 	fatalError?: string;
 	elapsedMs: number;
 }

@@ -81,8 +81,54 @@ files.sort();
  * followed by `bank2` (flat address 60 lands in bank2's slot 4), so those two
  * are added only for the files that name them. Adding them everywhere would
  * change the address layout of every other file and invalidate its fingerprint.
+ *
+ * Shared-memory tests are a third case: the compiler defaults a block to
+ * private, so a single `cell1` is not enough for them. They use the upstream
+ * test harness's default set (two private blocks and one shared block) unless
+ * the file carries its own `// MEMORY:` annotation, exactly as
+ * `testers/tools/runsim.mjs` does. Their own annotations name different banks.
  */
+function parseMemoryAnnotation(source) {
+	const match = String(source).match(/\/\/\s*MEMORY:\s*([^\n]*)/);
+	if (!match) return null;
+	const blocks = [];
+	for (const part of match[1].split(',')) {
+		const [name, rest] = part.split('=').map(value => value.trim());
+		if (!name || !rest) continue;
+		const [sizeText, roleText, stableText] = rest.split(':').map(value => value.trim());
+		const size = parseInt(sizeText);
+		if (!Number.isInteger(size) || size <= 0) continue;
+		const stableId = stableText ? parseInt(stableText) : null;
+		blocks.push({
+			name,
+			size,
+			role: roleText === 'shared' ? 'shared' : 'private',
+			stableId: Number.isInteger(stableId) ? stableId : null,
+		});
+	}
+	return blocks.length ? blocks : null;
+}
+
 function memoryFor(source) {
+	const annotated = parseMemoryAnnotation(source);
+	if (annotated) {
+		return annotated.map(
+			block =>
+				new MemoryBlock(block.name, block.size, {
+					role: block.role,
+					stableId: block.stableId,
+				})
+		);
+	}
+
+	if (/\bshared\b/.test(source)) {
+		return [
+			new MemoryBlock('bank1', 64, { role: 'private' }),
+			new MemoryBlock('bank1b', 64, { role: 'private' }),
+			new MemoryBlock('bank2', 64, { role: 'shared' }),
+		];
+	}
+
 	const blocks = [new MemoryBlock('cell1', 64)];
 	if (/\bmemsp\s*\(\s*(?:bank1|bank2)\b/.test(source)) {
 		blocks.push(new MemoryBlock('bank1', 64), new MemoryBlock('bank2', 64));

@@ -49,6 +49,7 @@ function crashedRun(): RunResult {
 TypeError: ${FIRST_LINE}
     at SemanticAnalyzer.visitFunctionCall (mindcSemantic.js:6684:20)`,
 		ast: null,
+		layout: null,
 		tokens: [],
 		sources: new Map([[PATH, TEXT]]),
 		includes: [],
@@ -65,6 +66,7 @@ function cleanRun(): RunResult {
 		errors: [],
 		warnings: [],
 		ast: null,
+		layout: null,
 		tokens: [],
 		sources: new Map([[PATH, TEXT]]),
 		includes: [],

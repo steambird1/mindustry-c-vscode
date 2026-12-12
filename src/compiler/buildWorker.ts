@@ -15,11 +15,19 @@
 
 import { parentPort, workerData } from 'node:worker_threads';
 
-import { compile } from './bridge';
+import { compareLayouts, compile } from './bridge';
 import { silenceCompilerLogs } from './bridge';
 import { attributeDiagnostics } from './analysis';
 import { createDocumentAccess, type KnownDocuments } from './documentAccess';
-import type { BuildRequest, BuildResponse, KnownDocumentsMessage } from '../common/types';
+import type {
+	BuildCompareResult,
+	BuildRequest,
+	BuildResponse,
+	CompilerDiagnostic,
+	EffectiveConfig,
+	KnownDocumentsMessage,
+} from '../common/types';
+import type { CompilerTarget, RunResult } from './bridge';
 
 interface WorkerBootstrap {
 	knownPaths: KnownDocuments;
@@ -44,42 +52,73 @@ port.on('message', (message: BuildRequest | KnownDocumentsMessage) => {
 	void run(message);
 });
 
+interface CompiledProgram {
+	result: RunResult;
+	errors: CompilerDiagnostic[];
+	warnings: CompilerDiagnostic[];
+}
+
+async function compileProgram(uri: string, text: string, config: EffectiveConfig): Promise<CompiledProgram> {
+	const target: CompilerTarget = {
+		targetVersion: config.targetVersion,
+		memoryBlocks: config.memoryBlocks,
+		// User paths first, then the headers that ship with the extension: a
+		// project header of the same name wins.
+		includePaths: [...config.includePaths, ...(config.builtinIncludePaths ?? [])],
+	};
+	const result = await compile({
+		source: text,
+		target,
+		filePath: access.pathOf(uri),
+		readFile: access.readFile,
+	});
+	const { errors, warnings } = attributeDiagnostics(
+		result.errors,
+		result.warnings,
+		result.tokens,
+		access.pathOf(uri),
+		result.sources
+	);
+	return { result, errors, warnings };
+}
+
 async function run(request: BuildRequest): Promise<void> {
 	try {
-		const result = await compile({
-			source: request.text,
-			target: {
-				targetVersion: request.config.targetVersion,
-				memoryBlocks: request.config.memoryBlocks,
-				// User paths first, then the headers that ship with the
-				// extension: a project header of the same name wins.
-				includePaths: [
-					...request.config.includePaths,
-					...(request.config.builtinIncludePaths ?? []),
-				],
-			},
-			filePath: access.pathOf(request.uri),
-			readFile: access.readFile,
-		});
+		const main = await compileProgram(request.uri, request.text, request.config);
 
-		const { errors, warnings } = attributeDiagnostics(
-			result.errors,
-			result.warnings,
-			result.tokens,
-			access.pathOf(request.uri),
-			result.sources
-		);
+		let compare: BuildCompareResult | undefined;
+		if (request.compareWith) {
+			const peer = await compileProgram(
+				request.compareWith.uri,
+				request.compareWith.text,
+				request.config
+			);
+			const mainLayout = main.result.layout;
+			const peerLayout = peer.result.layout;
+			compare = {
+				peerUri: request.compareWith.uri,
+				peerSuccess: peer.result.success,
+				peerLayout,
+				peerErrors: peer.errors,
+				peerWarnings: peer.warnings,
+				comparison:
+					mainLayout && peerLayout ? compareLayouts(mainLayout, peerLayout) : null,
+				...(peer.result.fatalError ? { peerFatalError: peer.result.fatalError } : {}),
+			};
+		}
 
 		const response: BuildResponse = {
 			id: request.id,
 			ok: true,
-			success: result.success,
-			code: result.code,
-			instructionCount: result.code ? result.code.split('\n').length : 0,
-			errors,
-			warnings,
-			...(result.fatalError ? { fatalError: result.fatalError } : {}),
-			elapsedMs: result.elapsedMs,
+			success: main.result.success,
+			code: main.result.code,
+			instructionCount: main.result.code ? main.result.code.split('\n').length : 0,
+			errors: main.errors,
+			warnings: main.warnings,
+			layout: main.result.layout,
+			...(compare ? { compare } : {}),
+			...(main.result.fatalError ? { fatalError: main.result.fatalError } : {}),
+			elapsedMs: main.result.elapsedMs,
 		};
 		port!.postMessage(response);
 	} catch (error) {
@@ -96,6 +135,7 @@ async function run(request: BuildRequest): Promise<void> {
 				},
 			],
 			warnings: [],
+			layout: null,
 			fatalError: error instanceof Error ? (error.stack ?? error.message) : String(error),
 			elapsedMs: 0,
 		} satisfies BuildResponse);

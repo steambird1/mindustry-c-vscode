@@ -288,17 +288,18 @@ export function toEffective(
 	sources.compilerOptions = from('compilerOptions');
 	sources.idOverrides = from('idOverrides');
 
+	const memoryBlocks = (profile.memoryBlocks ?? []).map(normaliseBlock);
 	return {
 		profileName: profile.name,
 		targetVersion: profile.targetVersion ?? DEFAULT_TARGET_VERSION,
 		includePaths: [...(profile.includePaths ?? [])],
-		memoryBlocks: (profile.memoryBlocks ?? []).map(normaliseBlock),
+		memoryBlocks,
 		compilerOptions: { ...DEFAULT_COMPILER_OPTIONS, ...profile.compilerOptions },
 		idOverrides: profile.idOverrides ?? {},
 		sources,
 		globalPath: context.globalPath,
 		workspacePath: context.workspacePath,
-		problems: [],
+		problems: validateMemoryBlocks(memoryBlocks),
 	};
 }
 
@@ -307,12 +308,71 @@ function normaliseBlock(block: MemoryBlockConfig): MemoryBlockConfig {
 	// the author left the field blank for "whatever this building is".
 	const declared = typeof block.size === 'number' && block.size > 0 ? block.size : undefined;
 	const size = Math.max(1, Math.floor(declared ?? BUILDING_SIZES[block.building ?? ''] ?? 64));
+	// Keep an invalid stable id as written: `validateMemoryBlocks` reports it
+	// instead of silently turning it into "auto". role is normalised because
+	// the compiler treats anything but `shared` as private too.
+	const stableId =
+		block.stableId === null || block.stableId === undefined ? null : block.stableId;
 	return {
 		name: block.name,
 		size,
+		role: block.role === 'shared' ? 'shared' : 'private',
+		...(stableId !== null ? { stableId } : {}),
 		...(block.building ? { building: block.building } : {}),
 		...(block.note ? { note: block.note } : {}),
 	};
+}
+
+/**
+ * Structural checks mirroring what the compiler will reject at build time.
+ *
+ * The compiler remains the authority; this exists so the configuration panel
+ * can explain a bad wiring before anything is built. Keep it to rules that do
+ * not depend on the program (names, sizes, stable ids), not on allocations.
+ */
+export function validateMemoryBlocks(blocks: readonly MemoryBlockConfig[]): string[] {
+	const problems: string[] = [];
+	const names = new Set<string>();
+	const stableIds = new Map<number, string>();
+	for (const block of blocks) {
+		const name = typeof block.name === 'string' ? block.name.trim() : '';
+		if (!name) {
+			problems.push('A memory block has no name.');
+		} else if (names.has(name)) {
+			problems.push(`Duplicate memory block name "${name}".`);
+		}
+		if (name) names.add(name);
+
+		if (!Number.isInteger(block.size) || block.size <= 0) {
+			problems.push(`Memory block "${name || '(unnamed)'}" has an invalid size.`);
+		}
+
+		const role = block.role === 'shared' ? 'shared' : 'private';
+		if (block.stableId !== null && block.stableId !== undefined) {
+			if (!Number.isInteger(block.stableId) || block.stableId <= 0) {
+				problems.push(
+					`Memory block "${name || '(unnamed)'}" has an invalid stable id: ` +
+						'expected a positive integer.'
+				);
+			} else if (role === 'private') {
+				problems.push(
+					`Memory block "${name || '(unnamed)'}" is private but has a stable id; ` +
+						'only shared blocks can be addressed by shared pointers.'
+				);
+			} else {
+				const other = stableIds.get(block.stableId);
+				if (other) {
+					problems.push(
+						`Duplicate stable id ${block.stableId} on "${other}" and ` +
+							`"${name || '(unnamed)'}".`
+					);
+				} else {
+					stableIds.set(block.stableId, name || '(unnamed)');
+				}
+			}
+		}
+	}
+	return problems;
 }
 
 /* ------------------------------------------------------------------ *
@@ -354,7 +414,7 @@ export class ConfigurationManager {
 			workspace: workspaceResult.data,
 			global: globalResult.data,
 		});
-		effective.problems = problems;
+		effective.problems = [...problems, ...effective.problems];
 
 		return {
 			effective,

@@ -64,7 +64,7 @@ The script stops rather than guessing when something needs a judgement:
 | `patches:verify` | the patches are no longer neutral: re-port them |
 
 Before the reset it saves whatever the checkout had uncommitted to
-`out/compiler-wip-<timestamp>.diff`. Normally that is just the patches, which
+`out/compiler-wip/<timestamp>.diff`. Normally that is just the patches, which
 are reproducible; it matters only if someone hand-edited the compiler there.
 
 `--package --bump none` rebuilds at the current version instead of bumping.
@@ -76,8 +76,14 @@ config → rebuild the phases → parse → analyse → optimise → generate. T
 lifts the first four steps into `prepare()` verbatim (same indentation, no
 reformatting, so the diff stays reviewable) and adds `analyze()`, which is
 `prepare()` + parse + analyse and returns the **analysed AST** or `null` when
-there are errors. `compile()` now begins with `await this.prepare();` and is
-otherwise untouched.
+there are errors. `compile()` begins with the compiler's own invalid-memory
+early return, then `await this.prepare();`, and is otherwise untouched.
+
+The upstream constructor now validates the memory configuration and only
+constructs a `CodeGenerator` when it is valid. `prepare()` renews the phases, so
+it repeats that rule: an invalid configuration leaves `codeGenerator` null
+instead of throwing out of `analyze()`. `compile()` never reaches that state
+because it returns the validation diagnostics first.
 
 `analyze()` deliberately returns the AST even when `ok` is false: a user is
 mid-edit most of the time, and a broken file still has to offer completion and
@@ -119,20 +125,23 @@ never analyses a header; it only reads it.
 
 ```js
 import { Compiler }              from './mindc.js';             // compile(), prepare(), analyze()
-import { MemoryBlock }           from './mindcGeneratorBase.js' // new MemoryBlock(name, size)
+import { MemoryBlock }           from './mindcGeneratorBase.js' // new MemoryBlock(name, size, { role, stableId })
 import { AttributeClass }        from './mindcBase.js';         // config.get/setAttribute
 import { Lexer, TokenType, KEYWORDS, SPECIAL_INSTRUCTIONS, OPERATORS, PUNCTUATORS }
                                   from './mindcLexer.js';       // grammar + completion data
 import { CONTENT_ORDER, DEFAULT_CONTENT_IDS, DEFAULT_CONTENT_NAMES }
                                   from './mindcContent.js';     // @constant completion + colours
+import { compareSharedLayouts, describeSharedLayout }
+                                  from './mindcSharedLayout.js' // cross-program ABI checks
 ```
 
 Result shapes the adapter relies on:
 
 | Value | Shape |
 | --- | --- |
-| `compile()` | `{ success, code, errors, warnings, fatalError? }` |
+| `compile()` | `{ success, code, layout \| null, errors, warnings, fatalError? }` |
 | `analyze()` | `{ ast \| null, ok, errors, warnings, fatalError? }` |
+| a layout | `{ version, reserve, blocks[], objects[], hash }` |
 | a diagnostic | `{ message, line, column }` — 1-based, `line`/`column` may be absent |
 | a token | `{ type, value, raw, location: { line, column, index, filename? } }` |
 | `AttributeClass` | `getAttribute(k)`, `setAttribute(k, v)`, `hasAttribute(k)` |
@@ -158,6 +167,7 @@ exactly the names the extension uses:
 | `mindcBase.js` | `AttributeClass`, `ASTNodeType` |
 | `mindcGeneratorBase.js` | `MemoryBlock`, `MEMORY_RESERVE_SIZE` |
 | `mindcLexer.js` | `Lexer`, `TokenType` |
+| `mindcSharedLayout.js` | `buildSharedLayout`, `compareSharedLayouts`, `canonicalSharedLayout`, `sharedLayoutHash`, `describeSharedLayout` |
 
 That list is a **contract**. A compiler refactor that renames or drops one of
 those exports fails the build of `out/compiler/mindc.cjs` with a named error,
@@ -453,6 +463,41 @@ follows both without patching the compiler:
   analyser removes a prototype-only function from the AST, so in practice a
   signature comes from the definition and shows the bound.
 
+### Shared memory blocks and the layout manifest
+
+`fd1c6c5..2cffbef` made `shared` a real address space and turned the
+cross-program ABI into a value:
+
+- `MemoryBlock(name, size, { role, stableId })`. `role` is `private` by
+  default; only a `shared` block receives a program-level `stableId`, and only a
+  shared block can be a landing block for a `shared` pointer. Private and shared
+  allocations use independent cursors, so the stack never spills into a shared
+  block and vice versa.
+- `src/common/types.ts` carries `role` / `stableId` through the configuration.
+  `src/config/manager.ts` normalises them and reports the structural mistakes
+  the compiler would reject (duplicate names, an invalid id, a private block
+  with an id, duplicate shared ids). The compiler remains the authority; the
+  panel uses the same rules so a bad wiring is visible before a build.
+- `scripts/lib/compiler-build.mjs` re-exports `compareSharedLayouts` and
+  `describeSharedLayout` from `mindcSharedLayout.js`. `bridge.ts` wraps the
+  comparison as `compareLayouts()` and falls back to comparing hashes if an
+  older compiler lacks the module.
+- `compile()` returns `layout`: the shared blocks in declaration order and every
+  shared object in allocation order, plus a 16-hex hash over the canonical
+  manifest. It is `null` when generation failed, and only a full compile
+  produces one — `analyze()` has no layout.
+- `#pragma shared_layout("hash")` pins the ABI in the source. A stale hash is
+  `E_SHARED_LAYOUT`; because the compiler reports it without a source position,
+  the build output and the comparison report are where the actual and expected
+  hashes are read. `#pragma checkShared` is a runtime capacity check and needs
+  no extension support beyond passing the generated code through.
+- Two programs are compared with the **same active configuration**. Each is
+  compiled from its own path, so `#include` starts in its own directory. The
+  build worker does both compiles in one request and returns both manifests and
+  the compiler's `compareSharedLayouts()` result; the extension host only
+  formats the report. Per-file memory annotations (the CLI's `// MEMORY:`) are
+  not read by the extension.
+
 ### Structured diagnostics
 
 `mindcDiagnostics.js` gives every compiler stage one shape:
@@ -575,6 +620,7 @@ the newest text, not that the wait is short.
 always matches the compiler it ships with. The compiler stays the single source
 of truth for its vocabulary: a new content id, special type or builtin shows up
 in the grammar and in completion after `npm run gen` with no hand-editing.
+`noinit`, added in `3c72576`, arrived this way; it needed no hand-written rule.
 
 `scripts/build.mjs` also copies the compiler's `include/` directory to
 `out/include`, which is what makes `#include <string.h>` resolve in an installed
@@ -583,3 +629,9 @@ project's own header of the same name wins. `stdio.h`, `assert.h` and
 `stdbool.h` arrive the same way; `printf` and `assert` are in the analyser's
 builtin table, so `npm run gen` puts them into completion, hover and signature
 help along with the vocabulary they belong to.
+
+The golden harness (`scripts/compile-hashes.mjs`) reads the compiler's own
+`// MEMORY:` annotations and, for shared-memory testers without one, uses the
+upstream suite's default set (two private blocks and one shared block). Without
+that, a shared test would compile against a private-only `cell1` and fail for a
+reason that belongs to the harness rather than to the extension.
