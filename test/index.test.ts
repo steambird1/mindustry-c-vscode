@@ -876,6 +876,42 @@ int main(void) {
 		assert.ok(ellipsis.includes('if'), `expected the general list, got ${ellipsis.join(', ')}`);
 	});
 
+	it('completes a name that ends in a digit', async () => {
+		// The float-literal guard must look at the whole token: `point2.` is a
+		// member access, and only `1.` is a number being typed.
+		const labels = await completionAtCursor(`struct point { int x; int y; };
+int main(void) {
+	struct point point2;
+	point2.|
+	return 0;
+}
+`);
+		assert.deepEqual(labels, ['x', 'y']);
+	});
+
+	it('offers members of a static typedef declared with several declarators', async () => {
+		const source = `typedef struct {
+	device data[];
+	int qfront;
+	int qend;
+} DeviceQueue;
+
+static DeviceQueue dq1, dq2;
+DeviceQueue dq3;
+
+void main() {
+	dq3.|
+	dq1.|
+	dq2.|
+}
+`;
+		// `static DeviceQueue` renders with its storage class, which the type
+		// scan has to read past rather than strip into `staticDeviceQueue`.
+		for (const occurrence of [1, 2, 3]) {
+			assert.deepEqual(await completionAtCursor(source, occurrence), ['data', 'qend', 'qfront']);
+		}
+	});
+
 	it('offers content constants and instructions after an @', () => {
 		const offset = SOURCE.indexOf('= @') + 3;
 		const labels = new Set(complete(document, positionIn(SOURCE, offset)).map(item => item.label));

@@ -545,7 +545,9 @@ export function complete(document: IndexedDocument, position: Position): Complet
 	if (access) {
 		const operator = before[access.index];
 		const previous = before[access.index - 1] ?? '';
-		const literal = operator === '.' && (/[0-9]/.test(previous) || previous === '.');
+		const literal =
+			operator === '.' &&
+			(previous === '.' || isNumericTokenBefore(before, access.index));
 		const lineStart = offsetOf(document.text, { line: position.line, character: 0 });
 		if (!literal && isCodeAt(document.text, lineStart + access.index)) {
 			const members = memberCompletions(document, position, access.index);
@@ -558,6 +560,19 @@ export function complete(document: IndexedDocument, position: Position): Complet
 	}
 
 	return generalCompletions(document, position);
+}
+
+/**
+ * Whether the token before a `.` is a number rather than a name.
+ *
+ * A trailing digit does not make it one: `dq3.` is a member access on a
+ * variable whose name ends in a digit, while `1.` is a float being typed. Only
+ * the whole token decides, so `item2.` is still a member access.
+ */
+function isNumericTokenBefore(text: string, dotIndex: number): boolean {
+	let start = dotIndex;
+	while (start > 0 && isWordChar(text.charCodeAt(start - 1))) start--;
+	return /^[0-9]/.test(text.slice(start, dotIndex));
 }
 
 /**
