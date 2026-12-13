@@ -335,25 +335,6 @@ export function signatureOf(target: SymbolInfo): string {
 	return `${returnType} ${target.name}(${rendered})`;
 }
 
-/**
- * Which struct a member reference belongs to, from the text before it.
- *
- * The reference's range starts at the member name, so what precedes the cursor
- * ends with the `.` or `->` -- the object is the last identifier before it.
- */
-/** The struct a named object holds, if the object is a struct or points at one. */
-function structNameOfType(document: IndexedDocument, objectName: string): string | null {
-	for (const symbol of document.index.symbols) {
-		if (symbol.name !== objectName) continue;
-		// The rendered type carries the indirection as syntax, so strip it rather
-		// than teaching this about the renderer's grammar: `vec *` and `vec *[4]`
-		// are both just `vec` once the decorations are gone.
-		const base = symbol.type.replace(/[\s*[\]]+/g, '');
-		if (document.index.structs.some(struct => struct.name === base)) return base;
-	}
-	return null;
-}
-
 function basename(path: string): string {
 	const index = Math.max(path.lastIndexOf('/'), path.lastIndexOf('\\'));
 	return index < 0 ? path : path.slice(index + 1);
@@ -546,8 +527,8 @@ export const COMPLETION_KIND = {
  *
  * Three contexts, in priority order:
  *
- *  1. after `.` -- the members of that struct, which is the only place where a
- *     wrong guess is actually painful;
+ *  1. after `.` or `->` -- the members of that struct, which is the only place
+ *     where a wrong guess is actually painful;
  *  2. after `@` -- content ids and processor variables, which is the dialect's
  *     one sigil;
  *  3. everything else -- symbols in scope, then the builtins and keywords, with
@@ -557,12 +538,19 @@ export function complete(document: IndexedDocument, position: Position): Complet
 	const line = lineText(document.text, position.line);
 	const before = line.slice(0, position.character);
 
-	// The member may be absent or half-typed, so it is optional; the object and
-	// the `.` / `->` are not, and a float literal like `1.5` cannot match.
-	const memberMatch = /([A-Za-z_]\w*)\s*(?:\.|->)\s*[A-Za-z_]*$/.exec(before);
-	if (memberMatch) {
-		const members = memberCompletions(document, position, memberMatch[1]);
-		if (members.length) return members;
+	// Only the operator is required: the member may be absent or half-typed.
+	// A float literal mid-edit (`1.`) and the variadic ellipsis (`...`) are not
+	// member accesses, and neither is a dot inside a comment or a string.
+	const access = /(?:\.|->)\s*[A-Za-z_]*$/.exec(before);
+	if (access) {
+		const operator = before[access.index];
+		const previous = before[access.index - 1] ?? '';
+		const literal = operator === '.' && (/[0-9]/.test(previous) || previous === '.');
+		const lineStart = offsetOf(document.text, { line: position.line, character: 0 });
+		if (!literal && isCodeAt(document.text, lineStart + access.index)) {
+			const members = memberCompletions(document, position, access.index);
+			if (members.length) return members;
+		}
 	}
 
 	if (/(^|[^\w])@[\w]*$/.test(before)) {
@@ -576,20 +564,20 @@ export function complete(document: IndexedDocument, position: Position): Complet
  * The members of the struct the object holds, for `object.` and `object->`.
  *
  * The compiler already resolved the member at the cursor to a field, and a field
- * knows the struct that declares it, so the common case is answered from the
- * index. The text is only consulted when the expression is too broken to have
- * produced a reference -- which is exactly the case where completion matters,
- * because it is mid-edit.
+ * knows the struct that declares it, so a completed access is answered from the
+ * index. The text is consulted otherwise -- which is the usual case, because
+ * analysis is debounced and the index is one keystroke behind: right after `.`
+ * is typed, the analysed text does not contain the access at all.
  */
 function memberCompletions(
 	document: IndexedDocument,
 	position: Position,
-	objectName: string
+	operatorIndex: number
 ): CompletionItem[] {
 	const resolved = referenceAt(document, position);
 	const structName =
 		(resolved?.target?.kind === 'field' ? resolved.target.container : null) ??
-		structNameOfType(document, objectName);
+		structNameBefore(document, position, operatorIndex);
 	if (!structName) return [];
 	const struct = document.index.structs.find(entry => entry.name === structName);
 	if (!struct) return [];
@@ -599,6 +587,250 @@ function memberCompletions(
 		detail: member.type,
 		...(member.doc ? { documentation: member.doc } : {}),
 	}));
+}
+
+/** How deep an object expression is followed before it is given up on. */
+const MAX_EXPRESSION_DEPTH = 32;
+
+/**
+ * The struct an object expression before a `.` / `->` holds, from the text.
+ *
+ * The analysis index cannot answer this on its own: completion is requested as
+ * soon as the operator is typed, and the debounced analysis that would resolve
+ * the expression has not run yet. The declaration the expression starts from is
+ * old, though, so the line plus the symbol index is enough.
+ *
+ * Only the current line is read, matching where the completion prefix comes
+ * from; a chain continued on another line falls back to the general list.
+ */
+function structNameBefore(
+	document: IndexedDocument,
+	position: Position,
+	operatorIndex: number
+): string | null {
+	const line = lineText(document.text, position.line);
+
+	// Do not read past the previous statement on the same line (`int a; p.`),
+	// which would leave unrelated text in the object expression.
+	let start = 0;
+	for (let index = operatorIndex - 1; index >= 0; index--) {
+		const character = line[index];
+		if (character === ';' || character === '{' || character === '}') {
+			start = index + 1;
+			break;
+		}
+	}
+
+	const offset = offsetOf(document.text, position);
+	const owner = enclosingFunction(document, offset);
+	return resolveExpressionStruct(document, line, start, operatorIndex, offset, owner, 0);
+}
+
+/**
+ * The struct the expression in `text[start, end)` ends at, or null.
+ *
+ * The grammar handled here is only what can stand in front of a member access:
+ * an identifier, a chain of `.` / `->` accesses, an array subscript, a
+ * parenthesised or dereferenced expression, and a call. Anything else (an
+ * arithmetic expression, a cast, a macro) returns null and the caller falls
+ * back to the general completion list rather than guessing.
+ *
+ * Pointer depth and array bounds are deliberately ignored: whether the object
+ * is `vec`, `vec *` or `vec[4]`, the members to offer are `vec`'s either way.
+ * That is also why a type only has to be scanned for a struct name, not fully
+ * parsed -- see `structOfTypeString`.
+ */
+function resolveExpressionStruct(
+	document: IndexedDocument,
+	text: string,
+	start: number,
+	end: number,
+	offset: number,
+	owner: string | null,
+	depth: number
+): string | null {
+	if (depth > MAX_EXPRESSION_DEPTH) return null;
+	[start, end] = trimExpression(text, start, end);
+	if (start >= end) return null;
+
+	const last = text[end - 1];
+	if (last === ']') {
+		// `objects[i]`: the element is the object of the next access.
+		const open = matchOpening(text, start, end, '[', ']');
+		return open < 0
+			? null
+			: resolveExpressionStruct(document, text, start, open, offset, owner, depth + 1);
+	}
+
+	if (last === ')') {
+		const open = matchOpening(text, start, end, '(', ')');
+		if (open < 0) return null;
+
+		// `make(...)`: the result has the callee's return type. The callee is
+		// the identifier immediately in front of the parenthesis; when there is
+		// none, the parenthesis only groups its contents.
+		let calleeStart = open;
+		while (calleeStart > start && isWordChar(text.charCodeAt(calleeStart - 1))) calleeStart--;
+		if (calleeStart < open) {
+			const callee = text.slice(calleeStart, open);
+			const symbol = document.index.symbols.find(
+				entry => entry.name === callee && entry.kind === 'function'
+			);
+			return symbol ? structOfTypeString(document, returnTypeOf(symbol.type)) : null;
+		}
+
+		// `(expr)`, `(*p)`, `(&object)`: dereference and address-of do not change
+		// which struct the value is, so the parenthesised expression is followed
+		// with those operators skipped.
+		let inner = open + 1;
+		while (inner < end - 1 && (text[inner] === '*' || text[inner] === '&')) inner++;
+		return resolveExpressionStruct(document, text, inner, end - 1, offset, owner, depth + 1);
+	}
+
+	const named = /([A-Za-z_]\w*)$/.exec(text.slice(start, end));
+	if (!named) return null;
+	const memberName = named[1];
+	const before = text.slice(start, end - memberName.length);
+
+	// `object.member`: resolve the object first, then look the member up in that
+	// struct. Looking the member up by name in the whole index instead would
+	// mix up two structs that happen to use the same field name.
+	const access = /(?:\.|->)\s*$/.exec(before);
+	if (access) {
+		const objectStruct = resolveExpressionStruct(
+			document,
+			text,
+			start,
+			start + access.index,
+			offset,
+			owner,
+			depth + 1
+		);
+		if (!objectStruct) return null;
+		const memberType = memberTypeOf(document, objectStruct, memberName);
+		return memberType ? structOfTypeString(document, memberType) : null;
+	}
+
+	// Anything left in front of the identifier means this is not a plain name
+	// (`1 + p`), and guessing a member from it would be worse than nothing.
+	if (before.trim() !== '') return null;
+	const type = symbolTypeAt(document, memberName, offset, owner);
+	return type ? structOfTypeString(document, type) : null;
+}
+
+/** The `open` matching the `close` at `end - 1`, or -1 when unbalanced. */
+function matchOpening(
+	text: string,
+	start: number,
+	end: number,
+	open: string,
+	close: string
+): number {
+	let depth = 0;
+	for (let index = end - 1; index >= start; index--) {
+		const character = text[index];
+		if (character === close) depth++;
+		else if (character === open) {
+			depth--;
+			if (depth === 0) return index;
+		}
+	}
+	return -1;
+}
+
+/** Strip spaces and tabs from both ends of an expression slice. */
+function trimExpression(text: string, start: number, end: number): [number, number] {
+	const space = (code: number) => code === 32 || code === 9 || code === 13;
+	while (start < end && space(text.charCodeAt(start))) start++;
+	while (end > start && space(text.charCodeAt(end - 1))) end--;
+	return [start, end];
+}
+
+/**
+ * The struct a rendered type names, e.g. `const vec *[4]` -> `vec`.
+ *
+ * A type arrives as C-like text: qualifiers (`const`, `shared`, `byname`),
+ * pointer stars and array bounds surround the name. Reading the identifiers out
+ * of that text is the whole job -- deleting those characters and comparing the
+ * remainder turned `shared point *` into `sharedpoint` and stopped completion
+ * for every qualified pointer.
+ *
+ * An alias that does not name a struct itself is followed through its own
+ * declaration, because the analyser sometimes leaves the alias in place.
+ */
+function structOfTypeString(
+	document: IndexedDocument,
+	type: string,
+	depth = 0
+): string | null {
+	if (!type || depth > 4) return null;
+	const names = type.match(/[A-Za-z_]\w*/g) ?? [];
+	for (const name of names) {
+		if (document.index.structs.some(struct => struct.name === name)) return name;
+	}
+	for (const name of names) {
+		const alias = document.index.symbols.find(
+			symbol => symbol.kind === 'type' && symbol.name === name
+		);
+		if (!alias) continue;
+		const resolved = structOfTypeString(document, alias.type, depth + 1);
+		if (resolved) return resolved;
+	}
+	return null;
+}
+
+/**
+ * The declared type of `memberName` in `structName`, or null.
+ *
+ * A member is looked up through the struct rather than through the flat symbol
+ * list, so a field shared by several structs resolves to the right declaration.
+ */
+function memberTypeOf(
+	document: IndexedDocument,
+	structName: string,
+	memberName: string
+): string | null {
+	const struct = document.index.structs.find(entry => entry.name === structName);
+	return struct?.members.find(member => member.name === memberName)?.type ?? null;
+}
+
+/** The return type half of a rendered function type, `vec(int)` -> `vec`. */
+function returnTypeOf(type: string): string {
+	const parenthesis = type.indexOf('(');
+	return parenthesis < 0 ? type : type.slice(0, parenthesis).trim();
+}
+
+/**
+ * The rendered type of the variable or parameter `name` visible at `offset`.
+ *
+ * The index records the function a local belongs to but no block ranges, so the
+ * owner is the finest visibility available. Locals from another function are
+ * skipped, and the nearest declaration before the cursor wins: two functions
+ * may each have a `p` holding a different struct, and taking the first match by
+ * name offered the other function's members.
+ */
+function symbolTypeAt(
+	document: IndexedDocument,
+	name: string,
+	offset: number,
+	owner: string | null
+): string | null {
+	let best: SymbolInfo | null = null;
+	for (const symbol of document.index.symbols) {
+		if (symbol.name !== name) continue;
+		// A field is only nameable through an object; a type or a function name
+		// is not a value expression.
+		if (symbol.kind === 'field' || symbol.kind === 'type' || symbol.kind === 'function') continue;
+		if (symbol.scope === 'local' && (owner === null || symbol.owner !== owner)) continue;
+		// Offsets belong to the file that declared the symbol. A header is
+		// included at the top, so its declarations are always before this
+		// cursor even though their offsets are not comparable.
+		const inMainFile =
+			symbol.path === null || document.mainPath === null || samePath(symbol.path, document.mainPath);
+		if (inMainFile && symbol.declarationOffset > offset) continue;
+		if (!best || symbol.declarationOffset > best.declarationOffset) best = symbol;
+	}
+	return best?.type ?? null;
 }
 
 /**

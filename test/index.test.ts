@@ -747,6 +747,135 @@ describe('completion', () => {
 		assert.deepEqual(items.map(item => item.label).sort(), ['x', 'y']);
 	});
 
+	/**
+	 * Analyse a fixture and complete at the `|` cursor in it.
+	 *
+	 * The member list is what these tests are about, so a fixture is allowed to
+	 * have the syntax error the missing member leaves behind; the analyser still
+	 * indexes the declarations around it.
+	 */
+	async function completionAtCursor(source: string, occurrence = 1): Promise<string[]> {
+		let marker = -1;
+		for (let seen = 0; seen < occurrence; seen++) {
+			marker = source.indexOf('|', marker + 1);
+			assert.notEqual(marker, -1, `the fixture has no cursor ${occurrence}`);
+		}
+		const text = source.slice(0, marker) + source.slice(marker + 1);
+		const response = await analyse(request(text), host);
+		assert.ok(response.index, 'no index was produced');
+		const indexed: IndexedDocument = { uri: URI, index: response.index, text, mainPath: PATH };
+		return complete(indexed, positionIn(text, marker))
+			.map(item => item.label)
+			.sort();
+	}
+
+	it('offers members of an array element and of an array field', async () => {
+		const labels = await completionAtCursor(`struct point { int x; int y; };
+struct grid { struct point cells[4]; };
+int main(void) {
+	struct grid grids[2];
+	int i = 0;
+	grids[i].cells[1].|
+	return 0;
+}
+`);
+		assert.deepEqual(labels, ['x', 'y']);
+	});
+
+	it('offers members through a dereference, a call result and a pointer chain', async () => {
+		const source = `struct point { int x; int y; };
+struct node { int value; struct node *next; };
+struct point make(int seed) { struct point p; return p; }
+void touch(struct point *p, struct node *n) {
+	(*p).|
+	make(1).|
+	n->next->|
+}
+`;
+		assert.deepEqual(await completionAtCursor(source, 1), ['x', 'y']);
+		assert.deepEqual(await completionAtCursor(source, 2), ['x', 'y']);
+		assert.deepEqual(await completionAtCursor(source, 3), ['next', 'value']);
+	});
+
+	it('offers members of qualified pointers', async () => {
+		const source = `struct point { int x; int y; };
+shared struct point *global;
+void touch(const struct point *p) {
+	global->|
+	p->|
+}
+`;
+		// `shared point *` and `const point *` used to be stripped to a single
+		// `sharedpoint` / `constpoint`, which names no struct at all.
+		assert.deepEqual(await completionAtCursor(source, 1), ['x', 'y']);
+		assert.deepEqual(await completionAtCursor(source, 2), ['x', 'y']);
+	});
+
+	it('looks a member up through the object`s struct, not by name', async () => {
+		const labels = await completionAtCursor(`struct first { int fromFirst; };
+struct second { int fromSecond; };
+struct outerA { struct first item; };
+struct outerB { struct second item; };
+int main(void) {
+	struct outerA a;
+	struct outerB b;
+	a.item.fromFirst = 1;
+	b.item.|
+	return 0;
+}
+`);
+		assert.deepEqual(labels, ['fromSecond']);
+	});
+
+	it('does not use another function`s same-named local', async () => {
+		const labels = await completionAtCursor(`struct first { int fromFirst; };
+struct second { int fromSecond; };
+void one(void) {
+	struct first p;
+	p.fromFirst = 1;
+}
+void two(void) {
+	struct second p;
+	p.|
+}
+`);
+		assert.deepEqual(labels, ['fromSecond']);
+	});
+
+	it('answers from the previous analysis while the dot is not indexed yet', async () => {
+		// Completion is requested as soon as `.` is typed, while the debounced
+		// analysis still describes the buffer without it. The declaration is old,
+		// so the line has to be read rather than the member access looked up.
+		const analysedText = `struct point { int x; int y; };
+int main(void) {
+	struct point p;
+	p;
+	return 0;
+}
+`;
+		const text = analysedText.replace('\tp;', '\tp.');
+		const response = await analyse(request(analysedText), host);
+		assert.ok(response.index, 'no index was produced');
+		const indexed: IndexedDocument = { uri: URI, index: response.index, text, mainPath: PATH };
+		const items = complete(indexed, positionIn(text, text.indexOf('\tp.') + '\tp.'.length));
+		assert.deepEqual(items.map(item => item.label).sort(), ['x', 'y']);
+	});
+
+	it('does not treat a float literal or an ellipsis as a member access', async () => {
+		const literal = await completionAtCursor(`int main(void) {
+	double value = 1.|
+	return 0;
+}
+`);
+		// The general list is still offered; the point is only that no struct
+		// members were invented for `1.`.
+		assert.ok(literal.includes('if'), `expected the general list, got ${literal.join(', ')}`);
+
+		const ellipsis = await completionAtCursor(`int sum(int count, ...|);
+`);
+		assert.ok(ellipsis.includes('if'), `expected the general list, got ${ellipsis.join(', ')}`);
+	});
+
 	it('offers content constants and instructions after an @', () => {
 		const offset = SOURCE.indexOf('= @') + 3;
 		const labels = new Set(complete(document, positionIn(SOURCE, offset)).map(item => item.label));
