@@ -644,11 +644,13 @@ function structNameBefore(
 /**
  * The struct the expression in `text[start, end)` ends at, or null.
  *
- * The grammar handled here is only what can stand in front of a member access:
- * an identifier, a chain of `.` / `->` accesses, an array subscript, a
- * parenthesised or dereferenced expression, and a call. Anything else (an
- * arithmetic expression, a cast, a macro) returns null and the caller falls
- * back to the general completion list rather than guessing.
+ * Only the operand immediately in front of the `.` is read: an identifier, a
+ * chain of `.` / `->` accesses, an array subscript, a parenthesised or
+ * dereferenced expression, and a call. Whatever precedes it belongs to the
+ * surrounding statement (`if (`, `=`, `return`, a binary operator) and cannot
+ * change the type the access sees, because C's postfix operators bind tighter
+ * than every prefix. A macro or an unresolvable name still returns null, and
+ * the caller falls back to the general list rather than guessing.
  *
  * Pointer depth and array bounds are deliberately ignored: whether the object
  * is `vec`, `vec *` or `vec[4]`, the members to offer are `vec`'s either way.
@@ -726,9 +728,9 @@ function resolveExpressionStruct(
 		return memberType ? structOfTypeString(document, memberType) : null;
 	}
 
-	// Anything left in front of the identifier means this is not a plain name
-	// (`1 + p`), and guessing a member from it would be worse than nothing.
-	if (before.trim() !== '') return null;
+	// The operand is the identifier itself. `if (dq1.`, `x = dq1.`,
+	// `return dq1.`, `print(dq1.` and `1 + dq1.` all access the members of
+	// `dq1`: the tokens before it are part of the surrounding statement.
 	const type = symbolTypeAt(document, memberName, offset, owner);
 	return type ? structOfTypeString(document, type) : null;
 }

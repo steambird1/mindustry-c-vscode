@@ -52,6 +52,8 @@ const THOR_DOC = 'file:///c%3A/project/thorium.mlgc';
 const PARSE_DOC = 'file:///c%3A/project/parse.mlgc';
 /** A duplicate declaration, which carries a related location. */
 const DUP_DOC = 'file:///c%3A/project/duplicate.mlgc';
+/** A half-typed initializer whose members still have to complete. */
+const QUEUE_DOC = 'file:///c%3A/project/queue.mlgc';
 
 const BROKEN = 'int main(void) {\n    return thisDoesNotExist;\n}\n';
 
@@ -376,6 +378,48 @@ describe('the language server, over the wire', () => {
 		assert.ok(labels.includes('main'), `no "main" in ${JSON.stringify(labels.slice(0, 12))}`);
 	});
 
+	it('completes a member after a half-typed initializer', async () => {
+		// The object is not the whole statement here, and the initializer is
+		// unfinished, so the parser reports an error while the declarations have
+		// to stay indexed. `dq1.` must still offer the queue's members.
+		const uri = QUEUE_DOC;
+		const valid = `typedef struct {
+    device data[];
+    int qfront;
+    int qend;
+} DeviceQueue;
+
+static DeviceQueue dq1, dq2;
+DeviceQueue dq3;
+
+void main() {
+}
+`;
+		open(uri, 'mlgc', valid);
+		await client.waitForPublish(uri, 20000);
+
+		const broken = valid.replace('void main() {\n}', 'void main() {\n    device qtest = dq1.\n}');
+		const lines = broken.split('\n');
+		const line = lines.findIndex(text => text.includes('device qtest = dq1.'));
+		const character = lines[line].indexOf('dq1.') + 'dq1.'.length;
+
+		client.write({
+			method: 'textDocument/didChange',
+			params: { textDocument: { uri, version: 2 }, contentChanges: [{ text: broken }] },
+		});
+		await client.waitForFinding(uri, 20000);
+
+		const result = await client.request('textDocument/completion', {
+			textDocument: { uri },
+			position: { line, character },
+			context: { triggerKind: 1 },
+		});
+		const items = (Array.isArray(result) ? result : result?.items ?? []) as Array<{ label: string }>;
+		const labels = items.map(item => item.label);
+		assert.ok(labels.includes('qfront'), `no member completion in ${JSON.stringify(labels.slice(0, 12))}`);
+		assert.ok(labels.includes('data'), 'the open-array member is missing');
+	});
+
 	it('attributes references, rename and the outline to the file they are in', async () => {
 		// A second open file that includes the same header: both translation
 		// units carry the header's declaration, so it must not be reported twice.
@@ -627,6 +671,7 @@ describe('the language server, over the wire', () => {
 			AT_DOC,
 			PARSE_DOC,
 			DUP_DOC,
+			QUEUE_DOC,
 		]);
 		const stray = client.published.filter(entry => entry.count > 0 && !known.has(entry.uri));
 		assert.deepEqual(stray, [], 'a finding was attributed to something the editor does not have');

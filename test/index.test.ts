@@ -912,6 +912,28 @@ void main() {
 		}
 	});
 
+	it('reads only the operand before the dot, not the statement around it', async () => {
+		// `if (`, `=`, `return`, a call argument and a binary operator all put
+		// another token in front of the object. Postfix `.` binds tighter than
+		// any of them, so the members still belong to `p`.
+		const contexts: Array<[string, string]> = [
+			['initializer', 'struct point q = p.'],
+			['condition', 'if (p.'],
+			['return', 'return p.'],
+			['call argument', 'print(p.'],
+			['binary operand', 'int n = 1 + p.'],
+		];
+		for (const [label, line] of contexts) {
+			const labels = await completionAtCursor(`struct point { int x; int y; };
+int main(void) {
+	struct point p;
+	${line}|
+}
+`);
+			assert.deepEqual(labels, ['x', 'y'], label);
+		}
+	});
+
 	it('offers content constants and instructions after an @', () => {
 		const offset = SOURCE.indexOf('= @') + 3;
 		const labels = new Set(complete(document, positionIn(SOURCE, offset)).map(item => item.label));
