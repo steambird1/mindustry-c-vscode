@@ -1,14 +1,12 @@
 {
-	"compiler": "0b3f827",
+	"compiler": "3a94d83",
 	"files": {
 		"elec_control.c": {
 			"success": true,
-			"hash": "7ed8c508e944",
-			"lines": 150,
+			"hash": "d40973874140",
+			"lines": 149,
 			"errors": [],
-			"warnings": [
-				"77:8 Condition expression should be of type 'bool'"
-			],
+			"warnings": [],
 			"fatal": null
 		},
 		"sample1.c": {
@@ -28,10 +26,7 @@
 			"errors": [],
 			"warnings": [
 				"[object Object]:undefined Condition always true in if statement",
-				"[object Object]:undefined Loop never executed (while(false))",
-				"34:8 Condition expression should be of type 'bool'",
-				"37:6 Condition expression should be of type 'bool'",
-				"41:10 Loop condition should be of type 'bool'"
+				"[object Object]:undefined Loop never executed (while(false))"
 			],
 			"fatal": null
 		},
@@ -160,9 +155,7 @@
 			"hash": "dc45e5af0218",
 			"lines": 54,
 			"errors": [],
-			"warnings": [
-				"7:8 Condition expression should be of type 'bool'"
-			],
+			"warnings": [],
 			"fatal": null
 		},
 		"test1a.c": {
@@ -284,9 +277,7 @@
 			"hash": "3b2bb6ba20d8",
 			"lines": 55,
 			"errors": [],
-			"warnings": [
-				"2:24 Condition expression should be of type 'bool'"
-			],
+			"warnings": [],
 			"fatal": null
 		},
 		"test26.c": {
@@ -395,14 +386,10 @@
 		},
 		"test31.c": {
 			"success": true,
-			"hash": "f95130453a15",
-			"lines": 161,
+			"hash": "cd7b6205b4b6",
+			"lines": 158,
 			"errors": [],
-			"warnings": [
-				"34:9 Condition expression should be of type 'bool'",
-				"38:13 Condition expression should be of type 'bool'",
-				"69:9 Condition expression should be of type 'bool'"
-			],
+			"warnings": [],
 			"fatal": null
 		},
 		"test32.c": {
@@ -1416,9 +1403,7 @@
 			"hash": "41c59498c2ee",
 			"lines": 60,
 			"errors": [],
-			"warnings": [
-				"25:8 Condition expression should be of type 'bool'"
-			],
+			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t176_switch_loop_sim.c": {
@@ -1610,9 +1595,7 @@
 			"hash": "a1d665cf3670",
 			"lines": 113,
 			"errors": [],
-			"warnings": [
-				"33:10 Condition expression should be of type 'bool'"
-			],
+			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t198_stdbool_header.c": {
@@ -1828,14 +1811,7 @@
 			"hash": "3de0e20bd76b",
 			"lines": 958,
 			"errors": [],
-			"warnings": [
-				"18:9 Loop condition should be of type 'bool'",
-				"23:9 Loop condition should be of type 'bool'",
-				"24:36 Condition expression should be of type 'bool'",
-				"25:36 Condition expression should be of type 'bool'",
-				"37:9 Loop condition should be of type 'bool'",
-				"55:9 Loop condition should be of type 'bool'"
-			],
+			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t223_assert_ndebug.c": {
@@ -2125,14 +2101,7 @@
 			"hash": "1f55f67f2693",
 			"lines": 592,
 			"errors": [],
-			"warnings": [
-				"53:10 Condition expression should be of type 'bool'",
-				"69:10 Condition expression should be of type 'bool'",
-				"88:10 Condition expression should be of type 'bool'",
-				"104:10 Condition expression should be of type 'bool'",
-				"123:10 Condition expression should be of type 'bool'",
-				"139:10 Condition expression should be of type 'bool'"
-			],
+			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t256_packed_header_lookup.c": {
@@ -2140,14 +2109,7 @@
 			"hash": "fd81b8543748",
 			"lines": 156,
 			"errors": [],
-			"warnings": [
-				"53:10 Condition expression should be of type 'bool'",
-				"69:10 Condition expression should be of type 'bool'",
-				"88:10 Condition expression should be of type 'bool'",
-				"104:10 Condition expression should be of type 'bool'",
-				"123:10 Condition expression should be of type 'bool'",
-				"139:10 Condition expression should be of type 'bool'"
-			],
+			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t257_remote_string_target_layout.c": {
@@ -2256,12 +2218,10 @@
 		},
 		"unit_tests/check/t269_shared_pointer_peer.c": {
 			"success": true,
-			"hash": "01c008b01979",
-			"lines": 97,
+			"hash": "5c9e18eaa445",
+			"lines": 96,
 			"errors": [],
-			"warnings": [
-				"20:12 Loop condition should be of type 'bool'"
-			],
+			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t26_opaque_cast.c": {
@@ -2338,12 +2298,10 @@
 		},
 		"unit_tests/check/t278_shared_pointer_member_peer.c": {
 			"success": true,
-			"hash": "afcd509eaa1d",
-			"lines": 156,
+			"hash": "7615076e76ce",
+			"lines": 155,
 			"errors": [],
-			"warnings": [
-				"22:12 Loop condition should be of type 'bool'"
-			],
+			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t279_parameter_vla.c": {
@@ -2487,12 +2445,7 @@
 			"hash": "26d953e033e9",
 			"lines": 227,
 			"errors": [],
-			"warnings": [
-				"28:15 Condition expression should be of type 'bool'",
-				"35:15 Condition expression should be of type 'bool'",
-				"48:18 Condition expression should be of type 'bool'",
-				"53:9 Condition expression should be of type 'bool'"
-			],
+			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t294_memory_handle_crosses_block.c": {
@@ -2516,10 +2469,7 @@
 			"hash": "f1c55fb2a572",
 			"lines": 332,
 			"errors": [],
-			"warnings": [
-				"54:15 Condition expression should be of type 'bool'",
-				"72:10 Condition expression should be of type 'bool'"
-			],
+			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t297_readonly_handles.c": {
@@ -2527,10 +2477,7 @@
 			"hash": "285c37c69b16",
 			"lines": 158,
 			"errors": [],
-			"warnings": [
-				"29:21 Condition expression should be of type 'bool'",
-				"34:21 Condition expression should be of type 'bool'"
-			],
+			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t298_slice_builtin.c": {
@@ -2538,9 +2485,7 @@
 			"hash": "8ffd588a96bb",
 			"lines": 294,
 			"errors": [],
-			"warnings": [
-				"49:15 Condition expression should be of type 'bool'"
-			],
+			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t299_embedded_slices.c": {
@@ -2548,9 +2493,7 @@
 			"hash": "b56277124b62",
 			"lines": 208,
 			"errors": [],
-			"warnings": [
-				"52:15 Condition expression should be of type 'bool'"
-			],
+			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t29_embedded_init.c": {
@@ -2617,9 +2560,7 @@
 			"hash": "a36343a9af85",
 			"lines": 38,
 			"errors": [],
-			"warnings": [
-				"24:9 Loop condition should be of type 'bool'"
-			],
+			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t307_loop_accumulator_assignment.c": {
@@ -2635,9 +2576,7 @@
 			"hash": "485e6ef1cc98",
 			"lines": 66,
 			"errors": [],
-			"warnings": [
-				"28:13 Condition expression should be of type 'bool'"
-			],
+			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t309_memsp_near_index.c": {
@@ -3036,12 +2975,10 @@
 		},
 		"unit_tests/check/t353_shared_pointer_link_order.c": {
 			"success": true,
-			"hash": "9cc04c5c7099",
-			"lines": 126,
+			"hash": "561cfbded128",
+			"lines": 125,
 			"errors": [],
-			"warnings": [
-				"23:12 Loop condition should be of type 'bool'"
-			],
+			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t354_shared_pointer_reversed_links.c": {
@@ -3134,12 +3071,10 @@
 		},
 		"unit_tests/check/t364_shared_pointer_handshake.c": {
 			"success": true,
-			"hash": "509c6cd3cb8a",
-			"lines": 104,
+			"hash": "1caff29d51a4",
+			"lines": 103,
 			"errors": [],
-			"warnings": [
-				"27:12 Loop condition should be of type 'bool'"
-			],
+			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t365_noinit_array_not_encoded.c": {
@@ -3163,10 +3098,7 @@
 			"hash": "c9fbc7453c8e",
 			"lines": 514,
 			"errors": [],
-			"warnings": [
-				"40:23 Condition expression should be of type 'bool'",
-				"41:23 Condition expression should be of type 'bool'"
-			],
+			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t368_struct_pointer_member_init.c": {
@@ -3241,6 +3173,45 @@
 			"lines": 70,
 			"errors": [],
 			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t376_array_layout_noinit.c": {
+			"success": true,
+			"hash": "9940ae1ad6b5",
+			"lines": 47,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t377_multitype_bitfields.c": {
+			"success": true,
+			"hash": "9eee0befed5e",
+			"lines": 71,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t378_condition_truthiness.c": {
+			"success": true,
+			"hash": "b80e9df37df6",
+			"lines": 115,
+			"errors": [],
+			"warnings": [
+				"[object Object]:undefined Condition always true in if statement",
+				"[object Object]:undefined Condition always false in if statement",
+				"32:9 Condition expression of type 'int*' spans two words; compare it with null explicitly (e.g. 'p != null')",
+				"33:9 Condition expression of type 'int[3]' spans two words; compare it with null explicitly (e.g. 'p != null')"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t379_condition_no_truth_value.c": {
+			"success": true,
+			"hash": "c91c4b09c672",
+			"lines": 34,
+			"errors": [],
+			"warnings": [
+				"12:9 Condition expression of type 'S' has no truth value"
+			],
 			"fatal": null
 		},
 		"unit_tests/check/t37_outparam_regptr.c": {
@@ -3368,9 +3339,7 @@
 			"hash": "2bc0c8afd348",
 			"lines": 51,
 			"errors": [],
-			"warnings": [
-				"10:12 Loop condition should be of type 'bool'"
-			],
+			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t53_inline_in_loopbody.c": {
@@ -3459,8 +3428,7 @@
 			"lines": 35,
 			"errors": [],
 			"warnings": [
-				"[object Object]:undefined Condition always false in if statement",
-				"11:9 Condition expression should be of type 'bool'"
+				"[object Object]:undefined Condition always false in if statement"
 			],
 			"fatal": null
 		},
