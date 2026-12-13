@@ -1,5 +1,5 @@
 {
-	"compiler": "3a94d83",
+	"compiler": "510d968",
 	"files": {
 		"elec_control.c": {
 			"success": true,
@@ -3218,6 +3218,33 @@
 			"success": true,
 			"hash": "aeafd38cdd2e",
 			"lines": 39,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t380_device_array_register.c": {
+			"success": true,
+			"hash": "d24bd85056d3",
+			"lines": 52,
+			"errors": [],
+			"warnings": [
+				"17:8 Variable q2 (with type device[2]) cannot be stored in memory",
+				"18:17 Variable qv (with type volatile device[2]) cannot be stored in memory"
+			],
+			"fatal": null
+		},
+		"unit_tests/check/t381_struct_handle_member.c": {
+			"success": true,
+			"hash": "4ff1c80a56bd",
+			"lines": 248,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t382_memory_struct_handle_member.c": {
+			"success": true,
+			"hash": "6947540a9fe6",
+			"lines": 269,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
