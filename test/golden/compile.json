@@ -1,5 +1,5 @@
 {
-	"compiler": "66e9dd8",
+	"compiler": "e59437e",
 	"files": {
 		"elec_control.c": {
 			"success": true,
@@ -2098,16 +2098,16 @@
 		},
 		"unit_tests/check/t255_packed_header.c": {
 			"success": true,
-			"hash": "1f55f67f2693",
-			"lines": 592,
+			"hash": "e161fef4ccd2",
+			"lines": 589,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t256_packed_header_lookup.c": {
 			"success": true,
-			"hash": "fd81b8543748",
-			"lines": 156,
+			"hash": "4fc9b8f5fdbc",
+			"lines": 155,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -3317,6 +3317,22 @@
 			"success": true,
 			"hash": "0efeaa391ead",
 			"lines": 656,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t391_macro_nested_self_argument.c": {
+			"success": true,
+			"hash": "c2f42adb277c",
+			"lines": 33,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t392_register_element_member_init.c": {
+			"success": true,
+			"hash": "5282e1a1221a",
+			"lines": 218,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
