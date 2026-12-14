@@ -1,10 +1,10 @@
 {
-	"compiler": "510d968",
+	"compiler": "66e9dd8",
 	"files": {
 		"elec_control.c": {
 			"success": true,
-			"hash": "d40973874140",
-			"lines": 149,
+			"hash": "185e2917b4bc",
+			"lines": 147,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -386,8 +386,8 @@
 		},
 		"test31.c": {
 			"success": true,
-			"hash": "cd7b6205b4b6",
-			"lines": 158,
+			"hash": "9dfd10a154f1",
+			"lines": 156,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -766,16 +766,16 @@
 		},
 		"unit_tests/check/t105_peterson.c": {
 			"success": true,
-			"hash": "217ef8c943d5",
-			"lines": 104,
+			"hash": "111e1ee9d7c6",
+			"lines": 102,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
 		},
 		"unit_tests/check/t106_peterson3.c": {
 			"success": true,
-			"hash": "37fa95b15469",
-			"lines": 132,
+			"hash": "443ab6a17983",
+			"lines": 128,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -790,8 +790,8 @@
 		},
 		"unit_tests/check/t108_peterson_auto.c": {
 			"success": true,
-			"hash": "728d92962435",
-			"lines": 172,
+			"hash": "cb56a1290c40",
+			"lines": 170,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -926,8 +926,8 @@
 		},
 		"unit_tests/check/t123_remote_bidirectional.c": {
 			"success": true,
-			"hash": "a18cb5327e83",
-			"lines": 65,
+			"hash": "9b74dbe4bd78",
+			"lines": 61,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -1528,7 +1528,7 @@
 		},
 		"unit_tests/check/t18_boolret.c": {
 			"success": true,
-			"hash": "024aa8311e1e",
+			"hash": "55ee2662431d",
 			"lines": 79,
 			"errors": [],
 			"warnings": [],
@@ -1568,8 +1568,8 @@
 		},
 		"unit_tests/check/t194_char_string_helpers.c": {
 			"success": true,
-			"hash": "f6ddda6aebc1",
-			"lines": 377,
+			"hash": "898547bc825d",
+			"lines": 375,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -1592,8 +1592,8 @@
 		},
 		"unit_tests/check/t197_short_circuit.c": {
 			"success": true,
-			"hash": "a1d665cf3670",
-			"lines": 113,
+			"hash": "a4fea3974ca7",
+			"lines": 109,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -1808,8 +1808,8 @@
 		},
 		"unit_tests/check/t222_c99_headers.c": {
 			"success": true,
-			"hash": "3de0e20bd76b",
-			"lines": 958,
+			"hash": "15437d489127",
+			"lines": 934,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -1848,8 +1848,8 @@
 		},
 		"unit_tests/check/t227_compound_literals.c": {
 			"success": true,
-			"hash": "31195a7d133d",
-			"lines": 502,
+			"hash": "71a0e03af683",
+			"lines": 500,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -2530,8 +2530,8 @@
 		},
 		"unit_tests/check/t303_logical_side_effects.c": {
 			"success": true,
-			"hash": "7216cb0117f5",
-			"lines": 68,
+			"hash": "0a9efa944d1b",
+			"lines": 64,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -2549,8 +2549,8 @@
 		},
 		"unit_tests/check/t305_ternary_logical_test.c": {
 			"success": true,
-			"hash": "059f1050a531",
-			"lines": 74,
+			"hash": "4f27a57312ae",
+			"lines": 72,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -2573,8 +2573,8 @@
 		},
 		"unit_tests/check/t308_constant_pipeline.c": {
 			"success": true,
-			"hash": "485e6ef1cc98",
-			"lines": 66,
+			"hash": "50729dff3613",
+			"lines": 65,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -2943,7 +2943,7 @@
 		},
 		"unit_tests/check/t34_outparam.c": {
 			"success": true,
-			"hash": "70eca4fb6653",
+			"hash": "5bf81135eec9",
 			"lines": 43,
 			"errors": [],
 			"warnings": [],
@@ -3031,7 +3031,7 @@
 		},
 		"unit_tests/check/t35_outparam_mem.c": {
 			"success": true,
-			"hash": "70eca4fb6653",
+			"hash": "5bf81135eec9",
 			"lines": 43,
 			"errors": [],
 			"warnings": [],
@@ -3185,7 +3185,7 @@
 		},
 		"unit_tests/check/t377_multitype_bitfields.c": {
 			"success": true,
-			"hash": "9eee0befed5e",
+			"hash": "ec87a290f903",
 			"lines": 71,
 			"errors": [],
 			"warnings": [],
@@ -3193,7 +3193,7 @@
 		},
 		"unit_tests/check/t378_condition_truthiness.c": {
 			"success": true,
-			"hash": "b80e9df37df6",
+			"hash": "a85589a80f6e",
 			"lines": 115,
 			"errors": [],
 			"warnings": [
@@ -3249,10 +3249,74 @@
 			"warnings": [],
 			"fatal": null
 		},
+		"unit_tests/check/t383_bool_bitwise.c": {
+			"success": true,
+			"hash": "0311b9a8fabc",
+			"lines": 83,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t384_bool_normalization.c": {
+			"success": true,
+			"hash": "921c29608ac7",
+			"lines": 245,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t385_handle_member_struct_element.c": {
+			"success": true,
+			"hash": "06e65603ca8a",
+			"lines": 304,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t386_handle_member_pointer_element.c": {
+			"success": true,
+			"hash": "2a0d3c2d0ccd",
+			"lines": 241,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t387_pointer_member_struct_element.c": {
+			"success": true,
+			"hash": "0a2b52d1ec75",
+			"lines": 235,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t388_arrow_chain_struct_index.c": {
+			"success": true,
+			"hash": "f7920eb5ec9b",
+			"lines": 313,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t389_handle_member_element_copy.c": {
+			"success": true,
+			"hash": "bbb8e175b3a8",
+			"lines": 351,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
 		"unit_tests/check/t38_outparam_volatile.c": {
 			"success": true,
 			"hash": "2f5820bda3a6",
 			"lines": 89,
+			"errors": [],
+			"warnings": [],
+			"fatal": null
+		},
+		"unit_tests/check/t390_struct_init_from_address.c": {
+			"success": true,
+			"hash": "0efeaa391ead",
+			"lines": 656,
 			"errors": [],
 			"warnings": [],
 			"fatal": null
@@ -3533,7 +3597,7 @@
 		},
 		"unit_tests/check/t73_short_circuit.c": {
 			"success": true,
-			"hash": "9084da0f047e",
+			"hash": "7fc35a68d3df",
 			"lines": 114,
 			"errors": [],
 			"warnings": [],
